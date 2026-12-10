@@ -738,6 +738,16 @@ export const projects: Project[] = [
     },
     proof: [
       {
+        id: 'knowledgeguard-synthetic-demo',
+        type: 'demo',
+        label: 'Run the synthetic evaluation demo',
+        description:
+          'Four original synthetic cases show how wording can change an overlap rule without changing the facts. This is not a replication of the original study.',
+        sourceUrl: 'https://github.com/amarjaleelbanbhan/knowledgeguard-repro',
+        verified: true,
+        asOf: '2026-12-10',
+      },
+      {
         id: 'knowledgeguard-study',
         type: 'research-result',
         label: 'Factorial experiment executed',
