@@ -152,8 +152,7 @@ export function validateContent(): ContentIssue[] {
     const ref = project.slug || project.id || '(missing id)';
 
     // A case study without its own `seo.description` falls back to the
-    // summary, which is long-form prose — RODIFT's is 326 characters, and a
-    // search result cuts it off mid-sentence. On a site whose summaries carry
+    // summary, which can be long-form prose that search results cut off. On a site whose summaries carry
     // the qualification in the second half ("Repository private", "not
     // validated for emergency use"), a truncated description is the one that
     // drops it. `Seo.js` truncates as a backstop; this is what stops it being

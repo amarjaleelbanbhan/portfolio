@@ -58,24 +58,17 @@ export const storyStages: StoryStage[] = [
   {
     id: 'story-built',
     kicker: 'Built',
-    title: 'A reporting platform that runs a field operation',
+    title: 'Field reporting and follow-up',
     domain: 'product',
     projectSlug: 'rodift',
-    lede:
-      'Connecting a mobile app, a backend, a role hierarchy and a management dashboard into one workflow that people depend on daily.',
-    body:
-      'Field staff report an outlet problem from their phone. The report is geo-matched to the nearest outlet, routed through the organisation’s role hierarchy, and driven to resolution with push notifications and an auditable trail. Management sees what is outstanding from a web dashboard.',
+    lede: 'A mobile app for field staff and a web dashboard for managers.',
+    body: 'Staff submit issues from their phones. Managers use the dashboard to review open reports and check what has been resolved.',
     steps: [
-      { id: 'report', label: 'Field report', detail: 'Staff file an issue from the mobile app.' },
-      { id: 'validate', label: 'Validation', detail: 'The report is checked and geo-matched to the nearest outlet.' },
-      { id: 'backend', label: 'Backend', detail: 'Stored with spatial data and an auditable history.' },
-      { id: 'assign', label: 'Assignment', detail: 'Routed through the organisation role hierarchy.' },
-      { id: 'notify', label: 'Notification', detail: 'The responsible role is pushed the issue.' },
-      { id: 'oversee', label: 'Management', detail: 'The dashboard shows what is still outstanding.' },
-      { id: 'resolve', label: 'Resolution', detail: 'Closed with the trail intact.' },
+      { id: 'report', label: 'Report', detail: 'File an issue from the mobile app.' },
+      { id: 'review', label: 'Review', detail: 'See open issues in the dashboard.' },
+      { id: 'resolve', label: 'Follow up', detail: 'Check the status of a report.' },
     ],
-    caveat:
-      'Illustrative architecture, not a recording of the client system. This is a client-owned platform: no operational data, screenshots or business outcomes are shown.',
+    caveat: 'Illustrates what users do, not how the private system is built.',
     href: '/work#rodift',
   },
   {

@@ -33,7 +33,7 @@ const SILICON_FOUNDRY_KNOWLEDGE: RealmKnowledgeDefinition = {
       skillsUnlocked: ["CPU Instruction Pipeline Design", "Assembly Programming"],
       connectedRealms: ["the-kernel", "code-helix"],
       connectedProjects: [
-        { name: "VisiRoD FIRS", slug: "visirod-firs" },
+
         { name: "CommentFellows", slug: "commentfellows" },
       ],
       nexusComment: "Watch how the core pulses. That's the clock speed dictating billions of steps a second.",
@@ -95,7 +95,7 @@ const SILICON_FOUNDRY_KNOWLEDGE: RealmKnowledgeDefinition = {
       difficultyLevel: "Intermediate",
       skillsUnlocked: ["Bus Bandwidth Optimization", "Hardware Interfaces"],
       connectedRealms: ["network-pathways"],
-      connectedProjects: [{ name: "VisiRoD FIRS", slug: "visirod-firs" }],
+      connectedProjects: [],
       nexusComment: "Think of this as the nervous system. Without it, the processor and memory are isolated islands.",
     },
   ],
@@ -184,7 +184,7 @@ const NETWORK_PATHWAYS_KNOWLEDGE: RealmKnowledgeDefinition = {
       difficultyLevel: "Intermediate",
       skillsUnlocked: ["DNS Record Configuration", "Domain Routing"],
       connectedRealms: ["the-foundations"],
-      connectedProjects: [{ name: "VisiRoD FIRS", slug: "visirod-firs" }],
+      connectedProjects: [],
       nexusComment: "DNS gives us coordinates. Now we know where to travel.",
     },
     {
@@ -204,7 +204,7 @@ const NETWORK_PATHWAYS_KNOWLEDGE: RealmKnowledgeDefinition = {
       difficultyLevel: "Expert",
       skillsUnlocked: ["IP Routing Protocols", "Subnet Configuration"],
       connectedRealms: ["the-citadel", "cloud-expanse"],
-      connectedProjects: [{ name: "VisiRoD FIRS", slug: "visirod-firs" }],
+      connectedProjects: [],
       nexusComment: "The router does not know the full journey. Only the next step.",
     },
     {
@@ -246,7 +246,7 @@ const NETWORK_PATHWAYS_KNOWLEDGE: RealmKnowledgeDefinition = {
       connectedRealms: ["the-kernel", "cloud-expanse"],
       connectedProjects: [
         { name: "CommentFellows", slug: "commentfellows" },
-        { name: "VisiRoD FIRS", slug: "visirod-firs" },
+
       ],
       nexusComment: "Touchdown. The server reassembles the payload. The connection was successful.",
     },
@@ -343,7 +343,7 @@ const THE_KERNEL_KNOWLEDGE: RealmKnowledgeDefinition = {
       difficultyLevel: "Intermediate",
       skillsUnlocked: ["Virtual Address Translation", "RAM Allocation"],
       connectedRealms: ["silicon-foundry", "data-archives"],
-      connectedProjects: [{ name: "VisiRoD FIRS", slug: "visirod-firs" }],
+      connectedProjects: [],
       nexusComment: "Memory is partitioned strictly. Cross the boundary without permission, and you get a Segmentation Fault.",
     },
     {
@@ -363,7 +363,7 @@ const THE_KERNEL_KNOWLEDGE: RealmKnowledgeDefinition = {
       difficultyLevel: "Intermediate",
       skillsUnlocked: ["Filesystem Journaling", "Inode Structure Design"],
       connectedRealms: ["data-archives"],
-      connectedProjects: [{ name: "VisiRoD FIRS", slug: "visirod-firs" }],
+      connectedProjects: [],
       nexusComment: "A file is just an abstraction. Underneath, it is blocks of sectors mapped across magnetic disks or flash blocks.",
     },
     {
@@ -492,7 +492,7 @@ const CODE_HELIX_KNOWLEDGE: RealmKnowledgeDefinition = {
       difficultyLevel: "Expert",
       skillsUnlocked: ["Compiler Theory", "AST Parsing Optimization"],
       connectedRealms: ["silicon-foundry"],
-      connectedProjects: [{ name: "VisiRoD FIRS", slug: "visirod-firs" }],
+      connectedProjects: [],
       nexusComment: "The AST maps the grammar structure. A logical tree of program intent.",
     },
     {
@@ -554,7 +554,7 @@ const CODE_HELIX_KNOWLEDGE: RealmKnowledgeDefinition = {
       connectedRealms: ["the-kernel"],
       connectedProjects: [
         { name: "CommentFellows", slug: "commentfellows" },
-        { name: "VisiRoD FIRS", slug: "visirod-firs" },
+
       ],
       nexusComment: "The call stack tracks where we are. Async tasks offload to system threads, keeping the loop running.",
     },
@@ -625,7 +625,7 @@ const DATA_ARCHIVES_KNOWLEDGE: RealmKnowledgeDefinition = {
       skillsUnlocked: ["ACID Compliance Enforcement", "Relational Schema Mapping"],
       connectedRealms: ["the-kernel"],
       connectedProjects: [
-        { name: "VisiRoD FIRS", slug: "visirod-firs" },
+
         { name: "CommentFellows", slug: "commentfellows" },
       ],
       nexusComment: "Crystals store raw bytes. Data here must survive power loss and hardware crashes.",
@@ -724,7 +724,7 @@ const CYBER_CITADEL_KNOWLEDGE: RealmKnowledgeDefinition = {
       connectedRealms: ["the-kernel"],
       connectedProjects: [
         { name: "CommentFellows", slug: "commentfellows" },
-        { name: "VisiRoD FIRS", slug: "visirod-firs" },
+
       ],
       nexusComment: "Who goes there? We verify signatures before passing tokens to inner systems.",
     },
@@ -765,7 +765,7 @@ const CYBER_CITADEL_KNOWLEDGE: RealmKnowledgeDefinition = {
       difficultyLevel: "Intermediate",
       skillsUnlocked: ["Input Sanitization", "Vulnerability Auditing"],
       connectedRealms: ["the-kernel"],
-      connectedProjects: [{ name: "VisiRoD FIRS", slug: "visirod-firs" }],
+      connectedProjects: [],
       nexusComment: "Sanitize all inputs. Never trust user input without validation.",
     },
   ],
@@ -919,7 +919,7 @@ const CLOUD_EXPANSE_KNOWLEDGE: RealmKnowledgeDefinition = {
       skillsUnlocked: ["Proxy Load Balancing", "Traffic Routing Policies"],
       connectedRealms: ["network-pathways"],
       connectedProjects: [
-        { name: "VisiRoD FIRS", slug: "visirod-firs" },
+
         { name: "CommentFellows", slug: "commentfellows" },
       ],
       nexusComment: "We balance workloads across the sky, avoiding hardware bottlenecks.",
@@ -961,7 +961,7 @@ const CLOUD_EXPANSE_KNOWLEDGE: RealmKnowledgeDefinition = {
       difficultyLevel: "Intermediate",
       skillsUnlocked: ["Telemetry Aggregation", "Anomaly Alerting Config"],
       connectedRealms: ["the-citadel"],
-      connectedProjects: [{ name: "VisiRoD FIRS", slug: "visirod-firs" }],
+      connectedProjects: [],
       nexusComment: "Telemetry metrics record logs. We trace execution speeds to optimize systems.",
     },
   ],

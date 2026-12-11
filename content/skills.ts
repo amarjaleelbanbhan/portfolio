@@ -183,16 +183,6 @@ export const skills: Skill[] = [
     featured: true,
     sortOrder: 3,
   },
-  {
-    slug: 'postgis',
-    name: 'PostGIS',
-    category: 'Backend',
-    color: '#14b8a6',
-    projectSlugs: ['rodift'],
-    contributionIds: [],
-    researchSlugs: [],
-    featured: false,
-  },
 
   // ─────────────────────────────── AI ───────────────────────────────
   {

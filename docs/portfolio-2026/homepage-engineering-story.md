@@ -86,7 +86,7 @@ Each was confirmed to fire by deliberately breaking it.
 
 | Stage | Project | Status shown | Visual |
 |---|---|---|---|
-| BUILT | RODIFT | Production | Mobile → validation → geo-match → backend → assign → notify → dashboard |
+| BUILT | RODIFT | Production | Report → review → follow up |
 | VERIFIED | VeriPatch | Released | Linear pipeline with an explicit isolation/container boundary |
 | RESEARCHED | KnowledgeGuard | Research | 5 × 6 factorial grid, deliberately uniform |
 | SYSTEMS | Emergency Mesh | Active Development | BLE network with one reachable peer and one out of range |
@@ -94,7 +94,7 @@ Each was confirmed to fire by deliberately breaking it.
 
 ### Facts and limitations represented
 
-- **RODIFT** — verified proof: tagged release v2.0.0, published privacy policy.
+- **RODIFT** — delivered client software; the repository is private.
   Limitation surfaced: client-owned, repository and operational data cannot be
   public. No client outcomes, users, revenue or deployment metrics are shown, and
   the diagram imitates no real screen.

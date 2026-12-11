@@ -85,7 +85,7 @@ export const engineeringPrinciples: EngineeringPrinciple[] = [
     id: 'principle-boundaries',
     title: 'Decide where trust stops, then enforce it structurally',
     body:
-      'The most useful thing in a system is usually a line: what is trusted, what is not, and what is allowed to cross. Drawn well, that line is enforced by the architecture rather than by everyone remembering — a language model that cannot raise a verification level no matter what it says, a preview path that never executes the scene it is rendering, a role hierarchy that lives in the data model instead of in the client.',
+      'The most useful thing in a system is usually a line: what is trusted, what is not, and what is allowed to cross. Drawn well, that line is enforced by the architecture rather than by everyone remembering — a language model that cannot raise a verification level no matter what it says, a preview path that never executes the scene it is rendering, a client workflow that keeps its operational details private.',
     projectSlugs: ['cortexward', 'sceneforge', 'rodift'],
   },
   {

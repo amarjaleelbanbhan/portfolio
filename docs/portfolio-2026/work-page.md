@@ -103,8 +103,7 @@ Unchanged from the canonical model: `source.visibility` decides everything.
 Five of the fourteen projects are private. Those render the `source.label`
 ("Private repository") where a Code button would be, and no repository URL is
 emitted. Only links that actually exist in `project.links` are rendered, each
-labelled by its field — so RODIFT surfaces its published privacy policy and
-nothing else, and no client is named.
+labelled by its field. RODIFT exposes no external links or client identity.
 
 Verified in the browser: **zero** GitHub URLs matching any private repository
 identifier appear on the page, and five private markers render.

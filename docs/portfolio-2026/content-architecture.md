@@ -126,9 +126,7 @@ the old ambiguous `link` field produced.
 ```
 
 `sourceUrl` is optional **by design**: private work can still have honest
-evidence. RODIFT carries a tagged `production-release` and a published privacy
-policy; neither requires exposing the repository, and no URL is invented to fill
-the gap.
+evidence. RODIFT records a delivered release without linking to private work.
 
 `verified: false` fails validation. Anything published was checked against a
 primary source on `asOf`.

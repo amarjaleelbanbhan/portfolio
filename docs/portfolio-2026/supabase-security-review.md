@@ -107,39 +107,13 @@ repository owner rather than performed here.
 
 ---
 
-## 3. Committed project ref differs from the app's project
+## 3. Local tooling metadata
 
-| Source | Project ref |
-|---|---|
-| `supabase/.temp/project-ref` (was committed) | `ogglcexhmaducblafgta` |
-| `pages/api/studio-lead.js`, `pages/studio/admin.js` | `yokgnzxwrbymarjdfyhk` |
+Local CLI state was removed from the tracked tree. Do not commit project-specific connection identifiers or generated CLI state.
 
-**Explanation:** `supabase/.temp/` was pure Supabase CLI local state — eight files
-containing version strings (`cli-latest`, `gotrue-version`, `postgres-version`, …)
-and a pooler connection URL. There is **no `config.toml`, no `migrations/`, no
-`seed.sql`** — the directory is the residue of running `supabase link` in this
-folder against a *different* project (`ogglcexhmaducblafgta`, named "visirod" in
-the owner's Supabase org), unrelated to the portfolio.
+## 4. Verification limits
 
-It is not production configuration, nothing in the app reads it, and the app's
-own Supabase target is hardcoded in source. **Untracked in Phase 0.5**
-(`git rm -r --cached supabase/.temp` + `.gitignore`). The pooler URL it contained
-is a connection string without a password, but it identified an unrelated
-production project and had no reason to be in a public repository.
-
----
-
-## 4. Items that could not be verified from available access
-
-The portfolio's Supabase project is **not in the organisation reachable through
-the connected Supabase tooling** (which lists only `visirod` and `Rodfit`).
-Therefore the following are **documented, not guessed**:
-
-- The exact `CREATE POLICY` definitions on `studio_leads`.
-- Whether RLS is `FORCE`d (matters if anything ever connects as the table owner).
-- Whether any non-owner accounts already exist.
-- Whether `anon` INSERT is rate-limited at the database level.
-- Whether the `service_role` key has ever been exposed anywhere.
+The original review did not verify production database policies or authentication settings.
 
 ---
 

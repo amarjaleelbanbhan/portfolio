@@ -142,7 +142,7 @@ roadmap's suggested status, the **weaker** status was chosen.
 
 | Project | Repo | Visibility | Status assigned | Evidence |
 |---|---|---|---|---|
-| RODIFT | `VisiRoD` | Private | **Production** | Tagged `v2.0.0`; README describes a delivered enterprise platform for a field-sales organization; a live privacy policy is published via GitHub Pages (a store-distribution requirement) |
+| RODIFT | Not disclosed | Private | **Production** | Delivered mobile reporting app and web dashboard. |
 | VeriPatch | `VeriPatch` | Public | **Released** | 9 GitHub releases, latest `veripatch@0.3.1`; published on npm with 5 versions |
 | KnowledgeGuard / EGB | `knowledgeguard` | Private | **Research** | README: "benchmark built on real data, the E2 factorial executed, analysis complete" |
 | CortexWard | `CortexWard` | Public | **Pre-alpha** | The project's own README status badge reads `status-pre--alpha` |
@@ -237,10 +237,7 @@ migration. What is still duplicated:
    cannot link to source. They will need sanitised architecture diagrams,
    screenshots, or extracted artefacts, and Phase 7's `GitHubEvidence` component
    needs a defined "private" state.
-2. **RODIFT is client work for a named organization.** The repository README and
-   the public privacy policy identify a real company and contact address. Phase 8
-   must describe the system without naming the client; this audit and the site
-   copy both refer to it only as "a field-sales organization".
+2. **RODIFT is private client work.** Publish only the project purpose and public contribution.
 3. **VICE OS has no implementation** — the repository is 0 KB with a single
    README. "Research & Architecture Stage" is accurate and must not drift upward
    without new evidence.
