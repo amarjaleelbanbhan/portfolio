@@ -39,7 +39,10 @@ import {
 import { fadeUp } from '@/lib/motion';
 
 const flagship = getFlagshipProjects();
+const learningLabSlugs = new Set(['compiler-construction-lab', 'vertex-margins']);
 const secondary = getSecondaryProjects();
+const learningLabs = secondary.filter((project) => learningLabSlugs.has(project.slug));
+const additionalProjects = secondary.filter((project) => !learningLabSlugs.has(project.slug));
 const currentFyp = getCurrentFypProjects();
 const archived = getArchivedProjects();
 const allProjects = getAllProjects();
@@ -151,13 +154,15 @@ export default function Work() {
     const keep = (list) => list.filter((p) => matches(p, domain, query));
     return {
       flagship: keep(flagship),
-      secondary: keep(secondary),
+      learningLabs: keep(learningLabs),
+      secondary: keep(additionalProjects),
       currentFyp: keep(currentFyp),
       archived: keep(archived),
     };
   }, [domain, query]);
 
   const resultCount =
+    filtered.learningLabs.length +
     filtered.flagship.length +
     filtered.secondary.length +
     filtered.currentFyp.length +
@@ -227,6 +232,24 @@ export default function Work() {
                 Clear filters
               </button>
             </div>
+          )}
+
+          {filtered.learningLabs.length > 0 && (
+            <section id="learning-labs" aria-labelledby="learning-labs-heading" className="mb-14 scroll-mt-24">
+              <GroupHeading
+                id="learning-labs-heading"
+                title="Learning Labs"
+                blurb="Open either app to try an exercise in your browser."
+                count={filtered.learningLabs.length}
+              />
+              <div className="grid gap-5 md:grid-cols-2">
+                {filtered.learningLabs.map((project) => (
+                  <div key={project.slug} id={project.slug} className="h-full scroll-mt-24">
+                    <ProjectCard {...project} />
+                  </div>
+                ))}
+              </div>
+            </section>
           )}
 
           {/* ── Featured ── */}
