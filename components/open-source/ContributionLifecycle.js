@@ -18,7 +18,7 @@ import { motion } from 'framer-motion';
 import { duration, ease } from '@/lib/motion';
 
 const MERGED = '#22c55e';
-const PENDING = '#8291aa';
+const PENDING = '#a69a8e';
 
 export default function ContributionLifecycle({
   status,

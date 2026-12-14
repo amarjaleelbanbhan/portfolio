@@ -17,8 +17,8 @@ const STATUS = {
   research: { color: '#986ef7', label: 'Research' },
   prototype: { color: '#38bdf8', label: 'Prototype' },
   'pre-alpha': { color: '#f97316', label: 'Pre-alpha' },
-  completed: { color: '#14b8a6', label: 'Completed' },
-  archived: { color: '#8291aa', label: 'Archived' },
+  completed: { color: '#ff8b62', label: 'Completed' },
+  archived: { color: '#a69a8e', label: 'Archived' },
 };
 
 /** The public label for a status, for callers that need the text alone. */

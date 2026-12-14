@@ -28,7 +28,7 @@ import { useIsWide } from '@/lib/useMediaQuery';
 import { duration, ease } from '@/lib/motion';
 
 const MERGED = '#22c55e';
-const PENDING = '#8291aa';
+const PENDING = '#a69a8e';
 
 /** Ring geometry, in percentages of the container box. */
 function ringPosition(index, total) {
@@ -84,7 +84,7 @@ export default function UpstreamGraph({ repositories, selected, onSelect, totalC
 
   const nodeStyle = (isSelected) => ({
     borderColor: isSelected ? MERGED : 'rgba(255,255,255,0.10)',
-    background: isSelected ? `${MERGED}1a` : 'rgba(8,12,26,0.82)',
+    background: isSelected ? `${MERGED}1a` : 'rgba(16,14,13,0.82)',
     boxShadow: isSelected ? `0 0 24px -10px ${MERGED}` : 'none',
   });
 
@@ -156,7 +156,7 @@ export default function UpstreamGraph({ repositories, selected, onSelect, totalC
             left: '50%',
             top: '50%',
             borderColor: 'rgba(34,197,94,0.28)',
-            background: 'rgba(8,12,26,0.92)',
+            background: 'rgba(16,14,13,0.92)',
           }}
         >
           <p className="font-code text-lg font-bold m-0 tabular-nums" style={{ color: MERGED }}>

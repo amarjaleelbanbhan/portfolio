@@ -83,12 +83,12 @@ export default function ContributedDiagram({ color, contributions = [], reduced 
                 x={x + 12}
                 y={y + 3}
                 className="font-code"
-                style={{ fontSize: 8, fill: repo.merged ? '#cbd5e1' : '#94a3b8' }}
+                style={{ fontSize: 8, fill: repo.merged ? '#d3c7b9' : '#b8b0a5' }}
               >
                 {repo.name}
               </text>
               {!repo.merged && (
-                <text x={x + 12} y={y + 12} className="font-code" style={{ fontSize: 6, fill: '#8291aa' }}>
+                <text x={x + 12} y={y + 12} className="font-code" style={{ fontSize: 6, fill: '#a69a8e' }}>
                   open
                 </text>
               )}

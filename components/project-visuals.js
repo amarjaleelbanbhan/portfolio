@@ -26,7 +26,7 @@ const projectVisuals = {
   },
   'rodift': {
     gradient: 'from-teal-500/20 via-emerald-500/10 to-transparent',
-    accent: '#14b8a6',
+    accent: '#ff8b62',
     icon: (
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-12 h-12 opacity-60">
         <path d="M24 4c-6.6 0-12 5.4-12 12 0 9 12 28 12 28s12-19 12-28c0-6.6-5.4-12-12-12z" strokeOpacity="0.4" />
@@ -184,7 +184,7 @@ const projectVisuals = {
 
 const defaultVisual = {
   gradient: 'from-neon-cyan/15 via-slate-500/10 to-transparent',
-  accent: '#14b8a6',
+  accent: '#ff8b62',
   icon: (
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-12 h-12 opacity-60">
       <rect x="8" y="8" width="32" height="32" rx="4" strokeOpacity="0.4" />

@@ -48,7 +48,7 @@ export function DiagramNode({
           width={width}
           height={height}
           rx={6}
-          fill={active ? `${color}26` : 'rgba(8,12,26,0.72)'}
+          fill={active ? `${color}26` : 'rgba(16,14,13,0.72)'}
           stroke={color}
           strokeOpacity={active ? 0.95 : 0.4}
           strokeWidth={active ? 1.6 : 1}
@@ -58,7 +58,7 @@ export function DiagramNode({
           cx={x}
           cy={y}
           r={height / 2}
-          fill={active ? `${color}26` : 'rgba(8,12,26,0.72)'}
+          fill={active ? `${color}26` : 'rgba(16,14,13,0.72)'}
           stroke={color}
           strokeOpacity={active ? 0.95 : 0.4}
           strokeWidth={active ? 1.6 : 1}
@@ -69,7 +69,7 @@ export function DiagramNode({
         y={y + 3.2}
         textAnchor="middle"
         className="font-code"
-        style={{ fontSize: 8, fill: active ? color : '#cbd5e1', letterSpacing: '0.02em' }}
+        style={{ fontSize: 8, fill: active ? color : '#d3c7b9', letterSpacing: '0.02em' }}
       >
         {label}
       </text>
@@ -130,7 +130,7 @@ export function DiagramCaption({ x, y, children, anchor = 'middle', dim = true }
       y={y}
       textAnchor={anchor}
       className="font-code"
-      style={{ fontSize: 7, fill: dim ? '#8291aa' : '#94a3b8', letterSpacing: '0.08em' }}
+      style={{ fontSize: 7, fill: dim ? '#a69a8e' : '#b8b0a5', letterSpacing: '0.08em' }}
     >
       {children}
     </text>

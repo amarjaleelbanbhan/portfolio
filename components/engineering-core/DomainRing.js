@@ -64,7 +64,7 @@ function DomainLink({ domain, index, isActive, isDimmed, onHover, onFocus, onSel
         style={{
           color: domain.color,
           borderColor: isActive ? domain.color : `${domain.color}40`,
-          background: isActive ? `${domain.color}1f` : 'rgba(8, 12, 26, 0.78)',
+          background: isActive ? `${domain.color}1f` : 'rgba(16, 14, 13, 0.78)',
           boxShadow: isActive ? `0 0 26px -6px ${domain.color}` : 'none',
           backdropFilter: 'blur(8px)',
         }}

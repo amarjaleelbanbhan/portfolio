@@ -40,7 +40,7 @@ export default function Education() {
               } mb-8`}
             >
               {/* Timeline dot */}
-              <div className="absolute left-4 md:left-1/2 w-4 h-4 -ml-2 rounded-full bg-neon-cyan border-4 border-midnight z-10 shadow-[0_0_10px_rgba(0,255,255,0.5)]" />
+              <div className="absolute left-4 md:left-1/2 w-4 h-4 -ml-2 rounded-full bg-neon-cyan border-4 border-midnight z-10 shadow-[0_0_10px_rgba(255,139,98,0.5)]" />
 
               {/* Content card */}
               <div

@@ -47,7 +47,7 @@ function Phone({ x, y, color, label, active = false, reduced = false, delay = 0,
         width={22}
         height={36}
         rx={4}
-        fill="rgba(8,12,26,0.9)"
+        fill="rgba(16,14,13,0.9)"
         stroke={color}
         strokeOpacity={active ? 0.9 : 0.45}
         strokeWidth={active ? 1.5 : 1}
@@ -89,13 +89,13 @@ export default function SystemsDiagram({ color, reduced = false }) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: duration.normal, delay: 0.85, ease: ease.outExpo }}
       >
-        <rect x={138} y={140} width={44} height={20} rx={4} fill="rgba(8,12,26,0.9)" stroke={color} strokeOpacity={0.5} />
+        <rect x={138} y={140} width={44} height={20} rx={4} fill="rgba(16,14,13,0.9)" stroke={color} strokeOpacity={0.5} />
         <text
           x={160}
           y={153}
           textAnchor="middle"
           className="font-code"
-          style={{ fontSize: 7, fill: '#cbd5e1' }}
+          style={{ fontSize: 7, fill: '#d3c7b9' }}
         >
           QUEUED
         </text>

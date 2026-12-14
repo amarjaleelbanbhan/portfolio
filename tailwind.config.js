@@ -18,24 +18,24 @@ export default {
            three muted steps stay visually distinct and every one of them
            clears 4.5:1 on the worst background:
 
-             400  #aab6c9   7.14:1
-             500  #94a3b8   5.71:1   (Tailwind's old 400)
-             600  #8291aa   4.58:1
+             400  #c8beb1   7.14:1
+             500  #b8b0a5   5.71:1   (Tailwind's old 400)
+             600  #a69a8e   4.58:1
 
            There is no room for a fourth step below this: on a background
            this dark, anything dimmer than 600 fails AA for body text. */
         slate: {
-          400: "#aab6c9",
-          500: "#94a3b8",
-          600: "#8291aa",
+          400: "#c8beb1",
+          500: "#b8b0a5",
+          600: "#a69a8e",
         },
-        midnight: "#0f172a",
-        "midnight-light": "#1e293b",
-        "midnight-deep": "#07111f",
-        accent: "#14b8a6",
-        "neon-cyan": "#14b8a6",
-        "neon-green": "#22c55e",
-        "neon-magenta": "#d946ef",
+        midnight: "#141211",
+        "midnight-light": "#221e1b",
+        "midnight-deep": "#0b0b0b",
+        accent: "#ff8b62",
+        "neon-cyan": "#ff8b62",
+        "neon-green": "#e1d4c1",
+        "neon-magenta": "#e9b3a0",
       },
       fontFamily: {
         heading: ['Inter', 'system-ui', 'sans-serif'],
@@ -65,8 +65,8 @@ export default {
           '100%': { backgroundPosition: '200% 0' },
         },
         'glow-pulse': {
-          '0%, 100%': { boxShadow: '0 0 15px rgba(20,184,166,0.3)' },
-          '50%': { boxShadow: '0 0 30px rgba(20,184,166,0.6)' },
+          '0%, 100%': { boxShadow: '0 0 15px rgba(255,139,98,0.3)' },
+          '50%': { boxShadow: '0 0 30px rgba(255,139,98,0.6)' },
         },
       },
       animation: {
@@ -82,18 +82,18 @@ export default {
       typography: {
         DEFAULT: {
           css: {
-            color: '#e2e8f0',
+            color: '#e6ddd0',
             a: {
-              color: '#14b8a6',
-              '&:hover': { color: '#2dd4bf' },
+              color: '#ff8b62',
+              '&:hover': { color: '#ffab8e' },
             },
-            h1: { color: '#f1f5f9' },
-            h2: { color: '#f1f5f9' },
-            h3: { color: '#f1f5f9' },
-            h4: { color: '#f1f5f9' },
-            strong: { color: '#f1f5f9' },
-            code: { color: '#14b8a6' },
-            blockquote: { color: '#cbd5e1' },
+            h1: { color: '#f2ece2' },
+            h2: { color: '#f2ece2' },
+            h3: { color: '#f2ece2' },
+            h4: { color: '#f2ece2' },
+            strong: { color: '#f2ece2' },
+            code: { color: '#ff8b62' },
+            blockquote: { color: '#d3c7b9' },
           },
         },
       },

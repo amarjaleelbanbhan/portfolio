@@ -12,7 +12,7 @@ export default function Document() {
     <Html lang="en">
       <Head>
         <meta charSet="utf-8" />
-        <meta name="theme-color" content="#0f172a" />
+        <meta name="theme-color" content="#141211" />
         <meta name="author" content="Amar Jaleel" />
 
         {/* Favicon */}

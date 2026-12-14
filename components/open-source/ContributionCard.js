@@ -23,8 +23,8 @@ import { fadeUp } from '@/lib/motion';
 
 const STATUS = {
   merged: { label: 'Merged', color: '#22c55e' },
-  open: { label: 'Open', color: '#8291aa' },
-  closed: { label: 'Closed', color: '#8291aa' },
+  open: { label: 'Open', color: '#a69a8e' },
+  closed: { label: 'Closed', color: '#a69a8e' },
 };
 
 export default function ContributionCard({ contribution, daysToMerge, reduced = false, index = 0 }) {

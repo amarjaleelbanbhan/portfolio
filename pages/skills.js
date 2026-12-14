@@ -63,7 +63,7 @@ const totals = {
   evidence: graph.nodes.reduce((sum, node) => sum + node.evidenceCount, 0),
 };
 
-const LEARNING_COLORS = ['#986ef7', '#ef4444', '#f59e0b', '#14b8a6'];
+const LEARNING_COLORS = ['#986ef7', '#ef4444', '#f59e0b', '#ff8b62'];
 
 // Areas of current focus. Deliberately not modelled as skills: there is no
 // evidence to attach yet, and a skill in this model must point at real work.

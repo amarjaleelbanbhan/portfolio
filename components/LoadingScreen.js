@@ -68,7 +68,7 @@ export default function LoadingScreen({ onComplete }) {
           <div 
             className="absolute inset-0 pointer-events-none opacity-5"
             style={{
-              background: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,255,0.1) 2px, rgba(0,255,255,0.1) 4px)'
+              background: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,139,98,0.1) 2px, rgba(255,139,98,0.1) 4px)'
             }}
           />
           
@@ -77,8 +77,8 @@ export default function LoadingScreen({ onComplete }) {
             className="absolute inset-0 opacity-10"
             style={{
               backgroundImage: `
-                linear-gradient(rgba(0,255,255,0.1) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0,255,255,0.1) 1px, transparent 1px)
+                linear-gradient(rgba(255,139,98,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,139,98,0.1) 1px, transparent 1px)
               `,
               backgroundSize: '50px 50px'
             }}
