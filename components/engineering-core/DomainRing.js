@@ -24,7 +24,7 @@ import { motion } from 'framer-motion';
 import { ringPercent } from './coreLayout';
 import { duration, ease, stagger } from '@/lib/motion';
 
-function DomainLink({ domain, index, isActive, isDimmed, onHover, onFocus, onSelect, layout }) {
+function DomainLink({ domain, index, isActive, onHover, onFocus, onSelect, layout }) {
   const positioned = layout === 'ring';
 
   return (
@@ -36,8 +36,8 @@ function DomainLink({ domain, index, isActive, isDimmed, onHover, onFocus, onSel
         delay: 0.5 + index * stagger.normal,
         ease: ease.outExpo,
       }}
-      className={positioned ? 'absolute -translate-x-1/2 -translate-y-1/2' : ''}
-      style={positioned ? ringPercent(domain.angle) : undefined}
+      className={positioned ? 'absolute' : 'w-full'}
+      style={positioned ? { ...ringPercent(domain.angle), translate: '-50% -50%' } : undefined}
     >
       <Link
         href={domain.href}
@@ -48,36 +48,17 @@ function DomainLink({ domain, index, isActive, isDimmed, onHover, onFocus, onSel
         onMouseLeave={() => onHover(null)}
         onFocus={() => onFocus(domain.domain)}
         onBlur={() => onFocus(null)}
-        // Touch has no hover: a tap pins the domain so its description stays
-        // readable. The link still navigates on the second tap or on Enter.
         onClick={() => onSelect(domain.domain)}
-        className={[
-          'group flex items-center gap-2.5 rounded-full border px-3.5 py-2',
-          'font-code text-xs font-semibold uppercase tracking-wider whitespace-nowrap',
-          'transition-[opacity,border-color,background-color,box-shadow,transform]',
-          'duration-[var(--duration-normal)] ease-[cubic-bezier(0.16,1,0.3,1)]',
-          // 44px minimum target (WCAG 2.5.8) without inflating the visual chip.
-          'min-h-[44px]',
-          isDimmed ? 'opacity-40' : 'opacity-100',
-          isActive ? 'scale-105' : 'hover:scale-105',
-        ].join(' ')}
-        style={{
-          color: domain.color,
-          borderColor: isActive ? domain.color : `${domain.color}40`,
-          background: isActive ? `${domain.color}1f` : 'rgba(16, 14, 13, 0.78)',
-          boxShadow: isActive ? `0 0 26px -6px ${domain.color}` : 'none',
-          backdropFilter: 'blur(8px)',
-        }}
+        className="core-domain-link"
       >
-        <span
-          aria-hidden="true"
-          className="w-1.5 h-1.5 rounded-full shrink-0"
-          style={{ background: domain.color, boxShadow: `0 0 8px ${domain.color}` }}
-        />
-        {domain.label}
-        <span className="text-[10px] font-normal text-slate-400 normal-case tracking-normal">
-          {domain.stat.value}
+        <span className="core-domain-index" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')}
         </span>
+        <span className="min-w-0">
+          <span className="core-domain-label">{domain.label}</span>
+          <span className="core-domain-stat">{domain.stat.value} {domain.stat.label}</span>
+        </span>
+        <span className="core-domain-arrow" aria-hidden="true">↗</span>
       </Link>
     </motion.div>
   );
@@ -104,7 +85,7 @@ export default function DomainRing({
           className={
             layout === 'ring'
               ? 'pointer-events-auto'
-              : 'surface-card p-3.5 flex flex-col items-start gap-2'
+              : 'border-t border-white/10 px-2 py-2 flex flex-col items-start gap-2'
           }
         >
           <DomainLink
@@ -112,7 +93,6 @@ export default function DomainRing({
             index={index}
             layout={layout}
             isActive={active === domain.domain}
-            isDimmed={Boolean(active) && active !== domain.domain}
             onHover={onHover}
             onFocus={onFocus}
             onSelect={onSelect}

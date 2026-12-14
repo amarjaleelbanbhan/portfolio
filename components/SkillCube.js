@@ -17,7 +17,7 @@ import useInViewport from '@/lib/useInViewport';
  * aria-hidden like the canvas it replaces.
  */
 function CubeFallback() {
-  const faces = ['#ff8b62', '#22c55e', '#af63f8', '#38bdf8', '#f59e0b', '#e9b3a0'];
+  const faces = ['#91a9f7', '#22c55e', '#af63f8', '#38bdf8', '#f59e0b', '#b5bcd0'];
   return (
     <div className="grid h-[220px] place-items-center">
       <div className="grid grid-cols-3 gap-1.5 rotate-[24deg] skew-y-[-12deg]">
@@ -79,11 +79,11 @@ export default function SkillCube() {
 
     const geometry = new THREE.BoxGeometry(2, 2, 2);
     const materials = [
-      new THREE.MeshStandardMaterial({ color: '#ff8b62', roughness: 0.3, metalness: 0.1 }),
+      new THREE.MeshStandardMaterial({ color: '#91a9f7', roughness: 0.3, metalness: 0.1 }),
       new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.3, metalness: 0.1 }),
       new THREE.MeshStandardMaterial({ color: '#0ea5e9', roughness: 0.3, metalness: 0.1 }),
       new THREE.MeshStandardMaterial({ color: '#22d3ee', roughness: 0.3, metalness: 0.1 }),
-      new THREE.MeshStandardMaterial({ color: '#ffab8e', roughness: 0.3, metalness: 0.1 }),
+      new THREE.MeshStandardMaterial({ color: '#b2c3ff', roughness: 0.3, metalness: 0.1 }),
       new THREE.MeshStandardMaterial({ color: '#06b6d4', roughness: 0.3, metalness: 0.1 }),
     ];
     const cube = new THREE.Mesh(geometry, materials);

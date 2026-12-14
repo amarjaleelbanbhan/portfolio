@@ -2,7 +2,7 @@
    DESIGN TOKENS — single source of visual truth
    Phase 3. Imported by globals.css, which layers Tailwind on top.
 
-   Values here describe the live portfolio identity (black/ember),
+   Values here describe the live portfolio identity (space black/royal blue),
    not a new palette. Anything that already existed as a literal in
    globals.css or tailwind.config.js is expressed once, here, and
    referenced from both.
@@ -16,30 +16,30 @@
 
 /* Registered so the browser interpolates domain colour changes natively
    instead of snapping between hex values. */
-@property --domain-accent { syntax: "<color>"; inherits: true; initial-value: #ff8b62; }
-@property --domain-soft   { syntax: "<color>"; inherits: true; initial-value: #ff8b62; }
+@property --domain-accent { syntax: "<color>"; inherits: true; initial-value: #91a9f7; }
+@property --domain-soft   { syntax: "<color>"; inherits: true; initial-value: #91a9f7; }
 
 :root {
   /* ── BACKGROUNDS ──
      --bg-base is the colour behind the body gradient; the gradient itself
      stays in globals.css because it is a composition, not a token. */
   --bg-base: #0b0b0b;
-  --bg-raised: #141211;
-  --bg-elevated: #221e1b;
+  --bg-raised: #121318;
+  --bg-elevated: #1c1f28;
 
   /* ── SURFACES ──
      Card/panel fills. Deliberately translucent: the particle field and
      body gradient are meant to read through them. */
-  --surface-1: rgba(18, 16, 14, 0.55);
-  --surface-2: rgba(16, 14, 13, 0.72);
-  --surface-3: rgba(34, 30, 27, 0.75);
+  --surface-1: rgba(16, 17, 23, 0.55);
+  --surface-2: rgba(15, 16, 22, 0.72);
+  --surface-3: rgba(28, 31, 40, 0.75);
   --surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01) 46%);
 
   /* ── BORDERS ── */
   --border-hairline: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
-  --border-accent: rgba(255, 139, 98, 0.14);
-  --border-accent-hover: rgba(255, 139, 98, 0.32);
+  --border-accent: rgba(145, 169, 247, 0.14);
+  --border-accent-hover: rgba(145, 169, 247, 0.32);
 
   /* ── TEXT ──
      Ratios are stated against the *lightest* surface the site paints
@@ -52,24 +52,24 @@
        muted      5.7:1    dim        4.6:1
 
      All four clear WCAG AA for body text at any size. */
-  --text-primary: #f2ece2;
-  --text-secondary: #e6ddd0;
-  --text-muted: #b8b0a5;
-  --text-dim: #a69a8e;
+  --text-primary: #f0f2f7;
+  --text-secondary: #e2e6ef;
+  --text-muted: #b1b8ca;
+  --text-dim: #9da6ba;
 
   /* ── ACCENTS ──
      The portfolio's own identity colours. Named by role, not by hue, so a
      future retheme does not have to rename every usage. */
-  --accent: #ff8b62;
-  --accent-bright: #ffb197;
-  --accent-secondary: #e1d4c1;
-  --accent-tertiary: #e9b3a0;
+  --accent: #91a9f7;
+  --accent-bright: #c4d0ff;
+  --accent-secondary: #dbdfea;
+  --accent-tertiary: #b5bcd0;
 
   /* ── DOMAIN ACCENTS ──
      One colour per canonical Domain in content/types.ts. These are
      identifiers, not decoration: a colour means "this is security work",
      so it must not be reused for unrelated emphasis. */
-  --domain-product: #ff8b62;     /* ember  — product engineering */
+  --domain-product: #91a9f7;     /* royal blue — product engineering */
   --domain-ai: #c2afd6;          /* violet — applied AI */
   --domain-security: #e7bf81;    /* amber  — security */
   --domain-systems: #a7bdc9;     /* blue   — systems */
@@ -78,7 +78,7 @@
 
   /* Default domain accent; [data-domain] below overrides per subtree. */
   --domain-accent: var(--domain-product);
-  --domain-soft: rgba(255, 139, 98, 0.14);
+  --domain-soft: rgba(145, 169, 247, 0.14);
 
   /* ── STATUS ──
      Keyed to canonical ProjectStatus. Shipped reads green, in-flight amber,
@@ -88,9 +88,9 @@
   --status-active-development: #f59e0b;
   --status-research: #986ef7;
   --status-prototype: #38bdf8;
-  --status-pre-alpha: #f97316;
-  --status-completed: #ff8b62;
-  --status-archived: #a69a8e;
+  --status-pre-alpha: #a8adcc;
+  --status-completed: #91a9f7;
+  --status-archived: #9da6ba;
 
   /* ── SEMANTIC ── */
   --ok: #22c55e;
@@ -145,8 +145,8 @@
   --elev-2: 0 10px 30px -14px rgba(0, 0, 0, 0.75), 0 2px 6px -4px rgba(0, 0, 0, 0.6);
   --elev-3: 0 20px 46px -16px rgba(0, 0, 0, 0.82);
   --inset-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --glow-rest: 0 0 20px rgba(255, 139, 98, 0.25);
-  --glow-hover: 0 0 28px -6px rgba(255, 139, 98, 0.22);
+  --glow-rest: 0 0 20px rgba(145, 169, 247, 0.25);
+  --glow-hover: 0 0 28px -6px rgba(145, 169, 247, 0.22);
   --glow-domain: 0 0 28px -6px var(--domain-soft);
 
   /* ── INTERACTIVE STATES ── */
@@ -198,7 +198,7 @@
    One attribute re-themes a subtree. Set data-domain on a card,
    section or page wrapper; children read var(--domain-accent).
    ============================================================ */
-[data-domain="product"]     { --domain-accent: var(--domain-product);     --domain-soft: rgba(255, 139, 98, 0.14); }
+[data-domain="product"]     { --domain-accent: var(--domain-product);     --domain-soft: rgba(145, 169, 247, 0.14); }
 [data-domain="ai"]          { --domain-accent: var(--domain-ai);          --domain-soft: rgba(194, 175, 214, 0.14); }
 [data-domain="security"]    { --domain-accent: var(--domain-security);    --domain-soft: rgba(231, 191, 129, 0.14); }
 [data-domain="systems"]     { --domain-accent: var(--domain-systems);     --domain-soft: rgba(167, 189, 201, 0.14); }

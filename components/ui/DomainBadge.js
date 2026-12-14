@@ -8,7 +8,7 @@
  */
 
 const DOMAIN = {
-  product: { color: '#ff8b62', label: 'Product' },
+  product: { color: '#91a9f7', label: 'Product' },
   ai: { color: '#986ef7', label: 'Applied AI' },
   security: { color: '#f59e0b', label: 'Security' },
   systems: { color: '#38bdf8', label: 'Systems' },

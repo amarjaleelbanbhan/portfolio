@@ -16,9 +16,9 @@ const STATUS = {
   'active-development': { color: '#f59e0b', label: 'Active Development' },
   research: { color: '#986ef7', label: 'Research' },
   prototype: { color: '#38bdf8', label: 'Prototype' },
-  'pre-alpha': { color: '#f97316', label: 'Pre-alpha' },
-  completed: { color: '#ff8b62', label: 'Completed' },
-  archived: { color: '#a69a8e', label: 'Archived' },
+  'pre-alpha': { color: '#a8adcc', label: 'Pre-alpha' },
+  completed: { color: '#91a9f7', label: 'Completed' },
+  archived: { color: '#9da6ba', label: 'Archived' },
 };
 
 /** The public label for a status, for callers that need the text alone. */

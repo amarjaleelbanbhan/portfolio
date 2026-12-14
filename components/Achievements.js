@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import Link from 'next/link';
 import { getAllCredentials } from '@/lib/content';
 
 // Professional SVG icons for each type
@@ -25,12 +24,6 @@ const TypeIcon = ({ type }) => {
   );
 };
 
-const typeColors = {
-  certification: 'from-neon-cyan to-blue-500',
-  award: 'from-yellow-500 to-orange-500',
-  achievement: 'from-neon-green to-emerald-500',
-};
-
 const credentials = getAllCredentials();
 
 export default function Achievements() {
@@ -44,7 +37,7 @@ export default function Achievements() {
           transition={{ duration: 0.6 }}
           className="text-center mb-10"
         >
-          <h2 className="text-2xl sm:text-3xl font-bold text-gradient-cyan mb-2">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] mb-2">
             Achievements & Certifications
           </h2>
           <p className="text-gray-400">Recognition & Credentials</p>
@@ -61,15 +54,15 @@ export default function Achievements() {
               whileHover={{ y: -5, scale: 1.02 }}
               className="glass-panel p-6 relative overflow-hidden group"
             >
-              {/* Gradient accent */}
-              <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${typeColors.certification}`} />
+              {/* A quiet rule, shared with the full credentials page. */}
+              <div aria-hidden="true" className="credential-top-rule absolute inset-x-0 top-0" />
               
               {/* Icon & Type */}
               <div className="flex items-center gap-3 mb-4">
-                <div className="text-neon-cyan">
+                <div className="text-[var(--text-muted)]">
                   <TypeIcon type={item.type} />
                 </div>
-                <span className={`text-xs uppercase tracking-wider px-2 py-1 rounded bg-gradient-to-r ${typeColors[item.type] || typeColors.certification} text-midnight font-semibold`}>
+                <span className="credential-label">
                   {item.category}
                 </span>
               </div>
@@ -81,7 +74,7 @@ export default function Achievements() {
               
               {/* Organization & Date */}
               <div className="text-gray-400 text-sm mb-4">
-                <span className="text-neon-green">{item.issuer}</span>
+                <span className="text-[var(--text-secondary)]">{item.issuer}</span>
                 <span className="mx-2">•</span>
                 <span>{item.issuedAt}</span>
               </div>
@@ -92,7 +85,7 @@ export default function Achievements() {
                   href={item.credentialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 text-sm text-neon-cyan hover:text-neon-green transition-colors"
+                  className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 text-sm text-neon-cyan hover:text-white transition-colors"
                 >
                   <span>Verify Credential</span>
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -100,9 +93,6 @@ export default function Achievements() {
                   </svg>
                 </a>
               )}
-              
-              {/* Hover glow */}
-              <div className="absolute inset-0 bg-gradient-to-r from-neon-cyan/0 via-neon-cyan/5 to-neon-cyan/0 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
             </motion.div>
           ))}
         </div>

@@ -148,7 +148,7 @@ export default function ProjectArchitecture({ architecture, accent, reduced = fa
                       y={(a.y + b.y) / 2 - 5}
                       textAnchor="middle"
                       className="font-code"
-                      style={{ fontSize: 7, fill: '#a69a8e' }}
+                      style={{ fontSize: 7, fill: '#9da6ba' }}
                     >
                       {flow.label}
                     </text>
@@ -174,7 +174,7 @@ export default function ProjectArchitecture({ architecture, accent, reduced = fa
                     width={NODE_W}
                     height={NODE_H}
                     rx={style.rx}
-                    fill="rgba(16,14,13,0.85)"
+                    fill="rgba(15, 16, 22,0.85)"
                     stroke={accent}
                     strokeOpacity={0.55}
                     strokeDasharray={style.dash ?? undefined}
@@ -184,7 +184,7 @@ export default function ProjectArchitecture({ architecture, accent, reduced = fa
                     y={node.detail ? pos.y - 1 : pos.y + 3}
                     textAnchor="middle"
                     className="font-code"
-                    style={{ fontSize: 9, fill: '#e6ddd0' }}
+                    style={{ fontSize: 9, fill: '#e2e6ef' }}
                   >
                     {node.label}
                   </text>
@@ -194,7 +194,7 @@ export default function ProjectArchitecture({ architecture, accent, reduced = fa
                       y={pos.y + 10}
                       textAnchor="middle"
                       className="font-code"
-                      style={{ fontSize: 6.5, fill: '#a69a8e' }}
+                      style={{ fontSize: 6.5, fill: '#9da6ba' }}
                     >
                       {node.detail.length > 24 ? `${node.detail.slice(0, 22)}…` : node.detail}
                     </text>

@@ -30,10 +30,10 @@ body {
   overflow-x: clip;
   font-family: var(--font-body);
   background:
-    radial-gradient(ellipse at 10% 0%,   rgba(255, 139, 98, 0.12), transparent 40%),
-    radial-gradient(ellipse at 90% 0%,   rgba(82,  68, 60, 0.08), transparent 35%),
-    radial-gradient(ellipse at 50% 100%, rgba(179, 139,  118, 0.07), transparent 40%),
-    radial-gradient(ellipse at 80% 60%,  rgba(204,  179,  156, 0.04), transparent 30%),
+    radial-gradient(ellipse at 10% 0%,   rgba(145, 169, 247, 0.12), transparent 40%),
+    radial-gradient(ellipse at 90% 0%,   rgba(47, 54, 79, 0.08), transparent 35%),
+    radial-gradient(ellipse at 50% 100%, rgba(80, 94, 141, 0.07), transparent 40%),
+    radial-gradient(ellipse at 80% 60%,  rgba(109, 122, 156, 0.04), transparent 30%),
     var(--bg-base);
   color: var(--text-secondary);
   -webkit-font-smoothing: antialiased;
@@ -142,8 +142,8 @@ a {
 }
 
 @keyframes glow-border {
-  0%, 100% { border-color: rgba(255, 139, 98, 0.2); }
-  50%       { border-color: rgba(255, 139, 98, 0.6); }
+  0%, 100% { border-color: rgba(145, 169, 247, 0.2); }
+  50%       { border-color: rgba(145, 169, 247, 0.6); }
 }
 
 @keyframes cursor-blink {
@@ -178,7 +178,7 @@ a {
 .clip-hexagon    { clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); }
 
 .text-glow {
-  text-shadow: 0 0 12px rgba(255, 139, 98, 0.7), 0 0 30px rgba(255, 139, 98, 0.3);
+  text-shadow: 0 0 12px rgba(145, 169, 247, 0.7), 0 0 30px rgba(145, 169, 247, 0.3);
 }
 
 .text-glow-green {
@@ -186,7 +186,7 @@ a {
 }
 
 .box-glow {
-  box-shadow: 0 0 20px rgba(255, 139, 98, 0.25);
+  box-shadow: 0 0 20px rgba(145, 169, 247, 0.25);
 }
 
 /* ─── Glass panel (premium layered glassmorphism) ─── */
@@ -211,11 +211,11 @@ a {
 }
 
 .glass-panel:hover {
-  border-color: rgba(255, 139, 98, 0.32);
+  border-color: rgba(145, 169, 247, 0.32);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.09),
     0 20px 46px -16px rgba(0, 0, 0, 0.82),
-    0 0 28px -6px rgba(255, 139, 98, 0.22);
+    0 0 28px -6px rgba(145, 169, 247, 0.22);
 }
 
 /* ─── Unified premium card surface (projects, certs, contact — one design system) ─── */
@@ -238,11 +238,11 @@ a {
 }
 
 .surface-card:hover {
-  border-color: rgba(255, 139, 98, 0.30);
+  border-color: rgba(145, 169, 247, 0.30);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 18px 44px -18px rgba(0, 0, 0, 0.85),
-    0 0 26px -8px rgba(255, 139, 98, 0.20);
+    0 0 26px -8px rgba(145, 169, 247, 0.20);
 }
 
 /* GPU-friendly hover lift for cards not driven by Framer transforms */
@@ -270,8 +270,8 @@ a {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 139, 98, 0.35),
-    rgba(233, 179, 160, 0.25),
+    rgba(145, 169, 247, 0.35),
+    rgba(181, 188, 208, 0.25),
     transparent
   );
 }
@@ -279,8 +279,8 @@ a {
 /* ─── Grid background utility ─── */
 .grid-bg {
   background-image:
-    linear-gradient(rgba(255, 139, 98, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 139, 98, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(145, 169, 247, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(145, 169, 247, 0.06) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 
@@ -421,14 +421,14 @@ a {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #141211;
+  background: #121318;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 139, 98, 0.4);
+  background: rgba(145, 169, 247, 0.4);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 139, 98, 0.7);
+  background: rgba(145, 169, 247, 0.7);
 }
 
 /* Range slider.
@@ -474,10 +474,10 @@ a {
   background: var(--neon-cyan);
 }
 .range-input:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 3px rgba(255, 139, 98, 0.45);
+  box-shadow: 0 0 0 3px rgba(145, 169, 247, 0.45);
 }
 .range-input:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 3px rgba(255, 139, 98, 0.45);
+  box-shadow: 0 0 0 3px rgba(145, 169, 247, 0.45);
 }
 
 /* The résumé is a document, so its links are set at document density. On a
@@ -560,7 +560,7 @@ a {
   pointer-events: none;
 }
 .portfolio-mascot:hover {
-  filter: drop-shadow(0 6px 12px rgba(255, 139, 98, 0.28));
+  filter: drop-shadow(0 6px 12px rgba(145, 169, 247, 0.28));
 }
 .portfolio-mascot:focus-visible {
   outline: 2px solid var(--focus-ring-color);
@@ -641,8 +641,8 @@ a {
   border: 1px solid rgba(94, 234, 212, 0.28);
   border-radius: 1.2rem;
   background: rgba(8, 14, 28, 0.97);
-  color: #e6ddd0;
-  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.56), 0 0 32px rgba(255, 139, 98, 0.12);
+  color: #e2e6ef;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.56), 0 0 32px rgba(145, 169, 247, 0.12);
   backdrop-filter: blur(18px);
 }
 .portfolio-assistant-header {
@@ -661,7 +661,7 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 0.65rem;
   background: rgba(255, 255, 255, 0.04);
-  color: #d3c7b9;
+  color: #d0d6e5;
   cursor: pointer;
 }
 .portfolio-assistant-messages {
@@ -688,7 +688,7 @@ a {
 .portfolio-assistant-message.is-user {
   align-self: flex-end;
   border-color: rgba(45, 212, 191, 0.23);
-  background: rgba(255, 139, 98, 0.12);
+  background: rgba(145, 169, 247, 0.12);
 }
 .portfolio-assistant-suggestions {
   display: flex;
@@ -700,14 +700,14 @@ a {
   padding: 0.5rem 0.65rem;
   border: 1px solid rgba(94, 234, 212, 0.22);
   border-radius: 999px;
-  background: rgba(255, 139, 98, 0.07);
+  background: rgba(145, 169, 247, 0.07);
   color: #99f6e4;
   font-size: 0.75rem;
   text-align: left;
   cursor: pointer;
 }
 .portfolio-assistant-suggestion:hover {
-  background: rgba(255, 139, 98, 0.15);
+  background: rgba(145, 169, 247, 0.15);
 }
 .portfolio-assistant-form {
   display: flex;
@@ -734,7 +734,7 @@ a {
   padding: 0.75rem 0.85rem;
   border: 0;
   border-radius: 0.75rem;
-  background: #ffb197;
+  background: #c4d0ff;
   color: #07131f;
   font-size: 0.8rem;
   font-weight: 700;
@@ -747,7 +747,7 @@ a {
 }
 .portfolio-assistant-note {
   padding: 0 0.95rem 0.85rem;
-  color: #b8b0a5;
+  color: #b1b8ca;
   font-size: 0.68rem;
   line-height: 1.4;
 }
@@ -764,4 +764,71 @@ a {
   .portfolio-assistant-trigger {
     transition: none;
   }
+}
+
+/* Credentials share a platinum label; evidence links keep the site accent. */
+.credential-top-rule {
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.credential-label {
+  display: inline-block;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: .2rem .48rem;
+  font: 500 var(--fs-xs)/1.25 var(--font-mono);
+}
+
+.core-domain-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .38rem .6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background-color var(--duration-fast), border-color var(--duration-fast);
+}
+
+.core-domain-link:hover,
+.core-domain-link:focus-visible,
+.core-domain-link[data-active="true"] {
+  background: var(--bg-elevated);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.core-domain-index,
+.core-domain-stat {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+}
+
+.core-domain-index {
+  color: var(--accent-bright);
+  border-inline-end: 1px solid var(--border-strong);
+  padding-inline-end: .45rem;
+}
+
+.core-domain-label,
+.core-domain-stat {
+  display: block;
+}
+
+.core-domain-label {
+  font-size: var(--fs-xs);
+  font-weight: 650;
+}
+
+.core-domain-arrow {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
 }

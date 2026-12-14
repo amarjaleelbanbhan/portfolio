@@ -30,13 +30,13 @@ const roles = [
 
 const floatingChips = [
   { label: 'Python',          color: '#3b82f6', delay: 0   },
-  { label: 'Next.js',         color: '#ff8b62', delay: 0.4 },
-  { label: 'Flutter',         color: '#f97316', delay: 0.8 },
+  { label: 'Next.js',         color: '#91a9f7', delay: 0.4 },
+  { label: 'Flutter',         color: '#a7bbef', delay: 0.8 },
   { label: 'TypeScript',      color: '#797bf3', delay: 1.2 },
-  { label: 'RAG',             color: '#e9b3a0', delay: 1.6 },
+  { label: 'RAG',             color: '#b5bcd0', delay: 1.6 },
   { label: 'Supabase',        color: '#22c55e', delay: 2.0 },
   { label: 'Static Analysis', color: '#e7bf81', delay: 2.4 },
-  { label: 'BLE',             color: '#ff8b62', delay: 2.8 },
+  { label: 'BLE',             color: '#91a9f7', delay: 2.8 },
 ];
 
 function useTypingEffect(strings, typingSpeed = 90, deletingSpeed = 50, pauseMs = 2200) {

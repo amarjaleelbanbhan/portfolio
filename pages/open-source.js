@@ -41,7 +41,7 @@ const repositories = getUpstreamRepositories();
 const stats = getContributionStats();
 
 const MERGED = '#22c55e';
-const PENDING = '#a69a8e';
+const PENDING = '#9da6ba';
 
 const statusOptions = [
   { key: 'all', label: 'All', count: stats.total, color: MERGED },

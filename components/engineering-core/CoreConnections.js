@@ -81,8 +81,8 @@ export default function CoreConnections({ domains, active, detail, reducedMotion
       <mesh ref={core}>
         <octahedronGeometry args={[0.52, detail === 'low' ? 0 : 1]} />
         <meshStandardMaterial
-          color="#ffb197"
-          emissive="#ff8b62"
+          color="#c4d0ff"
+          emissive="#91a9f7"
           emissiveIntensity={0.9}
           roughness={0.25}
           metalness={0.35}
@@ -94,7 +94,7 @@ export default function CoreConnections({ domains, active, detail, reducedMotion
       {detail !== 'low' && (
         <mesh ref={shell}>
           <icosahedronGeometry args={[0.95, 1]} />
-          <meshBasicMaterial color="#ff8b62" wireframe transparent opacity={0.12} />
+          <meshBasicMaterial color="#91a9f7" wireframe transparent opacity={0.12} />
         </mesh>
       )}
 

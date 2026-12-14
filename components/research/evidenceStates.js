@@ -36,7 +36,7 @@ export const EVIDENCE_STATE = {
   'not-built': {
     label: 'Not built, or not run',
     short: 'Not built',
-    color: '#a69a8e',
+    color: '#9da6ba',
     detail:
       'Planned, proposed or pre-registered, and not done. Listed so that absence is visible rather than inferred from silence.',
   },

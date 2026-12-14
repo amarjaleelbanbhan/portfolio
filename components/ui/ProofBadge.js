@@ -18,9 +18,9 @@ const PROOF = {
   'merged-pr': { label: 'Merged PR', color: '#22c55e' },
   // Grey, not green, and it never says "merged": an open request must not read
   // as a landed change anywhere on the site.
-  'pull-request': { label: 'Pull Request', color: '#a69a8e' },
-  'package-release': { label: 'Package', color: '#ff8b62' },
-  deployment: { label: 'Deployment', color: '#ff8b62' },
+  'pull-request': { label: 'Pull Request', color: '#9da6ba' },
+  'package-release': { label: 'Package', color: '#91a9f7' },
+  deployment: { label: 'Deployment', color: '#91a9f7' },
   'research-result': { label: 'Research Result', color: '#af63f8' },
   ci: { label: 'CI', color: '#38bdf8' },
   demo: { label: 'Demo', color: '#986ef7' },

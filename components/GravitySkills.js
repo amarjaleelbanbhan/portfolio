@@ -58,7 +58,7 @@ export default function GravitySkills() {
     Composite.add(world, walls);
 
     // Create skill pills
-    const colors = ['#ff8b62', '#00ff88', '#ff00ff', '#00d4ff', '#88ff00'];
+    const colors = ['#91a9f7', '#00ff88', '#ff00ff', '#00d4ff', '#88ff00'];
     const skillBodies = SKILLS.map((skill, index) => {
       const pillWidth = skill.length * 12 + 40;
       const pillHeight = 40;
@@ -119,7 +119,7 @@ export default function GravitySkills() {
         context.textBaseline = 'middle';
         
         // Add glow effect
-        context.shadowColor = body.skillColor || '#ff8b62';
+        context.shadowColor = body.skillColor || '#91a9f7';
         context.shadowBlur = 10;
         
         context.fillText(body.label, 0, 0);

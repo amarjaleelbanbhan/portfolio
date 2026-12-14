@@ -141,7 +141,7 @@ export default function TerminalGame() {
           height={600}
           recycle={false}
           numberOfPieces={200}
-          colors={['#ff8b62', '#00ff88', '#ff00ff', '#ffffff']}
+          colors={['#91a9f7', '#00ff88', '#ff00ff', '#ffffff']}
           style={{ position: 'absolute', top: 0, left: 0, pointerEvents: 'none' }}
         />
       )}

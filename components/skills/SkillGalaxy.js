@@ -40,7 +40,7 @@ import { duration, ease } from '@/lib/motion';
 const AMBIENT_MIN_WEIGHT = 2;
 
 const CATEGORY_ACCENT = {
-  Languages: '#ff8b62',
+  Languages: '#91a9f7',
   Frontend: '#38bdf8',
   Backend: '#22c55e',
   AI: '#986ef7',
@@ -201,7 +201,7 @@ export default function SkillGalaxy({
       {/* Islands. One per category that actually has skills. */}
       <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {graph.categories.map((group) => {
-          const accent = CATEGORY_ACCENT[group.category] ?? '#ff8b62';
+          const accent = CATEGORY_ACCENT[group.category] ?? '#91a9f7';
           const categoryActive = activeCategory === group.category;
           return (
             <section
@@ -221,7 +221,7 @@ export default function SkillGalaxy({
                   // A control, not a chip: 44px on touch and still above the 24px
                   // pointer minimum on a desktop pointer.
                   className="font-code text-[10px] uppercase tracking-[0.2em] inline-flex items-center gap-2 min-h-[44px] sm:min-h-[32px] transition-colors"
-                  style={{ color: categoryActive ? accent : '#b8b0a5' }}
+                  style={{ color: categoryActive ? accent : '#b1b8ca' }}
                 >
                   <span
                     aria-hidden="true"
@@ -268,8 +268,8 @@ export default function SkillGalaxy({
                             ? `${node.color}24`
                             : isNeighbour
                               ? `${node.color}12`
-                              : 'rgba(16,14,13,0.55)',
-                          color: isSelected || isNeighbour ? node.color : '#d3c7b9',
+                              : 'rgba(15, 16, 22,0.55)',
+                          color: isSelected || isNeighbour ? node.color : '#d0d6e5',
                           boxShadow: isSelected ? `0 0 22px -6px ${node.color}` : 'none',
                         }}
                       >
