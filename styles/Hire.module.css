@@ -1,17 +1,17 @@
 .page{
-  --bg:#0b0b0b;
+  --bg:#000000;
   --bg-soft:#0b1727;
   --panel:#0f1f33;
   --line:rgba(255,255,255,.10);
-  --text:#f0f2f7;
+  --text:#f0f2ef;
   --muted:#8ea0b4;
-  --accent:#b2c3ff;
+  --accent:#d2dbda;
   --accent-soft:#99f6e4;
   min-height:100vh;
   color:var(--text);
   background:
     radial-gradient(circle at 8% 8%,rgba(45,212,191,.08),transparent 26%),
-    linear-gradient(180deg,#06101c 0%,#0b0b0b 45%,#081422 100%);
+    linear-gradient(180deg,#06101c 0%,#000000 45%,#081422 100%);
 }
 
 .header{
@@ -34,7 +34,7 @@
 .brand small{margin-top:5px;color:#718398;font-size:10px;letter-spacing:.05em}
 .mark{
   width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
-  background:linear-gradient(145deg,#c4d0ff,#91a9f7);color:#04251f;font-weight:900;font-size:19px;
+  background:linear-gradient(145deg,#ebefed,#b5c1c6);color:#04251f;font-weight:900;font-size:19px;
   box-shadow:0 12px 30px rgba(45,212,191,.16);
 }
 .headerActions{display:flex;align-items:center;gap:16px}
@@ -67,7 +67,7 @@
 .heroButtons{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .primaryButton,.secondaryButton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:850;text-decoration:none;transition:.2s ease}
 .primaryButton{background:var(--accent);color:#05211d;box-shadow:0 12px 34px rgba(45,212,191,.18)}
-.primaryButton:hover{transform:translateY(-2px);background:#c4d0ff}
+.primaryButton:hover{transform:translateY(-2px);background:#ebefed}
 .secondaryButton{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.025);color:#e7eef5}
 .secondaryButton:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.23)}
 .trustRow{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:#74879b;font-size:11px}
@@ -99,7 +99,7 @@
 .serviceCard{position:relative;min-height:360px;padding:28px;border:1px solid rgba(255,255,255,.08);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.018));display:flex;flex-direction:column;transition:.22s ease}
 .serviceCard:hover{transform:translateY(-5px);border-color:rgba(94,234,212,.22);background:linear-gradient(180deg,rgba(45,212,191,.05),rgba(255,255,255,.018))}
 .serviceCard:last-child{grid-column:1/-1;min-height:300px}
-.cardNumber{position:absolute;right:24px;top:22px;color:#9da6ba;font-size:12px;font-weight:900;letter-spacing:.12em}
+.cardNumber{position:absolute;right:24px;top:22px;color:#a9b1ad;font-size:12px;font-weight:900;letter-spacing:.12em}
 .cardKicker{margin:0;color:#68e4d2;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
 .serviceCard h3{max-width:650px;margin:46px 0 14px;font-size:clamp(25px,2.4vw,34px);line-height:1.12;letter-spacing:-.035em}
 .cardText{max-width:720px;margin:0;color:#8799ac;font-size:14px;line-height:1.68}
@@ -126,7 +126,7 @@
 .fitCards b{font-size:15px;color:#f5f8fb}
 .fitCards p{margin:8px 0 0;color:#8597aa;font-size:13px;line-height:1.65}
 
-.finalCta{text-align:center;padding:clamp(90px,10vw,140px) 20px;background:radial-gradient(circle at 50% 20%,rgba(45,212,191,.12),transparent 34%),#0b0b0b}
+.finalCta{text-align:center;padding:clamp(90px,10vw,140px) 20px;background:radial-gradient(circle at 50% 20%,rgba(45,212,191,.12),transparent 34%),#000000}
 .finalCta h2{max-width:900px;margin:0 auto}
 .finalCta>p:not(.eyebrow){max-width:690px;margin:20px auto 30px;color:#8ea0b3;font-size:16px;line-height:1.7}
 .finalCta .primaryButton{margin:0 auto}
@@ -135,7 +135,7 @@
 .finalLinks a:hover{color:#d9e4ec}
 
 .footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px clamp(20px,6vw,94px);background:#050d17;border-top:1px solid rgba(255,255,255,.06)}
-.footer p{margin:0;color:#9da6ba;font-size:10px}
+.footer p{margin:0;color:#a9b1ad;font-size:10px}
 
 @media(max-width:1020px){
   .hero{grid-template-columns:1fr;min-height:auto}

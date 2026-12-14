@@ -727,7 +727,7 @@ export function getSkillGraph(): SkillGraph {
     slug: skill.slug,
     label: skill.shortName ?? skill.name,
     category: skill.category,
-    color: skill.color ?? '#91a9f7',
+    color: skill.color ?? '#b5c1c6',
     evidenceCount:
       skill.projectSlugs.length + skill.researchSlugs.length + skill.contributionIds.length,
   }));
@@ -852,12 +852,12 @@ export function getProductionSystemCount(): number {
 // ─────────────────────────── Engineering domains ───────────────────────────
 
 const DOMAIN_COLORS: Record<Domain, string> = {
-  product: '#91a9f7',
-  ai: '#c2afd6',
-  security: '#e7bf81',
-  systems: '#a7bdc9',
-  research: '#d5b0bd',
-  'open-source': '#a3c6ae',
+  product: '#b5c1c6',
+  ai: '#bcc3bd',
+  security: '#d2b99c',
+  systems: '#bbc8c7',
+  research: '#c8a9a2',
+  'open-source': '#c0cbbb',
 };
 
 /** Domain accent, matching --domain-* in styles/tokens.css. */

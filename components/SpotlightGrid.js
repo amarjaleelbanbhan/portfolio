@@ -80,7 +80,7 @@ export default function SpotlightGrid() {
         className="relative rounded-2xl bg-midnight/50 p-6 md:p-8 overflow-hidden"
         style={{
           background: isHovering
-            ? `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(145, 169, 247, 0.06), transparent 40%)`
+            ? `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(181, 193, 198, 0.06), transparent 40%)`
             : 'transparent',
         }}
       >
@@ -173,20 +173,20 @@ function SpotlightCard({ skill, mousePosition, containerRef, isHovering }) {
       style={{
         // The resting border is faint but present: without it the cards are
         // invisible until hovered, which leaves a touch user with nothing.
-        border: `1px solid rgba(145, 169, 247, ${Math.max(borderOpacity * 0.8, 0.14)})`,
+        border: `1px solid rgba(181, 193, 198, ${Math.max(borderOpacity * 0.8, 0.14)})`,
         background: isNear
-          ? `radial-gradient(circle at center, rgba(145, 169, 247, ${glowIntensity * 0.15}) 0%, transparent 70%)`
+          ? `radial-gradient(circle at center, rgba(181, 193, 198, ${glowIntensity * 0.15}) 0%, transparent 70%)`
           : 'transparent',
-        textShadow: isNear ? `0 0 ${10 * intensity}px rgba(145, 169, 247, ${intensity})` : 'none',
+        textShadow: isNear ? `0 0 ${10 * intensity}px rgba(181, 193, 198, ${intensity})` : 'none',
         boxShadow: isNear
-          ? `0 0 ${20 * intensity}px rgba(145, 169, 247, ${glowIntensity}), inset 0 0 ${15 * intensity}px rgba(145, 169, 247, ${glowIntensity * 0.3})`
+          ? `0 0 ${20 * intensity}px rgba(181, 193, 198, ${glowIntensity}), inset 0 0 ${15 * intensity}px rgba(181, 193, 198, ${glowIntensity * 0.3})`
           : 'none',
       }}
     >
       <span
         className="block transition-colors duration-150 group-hover:text-neon-cyan"
         style={{
-          color: isNear ? `rgba(145, 169, 247, ${0.6 + intensity * 0.4})` : 'rgba(203, 213, 225, 0.85)',
+          color: isNear ? `rgba(181, 193, 198, ${0.6 + intensity * 0.4})` : 'rgba(203, 213, 225, 0.85)',
         }}
       >
         {skill.name}

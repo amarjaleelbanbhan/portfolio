@@ -50,7 +50,7 @@ export default function ChangedFiles({ diff, accent }) {
             <li key={file.path} className="flex items-center gap-2.5 min-w-0">
               <span
                 className="font-code text-[11px] truncate min-w-0 flex-1"
-                style={{ color: test ? accent : '#b1b8ca' }}
+                style={{ color: test ? accent : '#b6beb8' }}
                 title={file.path}
               >
                 {file.path}

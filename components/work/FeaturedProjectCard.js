@@ -208,7 +208,7 @@ export default function FeaturedProjectCard({
               <Link
                 href={`/work/${project.slug}`}
                 className="inline-flex items-center gap-1.5 text-xs font-code font-semibold px-3 py-2 min-h-[44px] sm:min-h-0 sm:py-1.5 rounded-md transition-colors"
-                style={{ background: accent, color: '#0b0b0b' }}
+                style={{ background: accent, color: '#000000' }}
               >
                 Read the case study
                 <span aria-hidden="true">→</span>

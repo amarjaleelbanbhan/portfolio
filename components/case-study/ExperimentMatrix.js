@@ -89,7 +89,7 @@ export default function ExperimentMatrix({
                       aria-pressed={isActive}
                       className="w-full min-h-[44px] sm:min-h-0 font-code text-[9px] uppercase tracking-wide px-1 py-2 rounded transition-colors"
                       style={{
-                        color: isActive ? accent : '#b1b8ca',
+                        color: isActive ? accent : '#b6beb8',
                         background: isActive ? `${accent}1f` : 'transparent',
                       }}
                     >
@@ -112,7 +112,7 @@ export default function ExperimentMatrix({
                       aria-pressed={rowActive}
                       className="w-full min-h-[44px] sm:min-h-0 text-left font-code text-[10px] uppercase tracking-wide px-1.5 py-2 rounded transition-colors whitespace-nowrap"
                       style={{
-                        color: rowActive ? accent : '#d0d6e5',
+                        color: rowActive ? accent : '#ced4cf',
                         background: rowActive ? `${accent}1f` : 'transparent',
                       }}
                     >
@@ -147,7 +147,7 @@ export default function ExperimentMatrix({
                           style={{
                             background: cell ? `${accent}${Math.round(intensity * 40 + 8).toString(16).padStart(2, '0')}` : 'transparent',
                             borderColor: isActive ? accent : cell?.best ? `${accent}66` : 'rgba(255,255,255,0.06)',
-                            color: cell ? '#e2e6ef' : '#475569',
+                            color: cell ? '#e2e6e2' : '#475569',
                             boxShadow: isActive ? `0 0 0 1px ${accent}` : 'none',
                           }}
                         >

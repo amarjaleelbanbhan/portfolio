@@ -28,8 +28,8 @@ export default function CoreFallback({ domains, active }) {
       >
         <defs>
           <radialGradient id="core-glow">
-            <stop offset="0%" stopColor="#91a9f7" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#91a9f7" stopOpacity="0" />
+            <stop offset="0%" stopColor="#b5c1c6" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#b5c1c6" stopOpacity="0" />
           </radialGradient>
         </defs>
 
@@ -41,7 +41,7 @@ export default function CoreFallback({ domains, active }) {
           cy={CENTRE}
           r={RADIUS}
           fill="none"
-          stroke="#91a9f7"
+          stroke="#b5c1c6"
           strokeOpacity="0.14"
           strokeDasharray="3 5"
         />
@@ -86,8 +86,8 @@ export default function CoreFallback({ domains, active }) {
         })}
 
         {/* Central core, drawn last so it sits above the links. */}
-        <circle cx={CENTRE} cy={CENTRE} r={15} fill="#0b0b0b" stroke="#c4d0ff" strokeWidth="1.5" />
-        <circle cx={CENTRE} cy={CENTRE} r={6} fill="#91a9f7" />
+        <circle cx={CENTRE} cy={CENTRE} r={15} fill="#000000" stroke="#ebefed" strokeWidth="1.5" />
+        <circle cx={CENTRE} cy={CENTRE} r={6} fill="#b5c1c6" />
       </svg>
     </div>
   );

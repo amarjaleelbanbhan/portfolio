@@ -72,7 +72,7 @@ export default function EngineeringCore() {
           style={{
             background: activeDomain
               ? `radial-gradient(circle, ${activeDomain.color}26, transparent 70%)`
-              : 'radial-gradient(circle, rgba(145, 169, 247,0.16), transparent 70%)',
+              : 'radial-gradient(circle, rgba(181, 193, 198,0.16), transparent 70%)',
             transition: 'background var(--duration-slow) cubic-bezier(0.16,1,0.3,1)',
           }}
         />

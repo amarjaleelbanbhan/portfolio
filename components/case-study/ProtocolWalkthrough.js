@@ -22,7 +22,7 @@ import { duration, ease } from '@/lib/motion';
 const STATUS = {
   live: { label: 'Runs on real hardware', color: '#22c55e', mark: '●' },
   simulated: { label: 'Simulated only', color: '#f59e0b', mark: '◐' },
-  'not-implemented': { label: 'Not implemented', color: '#9da6ba', mark: '○' },
+  'not-implemented': { label: 'Not implemented', color: '#a9b1ad', mark: '○' },
 };
 
 const W = 320;
@@ -62,7 +62,7 @@ export default function ProtocolWalkthrough({ walkthrough, accent, reduced = fal
               y={14}
               textAnchor="middle"
               className="font-code"
-              style={{ fontSize: 7, fill: '#b1b8ca', letterSpacing: '0.1em' }}
+              style={{ fontSize: 7, fill: '#b6beb8', letterSpacing: '0.1em' }}
             >
               ILLUSTRATIVE PROTOCOL SIMULATION
             </text>
@@ -79,7 +79,7 @@ export default function ProtocolWalkthrough({ walkthrough, accent, reduced = fal
                     y1={a.y}
                     x2={b.x - 16}
                     y2={b.y}
-                    stroke={link.established ? accent : '#9da6ba'}
+                    stroke={link.established ? accent : '#a9b1ad'}
                     strokeOpacity={lit ? 0.95 : link.established ? 0.35 : 0.2}
                     strokeWidth={lit ? 2 : 1}
                     strokeDasharray={link.established ? undefined : '3 3'}
@@ -93,7 +93,7 @@ export default function ProtocolWalkthrough({ walkthrough, accent, reduced = fal
                       y={a.y - 8}
                       textAnchor="middle"
                       className="font-code"
-                      style={{ fontSize: 6, fill: '#9da6ba' }}
+                      style={{ fontSize: 6, fill: '#a9b1ad' }}
                     >
                       NO LINK
                     </text>
@@ -124,8 +124,8 @@ export default function ProtocolWalkthrough({ walkthrough, accent, reduced = fal
                     width={22}
                     height={36}
                     rx={4}
-                    fill="rgba(15, 16, 22,0.92)"
-                    stroke={node.inRange ? accent : '#9da6ba'}
+                    fill="rgba(17, 20, 20,0.92)"
+                    stroke={node.inRange ? accent : '#a9b1ad'}
                     strokeOpacity={lit ? 1 : 0.45}
                     strokeWidth={lit ? 1.6 : 1}
                   />
@@ -142,7 +142,7 @@ export default function ProtocolWalkthrough({ walkthrough, accent, reduced = fal
                     y={p.y + 32}
                     textAnchor="middle"
                     className="font-code"
-                    style={{ fontSize: 6.5, fill: node.inRange ? '#b1b8ca' : '#9da6ba' }}
+                    style={{ fontSize: 6.5, fill: node.inRange ? '#b6beb8' : '#a9b1ad' }}
                   >
                     {node.label}
                   </text>

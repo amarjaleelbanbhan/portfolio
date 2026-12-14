@@ -67,7 +67,7 @@ const DOMAIN_LABELS = {
  * returns nothing.
  */
 const filterDomains = [
-  { key: 'all', label: 'All', color: '#91a9f7', count: allProjects.length },
+  { key: 'all', label: 'All', color: '#b5c1c6', count: allProjects.length },
   ...DOMAINS.map((domain) => ({
     key: domain,
     label: DOMAIN_LABELS[domain] ?? domain,

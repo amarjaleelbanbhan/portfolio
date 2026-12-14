@@ -56,7 +56,7 @@ export default function VerifiedDiagram({ color, reduced = false }) {
       <DiagramLink d={OUT} color={color} reduced={reduced} delay={1} />
 
       {/* Evidence report — a document shape, not invented scanner output. */}
-      <rect x={130} y={140} width={72} height={38} rx={4} fill="rgba(15, 16, 22,0.85)" stroke={color} strokeOpacity={0.6} />
+      <rect x={130} y={140} width={72} height={38} rx={4} fill="rgba(17, 20, 20,0.85)" stroke={color} strokeOpacity={0.6} />
       <rect x={138} y={148} width={40} height={3} rx={1.5} fill={color} fillOpacity={0.75} />
       <rect x={138} y={156} width={54} height={2.5} rx={1.25} fill={color} fillOpacity={0.35} />
       <rect x={138} y={163} width={48} height={2.5} rx={1.25} fill={color} fillOpacity={0.35} />

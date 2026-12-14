@@ -23,11 +23,11 @@ const MOUSE_RADIUS = 140;
 const PARALLAX_STRENGTH = 26; // px of drift at full depth
 
 const COLORS = [
-  [145, 169, 247],   // neon-cyan
-  [186, 196, 223],    // neon-green
-  [108, 123, 169],   // neon-magenta
-  [145, 169, 247],   // cyan weighted higher
-  [145, 169, 247],
+  [181, 193, 198],   // neon-cyan
+  [174, 186, 175],    // neon-green
+  [93, 110, 117],   // neon-magenta
+  [181, 193, 198],   // cyan weighted higher
+  [181, 193, 198],
 ];
 
 class Particle {

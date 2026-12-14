@@ -35,7 +35,7 @@ export default function PortraitOrbit({
         className="absolute inset-[-4px] rounded-full"
         style={{
           background:
-            'conic-gradient(from 0deg, rgba(145, 169, 247,0) 0%, rgba(145, 169, 247,0.6) 25%, rgba(181, 188, 208,0.4) 50%, rgba(34,197,94,0.3) 75%, rgba(145, 169, 247,0) 100%)',
+            'conic-gradient(from 0deg, rgba(181, 193, 198,0) 0%, rgba(181, 193, 198,0.6) 25%, rgba(153, 159, 153,0.4) 50%, rgba(34,197,94,0.3) 75%, rgba(181, 193, 198,0) 100%)',
           borderRadius: '50%',
           padding: '1.5px',
         }}
@@ -80,7 +80,7 @@ export default function PortraitOrbit({
       >
         <div
           className={`absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1 rounded-full bg-neon-cyan ${compact ? 'w-1.5 h-1.5' : 'w-3 h-3'}`}
-          style={{ boxShadow: '0 0 10px rgba(145, 169, 247,0.8), 0 0 20px rgba(145, 169, 247,0.4)' }}
+          style={{ boxShadow: '0 0 10px rgba(181, 193, 198,0.8), 0 0 20px rgba(181, 193, 198,0.4)' }}
         />
       </motion.div>
 
@@ -93,7 +93,7 @@ export default function PortraitOrbit({
       >
         <div
           className={`absolute bottom-2 right-0 rounded-full bg-neon-magenta ${compact ? 'w-1.5 h-1.5' : 'w-2.5 h-2.5'}`}
-          style={{ boxShadow: '0 0 10px rgba(181, 188, 208,0.8), 0 0 20px rgba(181, 188, 208,0.4)' }}
+          style={{ boxShadow: '0 0 10px rgba(153, 159, 153,0.8), 0 0 20px rgba(153, 159, 153,0.4)' }}
         />
       </motion.div>
 

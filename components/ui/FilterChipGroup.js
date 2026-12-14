@@ -28,7 +28,7 @@ export default function FilterChipGroup({ label, idPrefix, options, active, onCh
     <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
       {options.map((option) => {
         const isActive = active === option.key;
-        const color = option.color ?? '#91a9f7';
+        const color = option.color ?? '#b5c1c6';
         return (
           <button
             key={option.key}
@@ -49,7 +49,7 @@ export default function FilterChipGroup({ label, idPrefix, options, active, onCh
             ].join(' ')}
             style={{
               borderColor: isActive ? color : 'rgba(255,255,255,0.10)',
-              background: isActive ? `${color}1f` : 'rgba(15, 16, 22,0.6)',
+              background: isActive ? `${color}1f` : 'rgba(17, 20, 20,0.6)',
               boxShadow: isActive ? `0 0 20px -8px ${color}` : 'none',
             }}
           >

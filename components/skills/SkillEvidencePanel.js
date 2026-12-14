@@ -20,7 +20,7 @@ import { statusLabel } from '@/components/ui/StatusBadge';
 import { duration, ease } from '@/lib/motion';
 
 const GROUPS = [
-  { key: 'projects', label: 'Built into', color: '#91a9f7' },
+  { key: 'projects', label: 'Built into', color: '#b5c1c6' },
   { key: 'research', label: 'Used in research', color: '#af63f8' },
   { key: 'contributions', label: 'Upstream contributions', color: '#22c55e' },
 ];
@@ -41,7 +41,7 @@ function EvidenceRow({ item, color }) {
   );
 
   const className =
-    'group flex items-center gap-2.5 w-full rounded-lg border border-white/8 bg-[rgba(15, 16, 22,0.5)] px-3 py-2.5 min-h-[44px] hover:border-white/20 transition-colors';
+    'group flex items-center gap-2.5 w-full rounded-lg border border-white/8 bg-[rgba(17, 20, 20,0.5)] px-3 py-2.5 min-h-[44px] hover:border-white/20 transition-colors';
 
   return item.external ? (
     <a href={item.href} target="_blank" rel="noopener noreferrer" className={className}>

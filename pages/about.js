@@ -404,7 +404,7 @@ export default function About() {
             </motion.div>
 
             <div className="mt-6 flex flex-wrap gap-2">
-              <TechTag accent="#91a9f7">{profile.tagline}</TechTag>
+              <TechTag accent="#b5c1c6">{profile.tagline}</TechTag>
             </div>
           </section>
         </main>

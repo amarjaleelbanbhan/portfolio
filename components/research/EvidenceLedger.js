@@ -85,7 +85,7 @@ export default function EvidenceLedger({ overviews, reduced = false }) {
                       aria-pressed={isActive}
                       className="w-full font-code text-[9px] uppercase tracking-wide px-1 py-2 rounded transition-colors min-h-[44px]"
                       style={{
-                        color: isActive ? meta.color : '#b1b8ca',
+                        color: isActive ? meta.color : '#b6beb8',
                         background: isActive ? `${meta.color}1f` : 'transparent',
                       }}
                     >
@@ -157,7 +157,7 @@ export default function EvidenceLedger({ overviews, reduced = false }) {
                               : value > 0
                                 ? `${meta.color}3d`
                                 : 'rgba(255,255,255,0.06)',
-                            color: value === 0 ? '#475569' : '#e2e6ef',
+                            color: value === 0 ? '#475569' : '#e2e6e2',
                             boxShadow: isActive ? `0 0 0 1px ${meta.color}` : 'none',
                           }}
                         >

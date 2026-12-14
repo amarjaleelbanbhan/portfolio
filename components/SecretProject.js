@@ -96,9 +96,9 @@ export default function SecretProject() {
 
       // Draw PLAYER wave (cyan, animated)
       ctx.beginPath();
-      ctx.strokeStyle = '#91a9f7';
+      ctx.strokeStyle = '#b5c1c6';
       ctx.lineWidth = 2;
-      ctx.shadowColor = '#91a9f7';
+      ctx.shadowColor = '#b5c1c6';
       ctx.shadowBlur = 10;
       for (let x = 0; x < width; x++) {
         const y = centerY + Math.sin((x + offsetRef.current) * frequency) * amplitude;
@@ -133,7 +133,7 @@ export default function SecretProject() {
           height={600}
           recycle={false}
           numberOfPieces={150}
-          colors={['#91a9f7', '#00ff88', '#ff00ff', '#ffffff']}
+          colors={['#b5c1c6', '#00ff88', '#ff00ff', '#ffffff']}
           style={{ position: 'absolute', top: 0, left: 0 }}
         />
       )}
