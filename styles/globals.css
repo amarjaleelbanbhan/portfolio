@@ -15,7 +15,7 @@ html {
 
 :root {
   color: var(--text-secondary);
-  background-color: var(--bg-raised);
+  background-color: var(--bg-base);
   /* Legacy aliases. The tokens are canonical; these keep older rules and
      inline styles working without a site-wide rename. */
   --neon-cyan: var(--accent);
@@ -775,7 +775,7 @@ a {
 .credential-label {
   display: inline-block;
   color: var(--text-secondary);
-  background: var(--bg-elevated);
+  background: var(--swatch-brown-black);
   border: 1px solid var(--swatch-slate);
   border-radius: var(--radius-sm);
   padding: .2rem .48rem;

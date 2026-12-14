@@ -31,7 +31,7 @@
      --bg-base is the colour behind the body gradient; the gradient itself
      stays in globals.css because it is a composition, not a token. */
   --bg-base: var(--swatch-black);
-  --bg-raised: var(--swatch-brown-black);
+  --bg-raised: color-mix(in srgb, var(--swatch-graphite) 28%, var(--swatch-black));
   --bg-elevated: var(--swatch-graphite);
 
   /* ── SURFACES ──

@@ -29,7 +29,7 @@ export default {
           500: "#b6beb8",
           600: "#a9b1ad",
         },
-        midnight: "#1a1110",
+        midnight: "#0e1010",
         "midnight-light": "#353839",
         "midnight-deep": "#000000",
         accent: "#b5c1c6",
