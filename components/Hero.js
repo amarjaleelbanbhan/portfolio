@@ -3,20 +3,10 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
 import GlitchText from './GlitchText';
+import HeroProject from './HeroProject';
 import { getDomainColor, getProfile } from '@/lib/content';
 import { duration, ease, fadeUp } from '@/lib/motion';
-
-// The Core is the hero's main visual, but the headline must paint first — the
-// page is never held behind WebGL initialisation.
-const EngineeringCore = dynamic(
-  () => import('./engineering-core/EngineeringCore'),
-  {
-    ssr: false,
-    loading: () => <div className="w-full aspect-square max-w-[520px] mx-auto" />,
-  }
-);
 
 const profile = getProfile();
 
@@ -71,11 +61,6 @@ function useTypingEffect(strings, typingSpeed = 90, deletingSpeed = 50, pauseMs 
   return displayText;
 }
 
-/**
- * The headline doubles as the legend for the Engineering Core: the three
- * disciplines it names are set in the same domain accents the core uses, so the
- * colour language is taught by the sentence before it is used by the diagram.
- */
 function Headline() {
   return (
     <>
@@ -95,7 +80,7 @@ export default function Hero() {
 
       {/* Deep gradient overlays for depth.
           Pinned to a fixed band rather than `inset-0`: the hero grows when the
-          Engineering Core mounts under the thesis, and a blob positioned at
+          project visual stacks under the thesis, and a blob positioned at
           `top-1/3` of a growing container moves with it — which is a 0.159
           layout shift for a decoration nobody is reading. The band is the
           hero's own minimum height, so it never reflows. */}
@@ -105,10 +90,7 @@ export default function Hero() {
         <div className="absolute bottom-0 left-1/3 w-[400px] h-[400px] bg-neon-green/[.015] rounded-full blur-[100px]" />
       </div>
 
-      {/* Floating tech chips — kept, but dimmed. The headline is now the
-          hero's thesis and the core carries the labels, so these drop back to
-          ambient depth instead of reading as a second set of tags. They sit
-          behind the transparent canvas, which is where the depth comes from. */}
+      {/* Ambient tech labels sit behind the hero. */}
       <div className="absolute inset-x-0 top-0 h-[92vh] pointer-events-none overflow-hidden">
         {floatingChips.map((chip, i) => (
           <motion.div
@@ -139,12 +121,6 @@ export default function Hero() {
       <div className="section-container relative w-full" style={{ zIndex: 1 }}>
         <div className="grid gap-10 lg:gap-12 lg:grid-cols-[1.05fr_1fr] items-center">
 
-          {/* ─── Left: the thesis ───
-              First in source and first in the grid at every width. The core
-              used to be ordered above it on narrow screens, which put the
-              headline 1594px down at 360px — two screens of scrolling before
-              the page says what it is. The core is still there, directly
-              underneath. */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -229,9 +205,8 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* ─── Right: the Engineering Core ─── */}
           <div className="order-2 w-full">
-            <EngineeringCore />
+            <HeroProject />
           </div>
 
         </div>

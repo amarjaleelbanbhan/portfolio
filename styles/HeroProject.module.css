@@ -1,0 +1,113 @@
+.feature {
+  margin: 0 auto;
+  max-width: 520px;
+  width: 100%;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--swatch-blue-charcoal) 27%, black), var(--swatch-black) 64%);
+  color: var(--text-primary);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  column-gap: 1.25rem;
+}
+
+.kicker {
+  margin-bottom: .38rem;
+  font: 500 .68rem/1.4 var(--font-mono);
+  letter-spacing: .12em;
+  color: var(--text-muted);
+}
+
+.header h2 {
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -.028em;
+}
+
+.caseLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  font-size: .8rem;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: .23rem;
+}
+
+.caseLink:hover {
+  color: var(--text-primary);
+}
+
+.drawing {
+  display: block;
+  margin: .75rem 0 .16rem;
+  width: 100%;
+  height: auto;
+  color: var(--text-secondary);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .35rem;
+}
+
+.controls button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(.22rem, .8vw, .55rem);
+  min-width: 0;
+  min-height: 44px;
+  padding: .28rem .13rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  background: transparent;
+  font-size: clamp(.71rem, 1.5vw, .86rem);
+  font-weight: 560;
+  line-height: 1.2;
+}
+
+.controls button span {
+  font: 400 .64rem var(--font-mono);
+  color: var(--text-muted);
+}
+
+.controls button:hover {
+  background: var(--swatch-graphite);
+}
+
+.controls button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--swatch-blue-charcoal);
+  color: var(--text-primary);
+}
+
+.explanation {
+  margin-top: .95rem;
+  min-height: 4em;
+  color: var(--text-primary);
+  font-size: .88rem;
+  font-weight: 580;
+  line-height: 1.55;
+}
+
+.explanation span {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawing * {
+    transition: none;
+  }
+}
