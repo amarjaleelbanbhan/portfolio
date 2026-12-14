@@ -100,9 +100,9 @@ export default function Hero() {
           layout shift for a decoration nobody is reading. The band is the
           hero's own minimum height, so it never reflows. */}
       <div className="absolute inset-x-0 top-0 h-[92vh] pointer-events-none overflow-hidden">
-        <div className="absolute -top-32 -left-32 w-[600px] h-[600px] bg-neon-cyan/6 rounded-full blur-[120px]" />
-        <div className="absolute top-1/3 -right-48 w-[500px] h-[500px] bg-neon-magenta/5 rounded-full blur-[120px]" />
-        <div className="absolute bottom-0 left-1/3 w-[400px] h-[400px] bg-neon-green/4 rounded-full blur-[100px]" />
+        <div className="absolute -top-32 -left-32 w-[600px] h-[600px] bg-neon-cyan/[.025] rounded-full blur-[120px]" />
+        <div className="absolute top-1/3 -right-48 w-[500px] h-[500px] bg-neon-magenta/[.025] rounded-full blur-[120px]" />
+        <div className="absolute bottom-0 left-1/3 w-[400px] h-[400px] bg-neon-green/[.015] rounded-full blur-[100px]" />
       </div>
 
       {/* Floating tech chips — kept, but dimmed. The headline is now the

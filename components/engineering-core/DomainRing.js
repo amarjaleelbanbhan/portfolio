@@ -36,7 +36,7 @@ function DomainLink({ domain, index, isActive, onHover, onFocus, onSelect, layou
         delay: 0.5 + index * stagger.normal,
         ease: ease.outExpo,
       }}
-      className={positioned ? 'absolute' : 'w-full'}
+      className={positioned ? 'absolute w-max' : 'w-full'}
       style={positioned ? { ...ringPercent(domain.angle), translate: '-50% -50%' } : undefined}
     >
       <Link
