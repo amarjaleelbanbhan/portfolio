@@ -1,3 +1,4 @@
+import GitHubActivity from '@/components/open-source/GitHubActivity';
 import { useMemo, useState } from 'react';
 import BranchHistory from '@/components/open-source/BranchHistory';
 import { Chapter } from '@/components/journey/Chapter';
@@ -22,8 +23,8 @@ const contributions = getContributionsForDisplay();
 const repositories = getUpstreamRepositories();
 const stats = getContributionStats();
 
-const MERGED = '#22c55e';
-const PENDING = '#8291aa';
+const MERGED = '#9adbb0';
+const PENDING = '#dbd3bc';
 
 const statusOptions = [
   { key: 'all', label: 'All', count: stats.total, color: MERGED },
@@ -34,12 +35,12 @@ const statusOptions = [
 // Areas come from the records, so a filter can never be a button that returns
 // nothing, and a new technical area appears without this file changing.
 const areaOptions = [
-  { key: 'all', label: 'All areas', count: stats.total, color: '#38bdf8' },
+  { key: 'all', label: 'All areas', count: stats.total, color: '#add6b3' },
   ...getContributionAreas().map((area) => ({
     key: area.key,
     label: area.key,
     count: area.count,
-    color: '#38bdf8',
+    color: '#add6b3',
   })),
 ];
 
@@ -47,8 +48,8 @@ const areaOptions = [
 const summary = [
   { key: 'merged', value: stats.merged, label: 'merged upstream', color: MERGED },
   { key: 'open', value: stats.open, label: 'open at last check', color: PENDING },
-  { key: 'repos', value: stats.repositories, label: 'upstream repositories', color: '#38bdf8' },
-  { key: 'files', value: stats.filesChanged, label: 'files changed', color: '#986ef7' },
+  { key: 'repos', value: stats.repositories, label: 'upstream repositories', color: '#add6b3' },
+  { key: 'files', value: stats.filesChanged, label: 'files changed', color: '#eee5cf' },
 ];
 
 export default function OpenSource() {
@@ -94,7 +95,8 @@ export default function OpenSource() {
                 wrote a test for it. That’s the kind of change I like to send upstream.
               </p>
               <div className="bookmarks">
-                <a href="#graph-heading">Explore repositories</a>
+                <a href="#github-activity">GitHub activity</a>
+                <a href="#graph-heading">Repositories</a>
                 <a href="#pull-requests">Read the changes</a>
               </div>
             </div>
@@ -129,21 +131,27 @@ export default function OpenSource() {
             </p>
           </motion.div>
 
+          <GitHubActivity />
+
           {/* ── By repository ── */}
           <motion.section {...fadeUp({ delay: 0.08 })} aria-labelledby="graph-heading" className="mb-10">
             <h2
               id="graph-heading"
-              className="text-xl sm:text-2xl font-bold text-slate-50 tracking-tight mb-1"
+              className="section-heading"
             >
               By repository
             </h2>
             <p className="text-sm text-slate-500 leading-relaxed max-w-2xl mb-4">
-              {stats.repositories} repositories across {stats.organizations} organizations.
+              Pick a repository to filter my changes. Each dot represents one pull request.
             </p>
             <UpstreamGraph
               repositories={repositories}
               selected={repository}
-              onSelect={setRepository}
+              onSelect={(value) => {
+                setRepository(value);
+                setArea('all');
+                setStatus('all');
+              }}
               totalContributions={stats.total}
             />
           </motion.section>

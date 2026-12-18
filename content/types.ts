@@ -143,6 +143,8 @@ export interface ProjectSource {
 
 /** Explicit, optional links. The UI renders only what exists. */
 export interface ProjectLinks {
+  toolkit?: string;
+  review?: string;
   repository?: string;
   demo?: string;
   package?: string;

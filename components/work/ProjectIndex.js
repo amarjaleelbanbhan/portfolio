@@ -4,6 +4,8 @@ import { hasCaseStudy } from '@/lib/content';
 
 const linkNames = {
   repository: 'Code',
+  toolkit: 'Anti-Slop Toolkit',
+  review: 'My code review',
   demo: 'Live demo',
   package: 'Package',
   documentation: 'Documentation',

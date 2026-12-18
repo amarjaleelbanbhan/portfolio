@@ -14,7 +14,7 @@
  * The bar is proportional but never zero-width when there are lines, so a
  * one-line change still reads as a change rather than as nothing.
  */
-const ADDED = '#22c55e';
+const ADDED = '#9adbb0';
 const REMOVED = '#f43f5e';
 
 /** True when the path itself says this is a test file. */

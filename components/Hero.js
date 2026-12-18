@@ -12,7 +12,7 @@ export default function Hero() {
         <div className="arrival-copy">
           <p className="eyeline profession">
             <i aria-hidden="true" />
-            {profile.title}
+            {profile.title} <span className="specialism">/ Applied AI</span>
           </p>
           <h1 id="arrival-title">
             <span>Amar</span>{' '}

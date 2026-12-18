@@ -140,54 +140,6 @@
 .view-modes button {
   font: 0.81rem var(--font-mono);
 }
-.orbit-map {
-  position: relative;
-  aspect-ratio: 1;
-  width: min(100%, 32rem);
-  background: radial-gradient(circle, #13383d77, transparent 66%);
-}
-.orbit-map::before,
-.orbit-map::after {
-  content: '';
-  position: absolute;
-  inset: 6%;
-  border: 1px dashed #8ec6c04d;
-  border-radius: 50%;
-  pointer-events: none;
-}
-.orbit-map::after {
-  inset: 13%;
-  border-style: solid;
-  opacity: 0.46;
-}
-.orbit-map button {
-  position: absolute;
-  z-index: 2;
-  transform: translate(-50%, -50%);
-  border: 1px solid #8fcfc535;
-  background: #0a100d;
-  color: #d2e3e1;
-  border-radius: 4px;
-  min-height: 44px;
-  padding: 0.45rem 0.8rem;
-  font: 500 0.8rem var(--font-mono);
-  white-space: nowrap;
-}
-.orbit-map button[aria-pressed='true'],
-.orbit-map button:hover {
-  border-color: var(--field);
-  color: white;
-  box-shadow: 0 0 24px color-mix(in srgb, var(--field) 20%, transparent);
-}
-.orbit-map button[aria-pressed='true']::before {
-  content: '';
-  display: inline-block;
-  margin-right: 0.45rem;
-  border-radius: 50%;
-  width: 0.5rem;
-  height: 0.5rem;
-  background: var(--field);
-}
 .index-heading {
   display: flex;
   align-items: end;
@@ -509,16 +461,6 @@
   }
   .colour-map {
     aspect-ratio: 1.03;
-  }
-  .orbit-map {
-    width: 85%;
-  }
-  .orbit-map button {
-    font-size: 0.75rem;
-    padding: 0.45rem;
-  }
-  .orbit-map button:last-child {
-    transform: translate(-25%, -50%);
   }
   .night .section-heading {
     font-size: 2.05rem;
@@ -924,6 +866,8 @@
   background: radial-gradient(ellipse at center, #603f273d, transparent 67%);
 }
 .person img {
+  position: relative;
+  z-index: 1;
   width: 80%;
   margin: auto;
   mask-image:
@@ -933,6 +877,8 @@
   mix-blend-mode: screen;
 }
 .person svg {
+  z-index: 0;
+  pointer-events: none;
   width: 100%;
   position: absolute;
   inset: 0;
@@ -1272,4 +1218,204 @@
 .night[data-route='/work/[slug]'] article > section > p {
   max-width: 50rem;
   line-height: 1.78;
+}
+
+.study-record {
+  border-top: 1px solid var(--edge);
+  padding-block: 3rem 4rem;
+}
+.study-record h2 {
+  font: 500 clamp(2rem, 3.2vw, 3.5rem)/1.1 var(--display);
+  letter-spacing: -0.055em;
+  margin-bottom: 2.1rem;
+}
+.study-record ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.study-record li {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 1rem;
+  padding: 1.95rem 0;
+  border-top: 1px solid #d0bb9830;
+  align-items: baseline;
+}
+.study-record li > span {
+  color: #ccbfaa;
+  font: 400 0.91rem var(--font-mono);
+}
+.study-record h3 {
+  font: 500 clamp(1.4rem, 2vw, 2rem)/1.25 var(--display);
+  letter-spacing: -0.035em;
+}
+.study-record li p {
+  margin: 0.45rem 0 0;
+  color: var(--sub);
+  font-size: 1rem;
+}
+.study-record li p:first-of-type {
+  color: var(--tone);
+}
+.night .specialism {
+  color: var(--sub);
+}
+.neuron-lab svg {
+  width: 100%;
+  max-width: 31rem;
+  margin: auto;
+  font-family: var(--font-mono);
+}
+.neuron-lab .pulse {
+  stroke: #b9e28d;
+  stroke-dasharray: 3 8;
+  stroke-linecap: round;
+}
+.night:not(.still) .neuron-lab .pulse {
+  animation: transmit-neuron 1s linear infinite;
+}
+@keyframes transmit-neuron {
+  to {
+    stroke-dashoffset: -33;
+  }
+}
+.neuron-lab label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font: 400 0.92rem var(--font-mono);
+}
+.neuron-lab input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  accent-color: #b4da98;
+}
+.neuron-lab label span {
+  min-width: 4ch;
+}
+@media (max-width: 760px) {
+  .study-record li {
+    grid-template-columns: 1fr;
+  }
+  .night .eyeline.profession {
+    gap: 0.55rem;
+    letter-spacing: 0.09em;
+    font-size: clamp(0.65rem, 3.05vw, 0.76rem);
+  }
+  .night .lab-feature .project-tabs {
+    gap: 0.05rem 1rem;
+  }
+}
+
+.orbit-figure {
+  width: 100%;
+  min-width: 0;
+}
+.orbit-map {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1;
+  width: min(100%, 30rem);
+  margin: auto;
+  background: radial-gradient(circle, #1c3027a1, transparent 68%);
+}
+.orbital-routes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.orbit-map .waypoint {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 21%;
+  min-height: 44px;
+  color: #b4c7b6;
+  z-index: 2;
+}
+.waypoint svg {
+  width: clamp(38px, 3.65vw, 49px);
+  transition:
+    transform 0.4s,
+    color 0.3s;
+  overflow: visible;
+}
+.night .waypoint span {
+  position: absolute;
+  top: calc(100% + 0.28rem);
+  font: 500 clamp(0.68rem, 1vw, 0.81rem) var(--font-mono);
+  white-space: nowrap;
+  color: inherit;
+  background: var(--ink);
+  padding: 0.05rem 0.25rem;
+}
+.waypoint .bezel {
+  opacity: 0;
+  transform-origin: center;
+}
+.orbit-map .waypoint:is(:hover, :focus-visible, [aria-pressed='true']) {
+  color: #def9be;
+}
+.waypoint:is(:hover, :focus-visible, [aria-pressed='true']) svg {
+  transform: scale(1.14);
+}
+.waypoint:is(:hover, :focus-visible, [aria-pressed='true']) .bezel {
+  opacity: 1;
+}
+.night:not(.still) .waypoint:is(:hover, :focus-visible, [aria-pressed='true']) .bezel {
+  animation: sensor 16s linear infinite;
+}
+.night:not(.still) .transmission {
+  animation: orbit-transmit 1.82s linear infinite;
+}
+@keyframes sensor {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes orbit-transmit {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.orbit-detail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  border-top: 1px solid var(--edge);
+  padding: 1rem 0;
+}
+.orbit-detail strong {
+  font: 500 1.18rem var(--display);
+  letter-spacing: -0.02em;
+}
+.orbit-detail p,
+.orbit-detail button {
+  color: var(--sub);
+  font: 400 0.8rem/1.6 var(--font-mono);
+  margin: 0.3rem 0 0;
+}
+.orbit-detail button {
+  color: var(--sea);
+  min-height: 44px;
+}
+.orbit-detail button:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (max-width: 420px) {
+  .orbit-figure {
+    margin-block: 0.5rem 1rem;
+  }
+  .orbit-detail {
+    margin-top: 0.8rem;
+  }
 }

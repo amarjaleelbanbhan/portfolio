@@ -12,6 +12,7 @@
  * between explaining a system and implying a recording of one.
  */
 import { useEffect, useState, useRef } from 'react';
+import useDocumentVisible from '@/lib/useDocumentVisible';
 import { countLabel } from '@/lib/journey';
 import dynamic from 'next/dynamic';
 
@@ -51,46 +52,54 @@ const ink = {
   systems: '#b7dabc',
   'open-source': '#a0e3ac',
 };
-export default function StageDiagram({ stage, reduced = false }) {
+export default function StageDiagram({ stage, reduced = false, ...playback }) {
   const Diagram = DIAGRAMS[stage.id];
   if (!Diagram) return null;
-  return <Player key={stage.id} Diagram={Diagram} stage={stage} reduced={reduced} />;
+  return <Player key={stage.id} Diagram={Diagram} stage={stage} reduced={reduced} {...playback} />;
 }
 
-function Player({ stage, Diagram, reduced }) {
+function Player({ stage, Diagram, reduced, tour = false, onStop, onAdvance }) {
   const figure = useRef(null);
   const [step, setStep] = useState(0);
-  const [mode, setMode] = useState('scroll');
+  const [mode, setMode] = useState(onAdvance ? 'manual' : 'scroll');
   const [visible, setVisible] = useState(true);
+  const tabVisible = useDocumentVisible();
+  const touring = tour && !reduced;
   const total = stage.steps.length;
   const last = step === total - 1;
   const current = stage.steps[step];
   const color = ink[stage.domain] ?? stage.color;
-  const playing = mode === 'play' && !reduced;
-  const follow = mode === 'scroll' && !reduced;
+  const playing = mode === 'play' && !reduced && !touring;
+  const follow = mode === 'scroll' && !reduced && !touring;
 
   useEffect(() => {
-    const node = figure.current;
+    // On narrow screens the written story sits below the diagram. Hold
+    // playback once the drawing has left the screen so readers keep their place.
+    const node = figure.current.querySelector('.blueprint');
     if (!window.IntersectionObserver) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio >= 0.32), {
+      threshold: [0, 0.32],
+    });
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
   // Visual progress is reversible and never captures wheel or touch events.
   // Touching any transport control hands the playhead over to the reader.
   useEffect(() => {
-    if (!visible || !follow) return;
+    if ((!follow && !touring) || !tabVisible) return;
     let frame;
     const read = () => {
       frame = 0;
-      const y = figure.current.getBoundingClientRect().top / innerHeight;
+      const { top, height } = figure.current.getBoundingClientRect();
+      if (top + height < 0 || top > innerHeight) return;
+      const y = top / innerHeight;
       const progress = Math.max(0, Math.min(1, (0.6 - y) / 0.6));
       setStep(Math.round(progress * (total - 1)));
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(read);
     };
-    schedule();
+    if (follow) schedule();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     return () => {
@@ -98,21 +107,26 @@ function Player({ stage, Diagram, reduced }) {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
-  }, [visible, follow, total]);
+  }, [follow, total, touring, tabVisible]);
   useEffect(() => {
-    if (!playing || !visible) return;
+    if ((!playing && !touring) || !visible || !tabVisible) return;
     const timer = setTimeout(
       () => {
-        if (last) setMode('manual');
+        if (last && touring) onAdvance();
+        else if (last) setMode('manual');
         else setStep(step + 1);
       },
-      last ? 1700 : 2650,
+      touring ? (last ? 3000 : 2400) : last ? 1700 : 2650,
     );
     return () => clearTimeout(timer);
-  }, [step, last, playing, visible]);
+  }, [step, last, playing, visible, touring, tabVisible, onAdvance]);
+  function manual(next) {
+    onStop?.();
+    setMode(next);
+  }
   function jump(i) {
     setStep(i);
-    setMode('manual');
+    manual('manual');
   }
   function toggle() {
     if (playing) {
@@ -127,13 +141,18 @@ function Player({ stage, Diagram, reduced }) {
       className="workflow"
       ref={figure}
       data-domain={stage.domain}
+      data-playing={touring && visible && tabVisible}
+      onFocus={(event) => {
+        if (touring && (event.target.matches(':focus-visible') || event.target.closest('.transport')))
+          manual('manual');
+      }}
       style={{ '--ink-flow': color }}
       aria-label={stage.title + ' workflow'}
     >
       <div className="blueprint">
         <Diagram
           color={color}
-          reduced={reduced || !visible}
+          reduced={reduced || !visible || !tabVisible}
           step={step}
           action={current.id}
           contributions={stage.contributionList}
@@ -153,13 +172,13 @@ function Player({ stage, Diagram, reduced }) {
           </button>
         ))}
       </div>
-      <div className="explain-step" aria-live={follow ? 'off' : 'polite'} aria-atomic="true">
+      <div className="explain-step" aria-live={follow || touring ? 'off' : 'polite'} aria-atomic="true">
         <strong>{current.label}</strong>
         <p key={step}>{current.detail}</p>
       </div>
       <div className="playback">
         {!reduced && (
-          <button type="button" aria-pressed={follow} onClick={() => setMode(follow ? 'manual' : 'scroll')}>
+          <button type="button" aria-pressed={follow} onClick={() => manual(follow ? 'manual' : 'scroll')}>
             Follow scroll
           </button>
         )}
@@ -171,7 +190,7 @@ function Player({ stage, Diagram, reduced }) {
         >
           ←
         </button>
-        {!reduced && (
+        {!reduced && !touring && (
           <button type="button" onClick={toggle}>
             {playing ? 'Pause' : last ? 'Replay' : follow || step === 0 ? 'Play' : 'Resume'}
           </button>

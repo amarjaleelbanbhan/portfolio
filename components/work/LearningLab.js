@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { getProjectBySlug } from '@/lib/content';
 
-const labs = ['vertex-margins', 'compiler-construction-lab'].map((slug) => getProjectBySlug(slug));
+const labs = ['vertex-margins', 'compiler-construction-lab', 'neurallab'].map((slug) =>
+  getProjectBySlug(slug),
+);
 const colours = ['Mint', 'Gold', 'Lilac'];
 const points = [
   [50, 16],
@@ -120,6 +122,77 @@ function CompilerLesson() {
   );
 }
 
+function NeuronLesson() {
+  const [weight, setWeight] = useState(0.8);
+  const sum = 2 * weight - 1;
+  const output = Math.max(0, sum);
+  return (
+    <div className="lab-board neuron-lab">
+      <div className="lab-top">
+        <span>One neuron · ReLU</span>
+        <button type="button" onClick={() => setWeight(0.8)}>
+          Reset
+        </button>
+      </div>
+      <svg viewBox="0 0 320 156" aria-hidden="true" fill="none">
+        <path d="M64 43L134 71M64 116L134 86M186 78H252" stroke="#95a398" />
+        <path className="pulse" d="M64 43L134 71" strokeWidth={1 + Math.abs(weight) * 2} />
+        <path className="pulse" d="M186 78H252" strokeWidth={output > 0 ? 1 + output : 0} />
+        <g stroke="#b1c8ac" fill="#14201a">
+          <circle cx="43" cy="35" r="22" />
+          <circle cx="43" cy="121" r="22" />
+          <circle cx="160" cy="78" r="30" />
+          <circle cx="277" cy="78" r="25" fill={output > 0 ? '#335a40' : '#161911'} />
+        </g>
+        <g fill="#f8f3db" fontSize="14" textAnchor="middle">
+          <text x="43" y="40">
+            2
+          </text>
+          <text x="43" y="126">
+            −1
+          </text>
+          <text x="104" y="40">
+            × {weight.toFixed(1)}
+          </text>
+          <text x="160" y="83">
+            {sum.toFixed(1)}
+          </text>
+          <text x="277" y="83">
+            {output.toFixed(1)}
+          </text>
+          <g fontSize="11" fill="#ccd4b9">
+            <text x="160" y="127">
+              Sum
+            </text>
+            <text x="277" y="127">
+              Output
+            </text>
+            <text x="87" y="138">
+              Bias
+            </text>
+          </g>
+        </g>
+      </svg>
+      <label>
+        Weight{' '}
+        <input
+          aria-label="Neuron weight"
+          type="range"
+          min="-1"
+          max="2"
+          value={weight}
+          step=".1"
+          onChange={(e) => setWeight(e.target.valueAsNumber)}
+        />
+        <span>{weight.toFixed(1)}</span>
+      </label>
+      <p role="status">
+        2 × {weight.toFixed(1)} − 1 = {sum.toFixed(1)}. ReLU outputs {output.toFixed(1)}.
+      </p>
+    </div>
+  );
+}
+
 export default function LearningLab() {
   const [current, setCurrent] = useState(0);
   const lab = labs[current];
@@ -127,7 +200,7 @@ export default function LearningLab() {
     <section id="learning-labs" className="lab-feature" aria-label="Learning labs">
       <div>
         <div className="project-tabs" role="group" aria-label="Interactive samples">
-          {['Graph theory', 'Compilers'].map((label, index) => (
+          {['Graph theory', 'Compilers', 'Deep learning'].map((label, index) => (
             <button
               key={label}
               type="button"
@@ -144,14 +217,16 @@ export default function LearningLab() {
           <p>
             {current === 0
               ? 'Two neighbours share a colour. Can you fix the graph with a single change? In the full lab you can draw your own graphs and work through algorithms step by step.'
-              : 'Why does the parser wait to add? Follow one expression through its reductions. In the full lab you can try grammars, build parsing tables and check each move.'}
+              : current === 1
+                ? 'Why does the parser wait to add? Follow one expression through its reductions. In the full lab you can try grammars, build parsing tables and check each move.'
+                : 'How much weight does an input need before a neuron fires? Drag the weight to change the sum. This neuron outputs zero while the sum is negative.'}
           </p>
           <a className="night-button solid" href={lab.links.demo} target="_blank" rel="noopener noreferrer">
             Open full lab
           </a>
         </div>
       </div>
-      {current === 0 ? <GraphLesson /> : <CompilerLesson />}
+      {current === 0 ? <GraphLesson /> : current === 1 ? <CompilerLesson /> : <NeuronLesson />}
     </section>
   );
 }

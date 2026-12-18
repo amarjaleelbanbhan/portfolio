@@ -104,7 +104,7 @@ export default function ContributedDiagram({ color, action, contributions = [], 
                 {repo.name}
               </text>
               {!repo.merged && (
-                <text x={x + 12} y={y + 12} className="font-code" style={{ fontSize: 6, fill: '#8291aa' }}>
+                <text x={x + 75} y={y + 3} className="font-code" style={{ fontSize: 7, fill: '#e0d5b9' }}>
                   open
                 </text>
               )}

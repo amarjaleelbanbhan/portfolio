@@ -1,3 +1,4 @@
+import { GitHubStrip } from '@/components/open-source/GitHubActivity';
 import Link from 'next/link';
 import Seo from '@/components/Seo';
 import Navbar from '@/components/Navbar';
@@ -12,7 +13,7 @@ export default function Home() {
   return (
     <div>
       <Seo
-        title="Amar Jaleel | Software Engineer"
+        title="Amar Jaleel | Software Engineer, Applied AI"
         description="Software engineer in Pakistan. Explore my field reporting software, developer tools, AI research and experiments with offline communication."
         path="/"
         type="profile"
@@ -26,9 +27,9 @@ export default function Home() {
             <p className="eyeline">From Pakistan</p>
             <h2 id="bio-heading">I learn by building.</h2>
             <p>
-              While studying computer science at {profile.university}, I’ve turned two of my subjects into
+              While studying computer science at {profile.university}, I’ve turned graph theory, compilers and deep learning into
               tools you can play with. Change one vertex on a graph. Follow an expression through a parser.
-              See the rule at work.
+              Watch one weight change a neuron’s output.
             </p>
             <p>I’d like to take that way of working into an engineering team or a research collaboration.</p>
             <div className="bookmarks">
@@ -47,6 +48,7 @@ export default function Home() {
             <Link href="/certifications">
               Credentials <span>{getAllCredentials().length} records</span>
             </Link>
+            <GitHubStrip />
             <a href={profile.social.github}>
               GitHub <span>@amarjaleelbanbhan</span>
             </a>
