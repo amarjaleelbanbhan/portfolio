@@ -88,11 +88,11 @@ export default function About() {
                 alt={profile.name}
               />
               <svg viewBox="0 0 500 530" aria-hidden="true">
-                <g transform="rotate(-32 250 265)" fill="none" stroke="currentColor" strokeWidth=".9">
-                  <ellipse cx="250" cy="265" rx="282" ry="133" strokeDasharray="520 530 70 470" />
-                  <ellipse cx="250" cy="265" rx="270" ry="128" strokeDasharray="1 6" />
-                  <circle cx="532" cy="265" r="5" fill="currentColor" />
-                  <circle cx="-20" cy="265" r="4" />
+                <g fill="none" stroke="currentColor">
+                  <path d="M111 104 C53 116 5 180 13 244 C18 284 49 306 102 313 M394 415 C461 396 500 326 477 248 C469 220 446 203 405 191" strokeDasharray="1 5"/>
+                  <path d="M13 244 Q18 303 102 313 M394 415 Q488 383 483 289" />
+                  <circle cx="13" cy="244" r="4" fill="currentColor"/>
+                  <circle cx="483" cy="289" r="4" />
                 </g>
               </svg>
               <figcaption>
@@ -175,14 +175,7 @@ export default function About() {
             </ul>
           </section>
 
-          {/* ── Education ──
-              The homepage timeline, reused. One implementation, one source. */}
-          <section aria-labelledby="education-heading" className="pt-10 border-t border-white/5">
-            <h2 id="education-heading" className="sr-only">
-              Education
-            </h2>
-            <Education />
-          </section>
+          <Education />
 
           {/* ── Collaboration and research ── */}
           <section aria-labelledby="collaboration-heading" className="mb-16 pt-10 border-t border-white/5">

@@ -48,7 +48,7 @@ export default function Planet({ domains, active, detail }) {
               <bufferAttribute attach="attributes-position" args={[positions[i], 3]} />
             </bufferGeometry>
             <pointsMaterial
-              color={d.domain === active ? d.color : '#cafff5'}
+              color={d.domain === active ? '#d5f7ad' : '#bfdfcb'}
               transparent
               opacity={d.domain === active ? 1 : 0.36}
               size={d.domain === active ? 0.027 : 0.013}

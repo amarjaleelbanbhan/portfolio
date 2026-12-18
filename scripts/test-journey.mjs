@@ -163,3 +163,94 @@ test('Scarf, satellite and orbital projection stay finite under changing wind an
   }
   assert.ok(segments > 10000);
 });
+
+const { readCalendar, expandCalendar, activitySummary, dateKey, dayMs } =
+  await import('@/lib/githubCalendar');
+const { default: calendar } = await import('@/pages/api/github-calendar');
+
+test('Public activity keeps leap days, tooltip counts and genuine zeros in date order', () => {
+  const from = Date.UTC(2024, 0, 1);
+  const cells = Array.from({ length: 365 }, (_, i) => {
+    const date = dateKey(from + i * dayMs);
+    const count = i === 59 ? '1,025 contributions' : i === 60 ? '1 contribution' : 'No contributions';
+    const level = i === 59 ? 4 : i === 60 ? 1 : 0;
+    return (
+      '<td id="d-' +
+      i +
+      '" data-level="' +
+      level +
+      '" data-date="' +
+      date +
+      '"></td>' +
+      '<tool-tip for="d-' +
+      i +
+      '">' +
+      count +
+      ' on ' +
+      date +
+      '</tool-tip>'
+    );
+  }).reverse();
+  const days = expandCalendar(readCalendar(cells.join('')));
+  assert.deepEqual(days[59], { date: '2024-02-29', count: 1025, level: 4 });
+  assert.deepEqual(activitySummary(days), { total: 1026, active: 2, longest: 2, peak: 59 });
+  assert.throws(() => readCalendar(cells.slice(1).join('')), /Incomplete/);
+  assert.throws(() => readCalendar(cells.join('').replace('1,025 contributions', 'Unknown')), /Incomplete/);
+});
+
+test('An unavailable profile leaves the dated snapshot intact', async () => {
+  const data = JSON.parse(
+    await readFile(new URL('../content/github-calendar.json', import.meta.url), 'utf8'),
+  );
+  const days = expandCalendar(data);
+  assert.equal(days.length, 365);
+  assert.ok(
+    days.every(
+      ({ count, level }) =>
+        Number.isInteger(count) && count >= 0 && level >= 0 && level <= 4 && (count === 0) === (level === 0),
+    ),
+  );
+  const original = globalThis.fetch;
+  try {
+    let checked;
+    globalThis.fetch = async (url, options) => {
+      checked = { url, options };
+      return new Response('unavailable', { status: 503 });
+    };
+    const response = await route(calendar, {}, 'GET');
+    assert.equal(checked.url, 'https://github.com/users/amarjaleelbanbhan/contributions');
+    assert.equal(new Headers(checked.options.headers).has('authorization'), false);
+    assert.deepEqual(response.payload, { unavailable: true });
+    assert.equal((await route(calendar, {}, 'POST')).code, 405);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test('Every repository marker maps to one pull request, with status and diff totals', async () => {
+  const { getUpstreamRepositories, getContributionStats } = await import('@/lib/content');
+  const stats = getContributionStats();
+  const repos = getUpstreamRepositories();
+  const records = repos.flatMap((r) => r.contributions);
+  assert.equal(repos.length, stats.repositories);
+  assert.equal(new Set(records.map((r) => r.url)).size, stats.total);
+  assert.equal(
+    repos.reduce((n, r) => n + r.mergedCount, 0),
+    stats.merged,
+  );
+  assert.equal(
+    repos.reduce((n, r) => n + r.openCount, 0),
+    stats.open,
+  );
+  for (const record of records) {
+    assert.equal(record.status === 'merged', Boolean(record.mergedAt));
+    if (record.diff && record.diff.paths.length === record.diff.files) {
+      for (const attr of ['additions', 'deletions'])
+        assert.equal(
+          record.diff.paths.reduce((sum, f) => sum + f[attr], 0),
+          record.diff[attr],
+          record.id,
+        );
+    }
+  }
+});

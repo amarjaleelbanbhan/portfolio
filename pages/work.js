@@ -20,7 +20,7 @@ import {
 } from '@/lib/content';
 
 const flagship = getFlagshipProjects();
-const learningLabSlugs = new Set(['compiler-construction-lab', 'vertex-margins']);
+const learningLabSlugs = new Set(['compiler-construction-lab', 'vertex-margins', 'neurallab']);
 const secondary = getSecondaryProjects();
 const learningLabs = secondary.filter((project) => learningLabSlugs.has(project.slug));
 const additionalProjects = secondary.filter((project) => !learningLabSlugs.has(project.slug));
@@ -69,6 +69,10 @@ function technologiesFor(project) {
 function searchCorpus(project) {
   return [
     project.title,
+    project.slug,
+    project.source?.repositoryUrl?.split('/').at(-1),
+    project.links.toolkit?.split('/').at(-1),
+    project.links.demo?.split('//')[1]?.split('.')[0],
     project.shortTitle,
     project.summary,
     project.note,
@@ -78,13 +82,14 @@ function searchCorpus(project) {
   ]
     .filter(Boolean)
     .join(' ')
-    .toLowerCase();
+    .toLowerCase()
+    .replace(/[-_]+/g, ' ');
 }
 
 function matches(project, domain, query) {
   if (domain !== 'all' && !project.domains?.includes(domain)) return false;
   if (!query.trim()) return true;
-  return searchCorpus(project).includes(query.trim().toLowerCase());
+  return searchCorpus(project).includes(query.trim().toLowerCase().replace(/[-_]+/g, ' '));
 }
 
 /** Slugs that live inside the collapsed archive panel. */

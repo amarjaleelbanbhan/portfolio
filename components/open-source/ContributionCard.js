@@ -23,9 +23,9 @@ import ContributionLifecycle from '@/components/open-source/ContributionLifecycl
 import { fadeUp } from '@/lib/motion';
 
 const STATUS = {
-  merged: { label: 'Merged', color: '#22c55e' },
-  open: { label: 'Open', color: '#8291aa' },
-  closed: { label: 'Closed', color: '#8291aa' },
+  merged: { label: 'Merged', color: '#9adbb0' },
+  open: { label: 'Open', color: '#dbd3bc' },
+  closed: { label: 'Closed', color: '#dbd3bc' },
 };
 
 export default function ContributionCard({ contribution, daysToMerge, reduced = false, index = 0 }) {

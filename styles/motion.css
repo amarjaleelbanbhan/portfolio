@@ -336,13 +336,15 @@
       animation-timeline: view();
       animation-range: entry 0% entry 95%;
     }
-    .night:not(.still) :is(.person svg, .branch-history .branches .datum) {
+    .night:not(.still) .branch-history .branches .datum {
       animation: sweep linear both;
       animation-timeline: view();
       animation-range: entry 0% exit 100%;
     }
     .night:not(.still) .person svg {
-      transform-origin: 50% 50%;
+      animation: margin-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
     }
     .night:not(.still) .vista .wrap,
     .night:not(.still) .arrival-copy {
@@ -761,5 +763,105 @@
       animation-timeline: view();
       animation-range: entry 0% entry 90%;
     }
+  }
+}
+
+@keyframes margin-drift {
+  from {
+    translate: 0 -5%;
+  }
+  to {
+    translate: 0 5%;
+  }
+}
+
+.stories .stellar-window {
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+}
+.tour-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: center;
+  width: 100%;
+  min-height: 46px;
+}
+.tour-line span {
+  font: 500 1.15rem var(--display);
+  letter-spacing: -0.02em;
+}
+.tour-line b,
+.tour-line button {
+  font: 400 0.82rem var(--font-mono);
+  color: var(--sea);
+}
+.tour-line b {
+  margin-right: 0.75rem;
+  color: var(--sub);
+}
+.tour-line button {
+  min-height: 44px;
+  white-space: nowrap;
+}
+.tour-line button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.stories .blueprint {
+  aspect-ratio: 320/200;
+  max-height: 20.4rem;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+}
+.workflow[data-playing='true'] .transport [aria-pressed='true'] {
+  position: relative;
+  border-color: var(--edge);
+}
+.workflow[data-playing='true'] .transport [aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left;
+  animation: workflow-timer 2.4s linear both;
+}
+.workflow[data-playing='true'] .transport [aria-pressed='true']:last-child::after {
+  animation-duration: 3s;
+}
+@keyframes workflow-timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 930px) {
+  .stories .stellar-window {
+    grid-row: 1;
+    width: 100%;
+    max-width: 34rem;
+    justify-self: center;
+  }
+  .stories .story-copy {
+    max-width: 34rem;
+    justify-self: center;
+    width: 100%;
+  }
+  .tour-line span {
+    font-size: 1rem;
+  }
+  .tour-line button,
+  .tour-line b {
+    font-size: 0.76rem;
+  }
+}
+@media (max-width: 390px) {
+  .tour-line b {
+    display: block;
+    margin-bottom: 0.15rem;
   }
 }

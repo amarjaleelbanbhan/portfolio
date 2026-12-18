@@ -1,70 +1,52 @@
-/**
- * The centre of the core, and the links from it to each domain.
- *
- * The links are the point of the whole visualisation. Each one's brightness is
- * derived from how much real work sits in that domain — project count, or merged
- * pull requests for Open Source — so the picture is weighted by evidence rather
- * than drawn evenly for looks. A domain with more behind it genuinely reads
- * stronger, and it changes on its own when content changes.
- *
- * Lines rather than tubes: a tube per link would add geometry and shadow cost
- * for a difference nobody would notice at this scale.
- */
-import Planet from './Planet';
-import { useFrame } from '@react-three/fiber';
-import { useMemo, useRef } from 'react';
-import * as THREE from 'three';
-import { nodePosition } from './coreLayout';
+import { angleToUnit } from './coreLayout';
 
-function damp(current, target, lambda, dt) {
-  return current + (target - current) * (1 - Math.exp(-lambda * dt));
-}
-
-function Link({ domain, weight, isActive, isDimmed }) {
-  const material = useRef(null);
-
-  const geometry = useMemo(() => {
-    const [x, y, z] = nodePosition(domain.angle);
-    return new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(x, y, z)]);
-  }, [domain.angle]);
-
-  // Evidence → brightness. Floored so a lighter domain is still visibly
-  // connected; nothing is hidden for having less behind it.
-  const restOpacity = 0.18 + weight * 0.42;
-
-  useFrame((_state, delta) => {
-    if (!material.current) return;
-    const dt = Math.min(delta, 0.1);
-    const target = isDimmed ? 0.06 : isActive ? 0.95 : restOpacity;
-    material.current.opacity = damp(material.current.opacity, target, 6, dt);
-  });
-
+// A shared foreground keeps the end of each transmission registered with
+// its button. The camera can move independently underneath this layer.
+export default function CoreConnections({ domains, active }) {
   return (
-    <line geometry={geometry}>
-      <lineBasicMaterial ref={material} color={domain.color} transparent opacity={restOpacity} />
-    </line>
-  );
-}
-
-export default function CoreConnections({ domains, active, detail }) {
-  // Normalised evidence weight per domain, so link brightness is comparable.
-  const weights = useMemo(() => {
-    const max = Math.max(...domains.map((d) => d.stat.value), 1);
-    return new Map(domains.map((d) => [d.domain, d.stat.value / max]));
-  }, [domains]);
-
-  return (
-    <group>
-      <Planet domains={domains} active={active} detail={detail} />
-      {domains.map((domain) => (
-        <Link
-          key={domain.domain}
-          domain={domain}
-          weight={weights.get(domain.domain) ?? 0}
-          isActive={active === domain.domain}
-          isDimmed={Boolean(active) && active !== domain.domain}
-        />
-      ))}
-    </group>
+    <svg className="orbital-routes" viewBox="0 0 100 100" aria-hidden="true" fill="none">
+      <circle
+        cx="50"
+        cy="50"
+        r="36"
+        stroke="#89ab91"
+        strokeOpacity=".43"
+        strokeDasharray=".2 1.15"
+        strokeWidth=".34"
+      />
+      <circle cx="50" cy="50" r="40" stroke="#89ab91" strokeOpacity=".22" strokeWidth=".16" />
+      {domains.map((d) => {
+        const { x, y } = angleToUnit(d.angle);
+        const path =
+          'M' +
+          (50 + x * 16) +
+          ' ' +
+          (50 - y * 16) +
+          ' Q' +
+          (50 + 27 * x + 6 * y) +
+          ' ' +
+          (50 - 27 * y + 6 * x) +
+          ' ' +
+          (50 + x * 36) +
+          ' ' +
+          (50 - y * 36);
+        return (
+          <g key={d.domain}>
+            <path d={path} strokeWidth=".24" stroke="#a9dbae" opacity={active === d.domain ? 0.84 : 0.28} />
+            {active === d.domain && (
+              <path
+                className="transmission"
+                d={path}
+                pathLength="100"
+                strokeDasharray="13 87"
+                strokeLinecap="round"
+                stroke="#ecffd0"
+                strokeWidth=".64"
+              />
+            )}
+          </g>
+        );
+      })}
+    </svg>
   );
 }

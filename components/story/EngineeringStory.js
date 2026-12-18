@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { getStoryStages, getCoreDomains } from '@/lib/content';
 import { usePrefersReducedMotion } from '@/lib/useMediaQuery';
 import EngineeringCore from '../engineering-core/EngineeringCore';
@@ -45,6 +45,14 @@ const examples = {
 export default function EngineeringStory() {
   const [domain, setDomain] = useState('product');
   const [diagram, setDiagram] = useState(true);
+  const [tour, setTour] = useState(true);
+  const [run, setRun] = useState(0);
+  const nextProject = useCallback(() => {
+    setDomain((current) => {
+      const i = projects.findIndex((p) => p.domain === current);
+      return projects[(i + 1) % projects.length].domain;
+    });
+  }, []);
   const reduced = usePrefersReducedMotion();
   const stage = projects.find((p) => p.domain === domain);
   const [title, question, story] = examples[domain];
@@ -66,6 +74,7 @@ export default function EngineeringStory() {
     };
   }, []);
 
+  // Passive playback never writes history or scrolls the visitor back to a tab.
   function choose(value) {
     const project = projects.find((p) => p.domain === value);
     if (!project || value === domain) return;
@@ -99,7 +108,13 @@ export default function EngineeringStory() {
         ))}
       </div>
       <div className="story-layout">
-        <div className="story-copy" id="in-focus" aria-live="polite" key={stage.id}>
+        <div
+          className="story-copy"
+          id="in-focus"
+          aria-live={tour && diagram && !reduced ? 'off' : 'polite'}
+          onFocus={() => setTour(false)}
+          key={stage.id}
+        >
           <p className="eyeline">{title}</p>
           <h3>{question}</h3>
           <p>{story}</p>
@@ -111,7 +126,11 @@ export default function EngineeringStory() {
               <Link href={stage.href}>{domain === 'ai' ? 'Research notes' : 'Project details'}</Link>
             )}
           </div>
-          <details>
+          <details
+            onToggle={(e) => {
+              if (e.currentTarget.open) setTour(false);
+            }}
+          >
             <summary>Read all steps</summary>
             <ol>
               {stage.steps.map((step) => (
@@ -132,9 +151,44 @@ export default function EngineeringStory() {
             </button>
           </div>
           {diagram ? (
-            <StageDiagram key={stage.id} stage={stage} reduced={reduced} />
+            <>
+              <div className="tour-line">
+                <span>
+                  <b>
+                    {String(projects.indexOf(stage) + 1).padStart(2, '0')} /{' '}
+                    {String(projects.length).padStart(2, '0')}
+                  </b>{' '}
+                  {title}
+                </span>
+                {!reduced && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!tour) setRun((v) => v + 1);
+                      setTour((v) => !v);
+                    }}
+                  >
+                    {tour ? 'Pause tour' : 'Play all'}
+                  </button>
+                )}
+              </div>
+              <StageDiagram
+                key={stage.id + run}
+                stage={stage}
+                reduced={reduced}
+                tour={tour}
+                onStop={() => setTour(false)}
+                onAdvance={nextProject}
+              />
+            </>
           ) : (
-            <EngineeringCore domains={domains} active={domain} onSelect={choose} />
+            <EngineeringCore
+              domains={domains}
+              active={domain}
+              onSelect={choose}
+              onExplore={() => setDiagram(true)}
+              title={title}
+            />
           )}
         </div>
       </div>

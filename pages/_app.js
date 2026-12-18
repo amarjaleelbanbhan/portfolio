@@ -2,6 +2,7 @@ import '@/styles/globals.css';
 import '@/styles/motion.css';
 import '@/styles/journey.css';
 import '@/styles/chapters.css';
+import '@/styles/activity.css';
 import { useState, useEffect, useMemo } from 'react';
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
