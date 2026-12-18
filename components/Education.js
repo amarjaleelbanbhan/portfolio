@@ -67,7 +67,7 @@ export default function Education() {
                   </h3>
 
                   {/* School */}
-                  <p className="text-neon-magenta font-medium mb-2">
+                  <p className="text-neon-cyan font-medium mb-2">
                     {item.school}
                   </p>
 

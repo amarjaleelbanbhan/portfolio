@@ -2,25 +2,24 @@
 
 Personal portfolio and client-enquiry site for Amar Jaleel.
 
-**Live:** [amarjaleel.me](https://amarjaleel.me)
+The production domain is [amarjaleel.me](https://amarjaleel.me). Vercel builds the full application for branch previews.
 
-## Stack
+## Run the full project
 
-- **Next.js 16** (Pages Router, Turbopack) + **React 19**
-- **Tailwind CSS** for the portfolio surfaces; CSS Modules for the Studio pages
-- **TypeScript** for the content layer; the UI is still JavaScript
-- **Supabase** behind one API route, for client lead capture
-- Deployed on **Vercel**
-
-It is not a purely static site: `/api/studio-lead` validates and persists client
-enquiries, and `/studio/admin` reads them back behind Supabase auth.
-
-## Setup
+Use Node.js 24 and the supplied lockfile. In this directory, run the following commands.
 
 ```bash
-npm install
-npm run dev          # http://localhost:3000
+npm ci
+npm run dev
 ```
+
+Open [localhost](http://localhost:3000). For a production check use `npm run build` followed by `npm start`. The build uses Next.js Pages Router, React 19, TypeScript content, Tailwind, Framer Motion, Three.js, React Three Fiber and Matter.js.
+
+## Configuration
+
+Use `.env.example` for the available settings. The original Supabase configuration includes the existing project’s public defaults. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to an isolated test project before submitting forms during development. Set `GEMINI_API_KEY` on the server to use the conversational assistant. Keep any private keys out of client variables and version control. No private environment files are included.
+
+The [audit and review notes](docs/portfolio-2026/eight-chapters.md) cover the chapter structure, fallback behaviour and checks.
 
 ## Scripts
 
@@ -29,16 +28,16 @@ npm run dev          # http://localhost:3000
 | `npm run dev` | Development server |
 | `npm run build` | Production build |
 | `npm run start` | Serve the production build |
+| `npm run test:journey` | Local tests including mocked form and assistant requests |
 | `npm run lint` | ESLint, zero warnings tolerated |
 | `npm run validate:content` | Content integrity checks (see below) |
 | `npm run assets` | Regenerate derived images from `assets/` |
 
-CI runs `validate:content`, `lint` and `build` on every pull request.
+On pull requests, CI runs content validation, including the journey tests, followed by lint and build.
 
 ## Content
 
-All site content lives in `content/` as typed TypeScript, and is read through a
-selector layer:
+Canonical records live in `content/` as typed TypeScript. The chapter introductions and controls live with their views. The records flow through a selector layer.
 
 ```
 content/*.ts  →  lib/content  →  UI
@@ -86,17 +85,21 @@ Two rules the model enforces rather than trusts:
 
 | Route | Purpose |
 |---|---|
-| `/` | Homepage |
+| `/` | Opening scene, orbit map and project diagrams |
+| `/work`, `/work/[slug]` | Two learning samples, project index and nine case studies |
+| `/research` | Correction, study records and interactive table |
+| `/open-source` | Pull request timeline, repositories and filters |
+| `/about`, `/resume` | Background, decisions, education and printable résumé |
 | `/projects` | Project registry grouped by tier, plus upstream contributions |
 | `/skills` | Technologies with the work that evidences them |
 | `/certifications` | Credentials with verification links |
 | `/contact` | Contact |
 | `/hire`, `/studio`, `/studio/request` | Client enquiry funnel (Amar Digital Systems) |
 | `/studio/admin` | Private lead dashboard |
-| `/api/studio-lead` | Lead capture endpoint |
+| `/api/studio-lead`, `/api/contact` | Enquiry endpoints |
+| `/api/portfolio-chat` | Portfolio assistant |
 
-Portfolio routes carry the full visual system (boot sequence, particle canvas,
-scanlines); the Studio routes deliberately do not — see `lib/routeChrome.js`.
+The public chapters share the route order in `lib/journey.js`. Studio switches to a daylight workspace. Administration uses its own layout.
 
 ## Documentation
 

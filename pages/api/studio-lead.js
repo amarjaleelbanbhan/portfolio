@@ -1,3 +1,5 @@
+import { restUrl, anonHeaders } from '@/lib/supabase';
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const SERVICE_OPTIONS = new Set([
@@ -10,11 +12,6 @@ const SERVICE_OPTIONS = new Set([
 ]);
 
 const TIMELINE_OPTIONS = new Set(['asap', '1_2_weeks', 'this_month', 'flexible']);
-
-// Supabase publishable keys are designed to be public. Database access is
-// protected by Row Level Security; anonymous users can INSERT only.
-const SUPABASE_URL = 'https://yokgnzxwrbymarjdfyhk.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_h1nOLJv7TuuOqbWkKbiMnQ_LkM8VdcX';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -81,14 +78,9 @@ export default async function handler(req, res) {
   };
 
   try {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/studio_leads`, {
+    const response = await fetch(restUrl('studio_leads'), {
       method: 'POST',
-      headers: {
-        apikey: SUPABASE_PUBLISHABLE_KEY,
-        Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-        'Content-Type': 'application/json',
-        Prefer: 'return=minimal',
-      },
+      headers: anonHeaders({ 'Content-Type':'application/json', Prefer:'return=minimal' }),
       body: JSON.stringify(payload),
     });
 

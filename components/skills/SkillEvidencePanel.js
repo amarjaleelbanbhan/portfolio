@@ -1,3 +1,4 @@
+import Outgoing from '@/components/journey/Outgoing';
 /**
  * What a selected skill is actually backed by.
  *
@@ -20,28 +21,26 @@ import { statusLabel } from '@/components/ui/StatusBadge';
 import { duration, ease } from '@/lib/motion';
 
 const GROUPS = [
-  { key: 'projects', label: 'Built into', color: '#14b8a6' },
-  { key: 'research', label: 'Used in research', color: '#af63f8' },
-  { key: 'contributions', label: 'Upstream contributions', color: '#22c55e' },
+  { key: 'projects', label: 'Built into', color: '#aad9b4' },
+  { key: 'research', label: 'Used in research', color: '#e8cea5' },
+  { key: 'contributions', label: 'Upstream contributions', color: '#abd19a' },
 ];
 
 function EvidenceRow({ item, color }) {
   const body = (
     <>
-      <span className="text-sm text-slate-200 group-hover:text-white transition-colors">
-        {item.label}
-      </span>
+      <span className="text-sm text-slate-200 group-hover:text-white transition-colors">{item.label}</span>
       <span className="font-code text-[10px] uppercase tracking-wider text-slate-500 shrink-0 ml-auto">
         {statusLabel(item.meta) ?? item.meta}
       </span>
       <span aria-hidden="true" style={{ color }}>
-        {item.external ? '↗' : '→'}
+        {item.external ? <Outgoing /> : '→'}
       </span>
     </>
   );
 
   const className =
-    'group flex items-center gap-2.5 w-full rounded-lg border border-white/8 bg-[rgba(8,12,26,0.5)] px-3 py-2.5 min-h-[44px] hover:border-white/20 transition-colors';
+    'evidence-link group flex items-center gap-2.5 w-full py-2.5 min-h-[44px] transition-colors';
 
   return item.external ? (
     <a href={item.href} target="_blank" rel="noopener noreferrer" className={className}>
@@ -57,16 +56,14 @@ function EvidenceRow({ item, color }) {
 export default function SkillEvidencePanel({ detail, onSelectSkill, reduced = false }) {
   if (!detail) {
     return (
-      <div className="surface-card p-5 min-h-[18rem] flex flex-col justify-center">
-        <p className="font-code text-[10px] uppercase tracking-[0.2em] text-slate-500 m-0 mb-2">
-          Evidence
-        </p>
+      <div className="evidence-paper min-h-[18rem] flex flex-col justify-center">
+        <p className="font-code text-[10px] uppercase tracking-[0.2em] text-slate-500 m-0 mb-2">Evidence</p>
         <p className="text-sm text-slate-400 leading-relaxed m-0">
-          Select a technology to see the projects, research and pull requests it was actually used
-          in. Selecting a category narrows the board to that cluster.
+          Select a technology to see the projects, research and pull requests it was actually used in. Use
+          the index to browse a group.
         </p>
         <p className="font-code text-xs text-slate-600 mt-3 m-0">
-          {'// every line on the board is two technologies used on the same thing'}
+          The lines show where I used two tools together.
         </p>
       </div>
     );
@@ -80,11 +77,11 @@ export default function SkillEvidencePanel({ detail, onSelectSkill, reduced = fa
       initial={reduced ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: duration.normal, ease: ease.outExpo }}
-      className="surface-card p-5 min-h-[18rem]"
+      className="evidence-paper min-h-[18rem]"
       aria-live="polite"
     >
       <div className="flex items-baseline gap-2.5 flex-wrap mb-1">
-        <h3 className="text-lg font-semibold text-slate-50 m-0" style={{ color: skill.color }}>
+        <h3 className="text-lg font-semibold text-slate-50 m-0" style={{ color: 'var(--tone)' }}>
           {skill.name}
         </h3>
         <span className="font-code text-[10px] uppercase tracking-wider text-slate-500">

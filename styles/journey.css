@@ -1,0 +1,1022 @@
+@font-face {
+  font-family: Inter;
+  src: url('/scenes/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/scenes/space-grotesk.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/scenes/jetbrains-mono.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+.night {
+  --ink: #0a0b09;
+  --sea: #a2ecd0;
+  --white: #f6f5eb;
+  --sub: #c3c8c0;
+  --edge: rgba(193, 231, 231, 0.17);
+  --display: 'Space Grotesk', Inter, sans-serif;
+  --gutter: clamp(1.3rem, 6.6vw, 8.5rem);
+  --bar: 5.5rem;
+  --page: min(80rem, 100% - var(--gutter) * 2);
+  --surface-1: #121510;
+  --surface-2: #151811;
+  --surface-3: #1b201b;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+  --focus-ring-color: #79ffdf;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  color: var(--white);
+  background:
+    radial-gradient(
+      ellipse 75% 42rem at 80% 0%,
+      color-mix(in srgb, var(--tone) 10%, transparent),
+      transparent 85%
+    ),
+    var(--ink);
+  transition: background-color 0.65s ease;
+}
+.night ::selection {
+  color: #071314;
+  background: var(--sea);
+}
+.night a:focus-visible,
+.night button:focus-visible,
+.night input:focus-visible,
+.night summary:focus-visible,
+.night textarea:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 4px;
+}
+.night :is(main, section, article, [id]) {
+  scroll-margin-top: calc(var(--bar) + 1.1rem);
+}
+.night main:focus {
+  outline: none;
+}
+.night .wrap,
+.sky-base,
+.next-chapter {
+  width: var(--page);
+  margin-inline: auto;
+}
+.night .section-container {
+  width: var(--page);
+  max-width: 80rem;
+  padding-inline: 0;
+  padding-block: clamp(2.5rem, 5vw, 5.5rem);
+}
+.starscape {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.38;
+}
+.night[data-route='/'] .starscape {
+  opacity: 0.62;
+}
+.night[data-route='/studio'] .starscape {
+  display: none;
+}
+.night main .chapter-ident {
+  animation: chapter-ident-in 0.48s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.night main .big-title {
+  animation: chapter-title-in 0.74s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes chapter-title-in {
+  from {
+    clip-path: inset(0 -5% 36% -5%);
+    transform: translateY(0.16em);
+  }
+  to {
+    clip-path: inset(-5%);
+    transform: none;
+  }
+}
+@keyframes chapter-ident-in {
+  from {
+    transform: translateX(-0.85rem);
+  }
+  to {
+    transform: none;
+  }
+}
+.navigating .night .sky-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--tone);
+  transform-origin: left;
+  animation: prepare 1.4s ease-out forwards;
+}
+@keyframes prepare {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.95);
+  }
+}
+@keyframes chapter-focus {
+  from {
+    transform: translateY(6px);
+  }
+  to {
+    transform: none;
+  }
+}
+.night .eyeline,
+.sky-index .eyeline {
+  font: 500 0.8125rem/1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  color: var(--tone);
+  margin: 0;
+}
+.night .chapter-ident {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.45rem;
+}
+.chapter-ident span {
+  color: var(--sub);
+  font-size: 0.78rem;
+  letter-spacing: 0.07em;
+}
+.night h1,
+.night h2,
+.next-title,
+.wordmark {
+  font-family: var(--display);
+}
+.night .big-title,
+.next-title {
+  font: 500 clamp(3.2rem, 6.65vw, 7rem)/1.02 var(--display);
+  letter-spacing: -0.068em;
+  text-wrap: balance;
+}
+.night .lead,
+.night .intro {
+  font-size: clamp(1.0625rem, 1.4vw, 1.38rem);
+  line-height: 1.6;
+  color: #d2dedf;
+  letter-spacing: -0.018em;
+}
+.night .intro {
+  max-width: 33em;
+  margin: 1.4rem 0;
+  text-wrap: pretty;
+}
+.night .night-button,
+.night .resume-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    550 0.94rem/1.25 Inter,
+    sans-serif;
+  min-height: 52px;
+  padding: 0.82rem 1.55rem;
+  gap: 0.7rem;
+  border-radius: 6px;
+  background: #07131450;
+  border: 1px solid #9fbdbd75;
+  color: var(--white);
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s,
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.night .night-button svg {
+  width: 19px;
+  height: 19px;
+}
+.night .night-button.solid {
+  background: var(--sea);
+  color: #051314;
+  border-color: transparent;
+  font-weight: 640;
+}
+.night .night-button:is(:hover, :focus-visible),
+.night .resume-link:hover {
+  transform: translateY(-2px);
+  background: #e6fffa;
+  color: #050f0f;
+  border-color: transparent;
+}
+.night .night-button:active {
+  transform: translateY(0);
+}
+
+/* The horizon stays under the navigation, with the fixed reading surface
+   arriving only after the visitor starts to scroll. */
+.sky-header {
+  position: sticky;
+  top: 0;
+  height: var(--bar);
+  z-index: 60;
+  background: linear-gradient(180deg, #050806b8, transparent);
+  transition:
+    background-color 0.28s,
+    box-shadow 0.28s;
+}
+.sky-header.with-back {
+  background-color: #0a0b09f5;
+  box-shadow: 0 1px var(--edge);
+}
+.sky-bar,
+.sky-nav,
+.sky-controls,
+.wordmark,
+.sky-index-top,
+.sky-index-end {
+  display: flex;
+  align-items: center;
+}
+.sky-bar {
+  margin: auto;
+  height: 100%;
+  width: min(91%, 96rem);
+  justify-content: space-between;
+  gap: 1rem;
+}
+.wordmark {
+  font-size: 1.42rem;
+  letter-spacing: -0.065em;
+  font-weight: 650;
+  min-height: 44px;
+  color: white;
+}
+.wordmark svg {
+  margin-right: 0.58rem;
+  width: 40px;
+}
+.wordmark span {
+  color: var(--sea);
+  font-weight: 450;
+}
+.sky-nav {
+  gap: clamp(1rem, 2vw, 2.3rem);
+  margin-left: 1rem;
+}
+.sky-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: #d6e0e2;
+  font-weight: 500;
+  font-size: 0.91rem;
+  transition: color 0.22s;
+  white-space: nowrap;
+}
+.sky-nav a[aria-current],
+.sky-nav a:hover,
+.sky-index a[aria-current],
+.sky-index a:hover {
+  color: var(--sea);
+}
+.sky-nav a::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--sea);
+  opacity: 0;
+  position: absolute;
+  bottom: 0;
+  transform: translateY(4px);
+  transition:
+    transform 0.28s,
+    opacity 0.28s;
+}
+.sky-nav a[aria-current]::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+.sky-controls {
+  gap: 1rem;
+}
+.night .resume-link {
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  font-size: 0.9rem;
+  background: #0a0b0961;
+  gap: 0.56rem;
+}
+.sky-motion,
+.sky-trigger,
+.sky-index-top button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+.sky-motion {
+  color: #d0e7e4;
+}
+.sky-motion:hover {
+  color: var(--sea);
+}
+.sky-trigger {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+.sky-trigger i {
+  display: block;
+  height: 1.5px;
+  background: white;
+  width: 24px;
+}
+.sky-index {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 31rem);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  border: 0;
+  color: var(--white);
+  background: radial-gradient(ellipse at top right, #17281e, transparent 64%), #090d0a;
+  padding: 1.25rem 7vw 2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sky-index[open] {
+  animation: index-in 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sky-index::backdrop {
+  background: #010508bd;
+}
+@keyframes index-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.sky-index-top,
+.sky-index-end {
+  justify-content: space-between;
+}
+.sky-index-top button {
+  font-size: 2.3rem;
+  font-weight: 300;
+}
+.sky-index nav {
+  margin: 2rem 0;
+}
+.sky-index nav a {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  font: 500 clamp(1.55rem, 4.3vh, 2.35rem)/1.1 var(--display);
+  letter-spacing: -0.05em;
+  min-height: max(50px, 8vh);
+  border-bottom: 1px solid var(--edge);
+}
+.sky-index nav span,
+.sky-index-end {
+  font: 400 0.8125rem var(--font-mono);
+  letter-spacing: 0;
+  color: var(--sub);
+}
+.sky-index-end a {
+  padding-block: 0.85rem;
+}
+
+/* The hero uses a single source composition. The subject remains on the right
+   at normal aspect ratios and in its own view below the text on phones. */
+.arrival,
+.vista {
+  position: relative;
+  isolation: isolate;
+  margin-top: calc(-1 * var(--bar));
+  background: #060806;
+  overflow: clip;
+}
+.arrival {
+  min-height: 100svh;
+  display: grid;
+}
+.landscape,
+.landscape::after,
+.landscape img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.landscape {
+  display: block;
+  z-index: -1;
+  pointer-events: none;
+}
+.landscape img {
+  object-fit: cover;
+  object-position: 55% center;
+}
+.landscape::after {
+  content: '';
+  background:
+    linear-gradient(0deg, var(--ink) 0%, #06080687 8%, transparent 25%),
+    linear-gradient(90deg, #02060896 0%, #0206084a 35%, transparent 59%),
+    linear-gradient(#01050780, transparent 24%);
+}
+.arrival-inner {
+  width: var(--page);
+  margin: auto;
+  position: relative;
+  min-height: max(100svh, 47rem);
+  display: flex;
+  align-items: center;
+  padding-block: calc(var(--bar) + 2rem) 7rem;
+}
+.arrival-copy {
+  width: 48%;
+  position: relative;
+  z-index: 2;
+}
+.profession,
+.descend,
+.guide,
+.chapter-track,
+.hero-actions,
+.bookmarks {
+  display: flex;
+  align-items: center;
+}
+.profession {
+  gap: 0.85rem;
+}
+.profession i {
+  width: 8px;
+  height: 8px;
+  background: var(--sea);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #a2ecd019;
+}
+.arrival h1 {
+  font-size: clamp(6.4rem, min(11.5vw, 17.1svh), 12rem);
+  line-height: 0.89;
+  letter-spacing: -0.083em;
+  font-weight: 560;
+  margin: 1.5rem 0 1.75rem -0.045em;
+  color: #faf8ee;
+}
+.arrival h1 span {
+  display: block;
+  animation: name-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.arrival h1 span:nth-child(2) {
+  animation-delay: 0.09s;
+}
+.arrival h1 b {
+  color: var(--sea);
+  font-weight: 560;
+}
+@keyframes action-rise {
+  from {
+    transform: translateY(0.75rem);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes name-rise {
+  from {
+    opacity: 0.48;
+    transform: translateY(0.12em);
+    clip-path: inset(0 0 23% 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 -0.2em 0);
+  }
+}
+.arrival .lead {
+  max-width: min(24em, 95%);
+  margin: 0 0 2rem;
+  text-wrap: pretty;
+}
+.hero-actions,
+.bookmarks {
+  flex-wrap: wrap;
+  gap: 0.95rem;
+}
+.hero-actions {
+  animation: action-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.arrival-base {
+  position: absolute;
+  inset: auto 0 clamp(1.55rem, 4vh, 3.2rem);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  z-index: 2;
+}
+.chapter-track,
+.guide,
+.descend,
+.next-note {
+  font: 500 0.76rem/1.35 var(--font-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.chapter-track,
+.guide,
+.descend {
+  min-height: 44px;
+  width: fit-content;
+  color: #d2dfde;
+}
+.descend {
+  gap: 0.75rem;
+  color: #d8e6e6;
+  letter-spacing: 0.13em;
+}
+.descend path {
+  animation: wheel 2.8s ease-in-out infinite;
+}
+@keyframes wheel {
+  0%,
+  30%,
+  100% {
+    transform: translateY(0);
+  }
+  60% {
+    transform: translateY(6px);
+  }
+}
+.guide {
+  justify-self: end;
+  gap: 0.8rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font:
+    500 0.91rem Inter,
+    sans-serif;
+}
+.guide:hover,
+.descend:hover {
+  color: var(--sea);
+}
+.guide-portrait,
+.night .portfolio-assistant-trigger {
+  overflow: hidden;
+  border: 1px solid #8fc6bd82;
+  border-radius: 50%;
+  background: #153940;
+}
+.guide-portrait {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+.night .portfolio-assistant-trigger {
+  width: 52px;
+  right: 1rem;
+  bottom: 1rem;
+}
+.night .portfolio-mascot__sprite {
+  inset: 3px 0 -3px;
+}
+.night .portfolio-assistant-panel {
+  background: #111713;
+  border-radius: 12px;
+  bottom: 5.15rem;
+}
+.night .portfolio-assistant-note {
+  font-size: 0.75rem;
+}
+.night .portfolio-assistant-suggestion {
+  min-height: 40px;
+}
+.night .portfolio-assistant-input {
+  font-size: 1rem;
+}
+.night .portfolio-assistant-close {
+  width: 44px;
+  height: 44px;
+}
+.night .portfolio-assistant-messages {
+  min-height: 5rem;
+}
+
+/* Reading room and shared navigation */
+.bioline,
+.sky-base {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2rem, 8vw, 10rem);
+  padding-block: clamp(4rem, 8vw, 9rem);
+  border-top: 1px solid var(--edge);
+}
+.night .bioline h2,
+.night .section-heading {
+  font: 500 clamp(2.2rem, 4vw, 4.5rem)/1.1 var(--display);
+  letter-spacing: -0.055em;
+  color: var(--white);
+  text-transform: none;
+  margin: 0.75rem 0 1.4rem;
+}
+.bioline p:not(.eyeline) {
+  color: var(--sub);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  margin-block: 1rem;
+}
+.bioline nav {
+  align-self: center;
+}
+.bioline nav a,
+.bookmarks a {
+  padding: 1.25rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  border-bottom: 1px solid var(--edge);
+  transition: color 0.23s;
+}
+.bioline nav a {
+  font: 500 1.35rem var(--display);
+  letter-spacing: -0.04em;
+}
+.bioline nav span {
+  font: 400 0.8125rem var(--font-mono);
+  letter-spacing: 0;
+  color: var(--sub);
+}
+.night .bookmarks a {
+  font-weight: 500;
+  color: var(--tone);
+  border-color: var(--tone);
+  min-height: 44px;
+  padding-block: 0.5rem;
+}
+.bookmarks {
+  gap: 0.75rem 1.5rem;
+  margin: 1.5rem 0;
+}
+.bioline nav a:hover,
+.sky-base a:hover {
+  color: var(--sea);
+}
+.night .bookmarks a:hover {
+  color: var(--white);
+}
+.night-end {
+  background: #0a0b09;
+  color: var(--white);
+}
+.next-chapter {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  border-block: 1px solid var(--edge);
+  padding: clamp(2rem, 5vw, 5rem) 0;
+  overflow: clip;
+}
+.night .next-chapter .eyeline {
+  color: var(--next);
+}
+.next-title,
+.next-note {
+  display: block;
+}
+.next-title {
+  margin: 0.8rem 0 1rem;
+  transition: color 0.4s;
+}
+.next-note {
+  font-weight: 400;
+  color: var(--sub);
+  letter-spacing: 0;
+  text-transform: none;
+  font:
+    400 1rem Inter,
+    sans-serif;
+}
+.next-chapter svg {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42%;
+  opacity: 0.55;
+  fill: none;
+  stroke: var(--next);
+  stroke-width: 0.75;
+  z-index: -1;
+  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.next-chapter circle {
+  fill: var(--ink);
+}
+.next-chapter:hover svg {
+  transform: translateY(-50%) rotate(-18deg) scale(1.16);
+}
+.next-chapter:hover .next-title {
+  color: var(--next);
+}
+.sky-base {
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 2rem;
+  padding: 3rem 0 6rem;
+  color: var(--sub);
+  border: none;
+  font-size: 0.885rem;
+}
+.sky-base p {
+  margin: 0.7rem 0 0;
+  font-size: 0.81rem;
+}
+.sky-base nav,
+.base-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+}
+.sky-base a:not(.wordmark) {
+  width: fit-content;
+  padding: 0.65rem 0;
+  min-height: 44px;
+}
+@media (min-aspect-ratio: 19/10) and (min-width: 1150px) {
+  .scene-horizon img {
+    object-fit: contain;
+    object-position: 100% 50%;
+  }
+  .living-horizon {
+    mask-image: linear-gradient(90deg, transparent, black 38%);
+  }
+}
+@media (max-width: 1099px) {
+  .night {
+    --bar: 4.6rem;
+    --gutter: 5.5vw;
+  }
+  .sky-nav {
+    display: none;
+  }
+  .sky-trigger {
+    display: flex;
+  }
+  .sky-controls {
+    gap: 0.6rem;
+  }
+  .scene-horizon img {
+    object-position: 56% center;
+  }
+  .arrival-copy {
+    width: 49%;
+  }
+  .arrival h1 {
+    font-size: clamp(5rem, 12.4vw, 8.75rem);
+  }
+  .arrival .lead {
+    font-size: 1.05rem;
+  }
+  .sky-base {
+    grid-template-columns: 1fr 1.2fr 1fr;
+  }
+  .night .night-button {
+    padding-inline: 1.15rem;
+  }
+}
+@media (min-width: 761px) and (max-aspect-ratio: 11/10) {
+  .living-horizon {
+    top: auto;
+    height: 63vw;
+    mask-image: linear-gradient(0deg, black 0%, black 65%, transparent 100%);
+  }
+  .scene-horizon img {
+    object-position: 77% center;
+  }
+  .scene-horizon::after {
+    background:
+      linear-gradient(0deg, var(--ink), transparent 23%),
+      linear-gradient(170deg, #060806 0%, transparent 50%);
+  }
+  .arrival-inner {
+    align-items: start;
+    padding-block: clamp(8rem, 14svh, 13rem) 52vw;
+  }
+  .arrival-copy {
+    width: 100%;
+  }
+  .arrival h1 {
+    font-size: min(13.5vw, 9.8rem);
+  }
+  .arrival h1 span {
+    display: inline-block;
+  }
+  .arrival .lead {
+    max-width: 30rem;
+  }
+  .hero-actions .night-button:not(.solid) {
+    background: #050c0eeb;
+  }
+}
+@media (max-width: 760px) {
+  .night {
+    --bar: 4.25rem;
+    --gutter: clamp(1.25rem, 6vw, 2.2rem);
+  }
+  .wordmark {
+    font-size: 1.24rem;
+  }
+  .wordmark svg {
+    width: 32px;
+    margin-right: 0.34rem;
+  }
+  .sky-controls {
+    gap: 0.25rem;
+  }
+  .sky-bar {
+    width: calc(100% - 2rem);
+    gap: 0.15rem;
+  }
+  .night .resume-link {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.8125rem;
+    min-height: 40px;
+  }
+  .resume-link svg {
+    display: none;
+  }
+  .night .eyeline {
+    font-size: 0.75rem;
+  }
+  .arrival-inner {
+    min-height: 100svh;
+    align-items: flex-start;
+    padding: calc(var(--bar) + clamp(1rem, 4.5svh, 3rem)) 0 max(47svh, 21rem);
+  }
+  .arrival-copy {
+    width: 100%;
+  }
+  .arrival h1 {
+    font-size: clamp(3.6rem, 16.2vw, 6.6rem);
+    letter-spacing: -0.08em;
+    margin: 1rem 0 1rem -0.05em;
+    line-height: 0.99;
+  }
+  .arrival h1 span {
+    display: inline-block;
+  }
+  .arrival .lead {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0 0 1.32rem;
+    max-width: 24em;
+  }
+  .night .night-button {
+    min-height: 47px;
+    font-size: 0.9rem;
+    padding: 0.7rem 1rem;
+    gap: 0.55rem;
+  }
+  .hero-actions {
+    gap: 0.65rem;
+  }
+  .living-horizon {
+    top: auto;
+    height: max(58svh, 25rem);
+    mask-image: linear-gradient(0deg, black 73%, transparent);
+  }
+  .scene-horizon img {
+    object-position: 76% center;
+  }
+  .scene-horizon::after {
+    background: linear-gradient(0deg, var(--ink) 0%, #02090be6 6%, transparent 24%);
+  }
+  .arrival-base {
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    grid-template-columns: 1fr auto;
+  }
+  .descend {
+    display: none;
+  }
+  .guide {
+    font-size: 0;
+    gap: 0;
+  }
+  .sky-base,
+  .bioline {
+    grid-template-columns: 1fr;
+    gap: 1.7rem;
+  }
+  .bioline nav a {
+    font-size: 1.12rem;
+  }
+  .bioline nav span {
+    font-size: 0.75rem;
+  }
+  .night .big-title,
+  .next-title {
+    font-size: clamp(2.75rem, 11.6vw, 5rem);
+  }
+  .next-chapter svg {
+    right: -12%;
+    width: 62%;
+    opacity: 0.28;
+  }
+  .next-note {
+    max-width: 70%;
+    font-size: 0.92rem;
+  }
+  .night .portfolio-assistant-trigger {
+    width: 45px;
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+  .night .portfolio-assistant-panel {
+    bottom: 4.5rem;
+    max-height: calc(100dvh - 5.5rem);
+  }
+  .night .section-container {
+    padding-block: 2rem;
+  }
+}
+@media (max-width: 365px) {
+  .sky-bar {
+    width: 94%;
+  }
+  .wordmark {
+    font-size: 1.12rem;
+  }
+  .wordmark svg {
+    width: 26px;
+  }
+  .night .resume-link {
+    padding-inline: 0.6rem;
+  }
+  .night .night-button {
+    padding-inline: 0.7rem;
+    font-size: 0.86rem;
+  }
+  .arrival h1 {
+    font-size: 15.8vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .night *,
+  .night *::before,
+  .night *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html:has(.night.still) {
+  scroll-behavior: auto;
+}
+.night.still *,
+.night.still *::before,
+.night.still *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media print {
+  .night,
+  .night-end {
+    background: white;
+    color: black;
+  }
+  .night :is(.sky-header, .night-end, .starscape, .portfolio-assistant-trigger, .portfolio-assistant-panel) {
+    display: none !important;
+  }
+}

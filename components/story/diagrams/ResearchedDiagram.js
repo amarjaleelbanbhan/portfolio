@@ -27,16 +27,34 @@ const GAP = 3;
 const GRID_X = 104;
 const GRID_Y = 52;
 
-export default function ResearchedDiagram({ color, reduced = false }) {
+export default function ResearchedDiagram({ color, action, reduced = false }) {
   return (
     <DiagramFrame
       title="KnowledgeGuard factorial design"
       desc="A question retrieves evidence that is deficient in a typed way — missing, insufficient, conflicting, outdated or absent from the corpus. Each deficiency type is crossed with candidate repair actions and every pairing is evaluated under the same controlled conditions. The factorial has been executed and the analysis completed."
     >
       {/* Question → retrieval, running along the top and feeding the grid. */}
-      <DiagramNode x={44} y={20} label="Question" color={color} reduced={reduced} delay={0.1} width={58} />
+      <DiagramNode
+        x={44}
+        y={20}
+        label="Question"
+        active={action === 'question'}
+        color={color}
+        reduced={reduced}
+        delay={0.1}
+        width={58}
+      />
       <DiagramLink d="M 73 20 L 107 20" color={color} reduced={reduced} delay={0.18} />
-      <DiagramNode x={142} y={20} label="Retrieved" color={color} reduced={reduced} delay={0.25} width={62} />
+      <DiagramNode
+        x={142}
+        y={20}
+        label="Retrieved"
+        active={action === 'retrieve'}
+        color={color}
+        reduced={reduced}
+        delay={0.25}
+        width={62}
+      />
       <DiagramLink d="M 142 33 L 142 44" color={color} reduced={reduced} delay={0.35} dashed />
 
       {/* Deficiency-type axis. */}
@@ -46,8 +64,7 @@ export default function ResearchedDiagram({ color, reduced = false }) {
         </DiagramCaption>
       ))}
 
-      {/* The factorial grid. Uniform on purpose — no cell is highlighted as a
-          result, because no results are published. */}
+      {/* Highlight one axis at a time. Cells encode pairings, never scores. */}
       {DEFICIENCIES.map((label, row) =>
         Array.from({ length: REPAIRS }).map((_, col) => (
           <motion.rect
@@ -57,7 +74,14 @@ export default function ResearchedDiagram({ color, reduced = false }) {
             width={CELL}
             height={CELL}
             rx={2.5}
-            fill={`${color}1f`}
+            fill={color}
+            fillOpacity={
+              action === 'evaluate' || action === 'result'
+                ? 0.48
+                : (action === 'deficiency' && row === 2) || (action === 'repair' && col === 2)
+                  ? 0.76
+                  : 0.08
+            }
             stroke={color}
             strokeOpacity={0.35}
             initial={reduced ? false : { opacity: 0, scale: 0.6 }}
@@ -68,7 +92,7 @@ export default function ResearchedDiagram({ color, reduced = false }) {
               ease: ease.outExpo,
             }}
           />
-        ))
+        )),
       )}
 
       <DiagramCaption x={GRID_X + (REPAIRS * (CELL + GAP)) / 2 - GAP / 2} y={44} dim={false}>
@@ -88,7 +112,7 @@ export default function ResearchedDiagram({ color, reduced = false }) {
         x={GRID_X + (REPAIRS * (CELL + GAP)) / 2 - GAP / 2}
         y={GRID_Y + DEFICIENCIES.length * (CELL + GAP) + 30}
       >
-        FACTORIAL EXECUTED · ANALYSIS COMPLETE
+        {action === 'result' ? 'ANALYSIS COMPLETE' : '5 DEFICIENCIES × 6 ACTIONS'}
       </DiagramCaption>
     </DiagramFrame>
   );

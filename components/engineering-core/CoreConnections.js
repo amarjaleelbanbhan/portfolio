@@ -10,6 +10,7 @@
  * Lines rather than tubes: a tube per link would add geometry and shadow cost
  * for a difference nobody would notice at this scale.
  */
+import Planet from './Planet';
 import { useFrame } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
@@ -24,10 +25,7 @@ function Link({ domain, weight, isActive, isDimmed }) {
 
   const geometry = useMemo(() => {
     const [x, y, z] = nodePosition(domain.angle);
-    return new THREE.BufferGeometry().setFromPoints([
-      new THREE.Vector3(0, 0, 0),
-      new THREE.Vector3(x, y, z),
-    ]);
+    return new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(x, y, z)]);
   }, [domain.angle]);
 
   // Evidence → brightness. Floored so a lighter domain is still visibly
@@ -43,61 +41,21 @@ function Link({ domain, weight, isActive, isDimmed }) {
 
   return (
     <line geometry={geometry}>
-      <lineBasicMaterial
-        ref={material}
-        color={domain.color}
-        transparent
-        opacity={restOpacity}
-      />
+      <lineBasicMaterial ref={material} color={domain.color} transparent opacity={restOpacity} />
     </line>
   );
 }
 
-export default function CoreConnections({ domains, active, detail, reducedMotion }) {
-  const core = useRef(null);
-  const shell = useRef(null);
-
+export default function CoreConnections({ domains, active, detail }) {
   // Normalised evidence weight per domain, so link brightness is comparable.
   const weights = useMemo(() => {
     const max = Math.max(...domains.map((d) => d.stat.value), 1);
     return new Map(domains.map((d) => [d.domain, d.stat.value / max]));
   }, [domains]);
 
-  useFrame((_state, delta) => {
-    if (reducedMotion) return;
-    const dt = Math.min(delta, 0.1);
-    if (core.current) {
-      core.current.rotation.y += dt * 0.12;
-      core.current.rotation.x += dt * 0.05;
-    }
-    if (shell.current) {
-      shell.current.rotation.y -= dt * 0.07;
-    }
-  });
-
   return (
     <group>
-      {/* Central core — the engineer at the middle of the system. */}
-      <mesh ref={core}>
-        <octahedronGeometry args={[0.52, detail === 'low' ? 0 : 1]} />
-        <meshStandardMaterial
-          color="#5eead4"
-          emissive="#14b8a6"
-          emissiveIntensity={0.9}
-          roughness={0.25}
-          metalness={0.35}
-          flatShading
-        />
-      </mesh>
-
-      {/* Wireframe shell — reads as a schematic enclosure, not a planet. */}
-      {detail !== 'low' && (
-        <mesh ref={shell}>
-          <icosahedronGeometry args={[0.95, 1]} />
-          <meshBasicMaterial color="#14b8a6" wireframe transparent opacity={0.12} />
-        </mesh>
-      )}
-
+      <Planet domains={domains} active={active} detail={detail} />
       {domains.map((domain) => (
         <Link
           key={domain.domain}

@@ -25,14 +25,18 @@ export function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+let supportsGL2: boolean | undefined;
 export function supportsWebGL(): boolean {
   if (!isBrowser()) return false;
   try {
-    const canvas = document.createElement("canvas");
-    return !!(
-      window.WebGLRenderingContext &&
-      (canvas.getContext("webgl") || canvas.getContext("experimental-webgl"))
-    );
+    // Three's renderer requires WebGL 2. Avoid upgrading a WebGL 1-only
+    // browser to an unusable canvas, and probe only once per page.
+    if (supportsGL2 === undefined) {
+      const context = window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2');
+      supportsGL2 = !!context;
+      if(context) context.getExtension('WEBGL_lose_context')?.loseContext();
+    }
+    return supportsGL2;
   } catch {
     return false;
   }

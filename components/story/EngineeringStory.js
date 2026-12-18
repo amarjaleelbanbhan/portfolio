@@ -1,102 +1,142 @@
-/**
- * The homepage engineering story.
- *
- * BUILT → VERIFIED → RESEARCHED → SYSTEMS → CONTRIBUTED, one stage per claim,
- * each anchored to a real project or to real upstream contributions.
- *
- * Layout is two different compositions rather than one squeezed:
- *
- *   wide    a sticky column holds the progress rail and the diagram for the
- *           stage being read, while the explanatory text scrolls past it
- *   narrow  a horizontal rail at the top, then each stage with its own diagram
- *           inline beneath it — no sticky panel, no scroll-jacking
- *
- * Scroll position only ever decides *emphasis*. Every stage is fully rendered
- * and fully readable from first paint, so a fast scroll, a refresh, a jump link
- * or a failed observer can never leave a section blank. That rule comes from
- * Phase 1, which shipped the opposite and had to fix it.
- *
- * On the Engineering Core: this story does not drive it and does not fork
- * `useCoreInteraction`. The hero canvas is off-screen by the time the story is
- * being read, and SceneCanvas deliberately stops its frame loop when off-screen
- * — keeping it running purely to mirror the active stage is exactly the cost
- * Phase 5 was told to avoid. The connection is kept instead through the shared
- * domain identity: each stage carries the same `data-domain` and the same
- * `--domain-*` accent the Core uses, so the colour that lit a node in the hero
- * is the colour heading its chapter here.
- */
-import { useMemo } from 'react';
-import { motion } from 'framer-motion';
-import { getStoryStages } from '@/lib/content';
-import { useIsWide, usePrefersReducedMotion } from '@/lib/useMediaQuery';
-import { fadeUp } from '@/lib/motion';
-import useActiveStage from './useActiveStage';
-import StageProgress from './StageProgress';
-import StoryStage from './StoryStage';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { getStoryStages, getCoreDomains } from '@/lib/content';
+import { usePrefersReducedMotion } from '@/lib/useMediaQuery';
+import EngineeringCore from '../engineering-core/EngineeringCore';
 import StageDiagram from './StageDiagram';
 
-const stages = getStoryStages();
+const projects = getStoryStages();
+const domains = getCoreDomains();
+const names = {
+  product: 'Product',
+  security: 'Security',
+  ai: 'Applied AI',
+  systems: 'Systems',
+  'open-source': 'Open source',
+};
+const examples = {
+  product: [
+    'RODIFT',
+    'When a field worker reports an issue, who can see that it’s still open?',
+    'I built a Flutter app for staff and a dashboard for managers. One of the most useful fixes was also the least visible. I corrected a query that left reports out of the totals.',
+  ],
+  security: [
+    'VeriPatch',
+    'Did that update actually fix the vulnerability?',
+    'My CLI tries the patch in an isolated copy, runs the scanner again and checks whether the project still builds. The report separates what passed from what it couldn’t test.',
+  ],
+  ai: [
+    'KnowledgeGuard',
+    'Can a retrieval system tell what’s missing from its evidence?',
+    'I paired five kinds of evidence problems with six ways to repair them. When I traced one promising result back to the way I’d built the test, I published a correction.',
+  ],
+  systems: [
+    'Emergency Mesh',
+    'Can a phone hold a message until another device comes into range?',
+    'I’m exploring encrypted, offline messaging over Bluetooth. Single-hop chat works on phones. I still need to verify multi-hop delivery across devices. This is experimental software.',
+  ],
+  'open-source': [
+    'Upstream fixes',
+    'How small can a fix be and still prevent a bug from coming back?',
+    'In Pydantic AI, I fixed a message-ordering bug and added a regression test. The test captures the order that a maintainer needs to preserve the next time that code changes.',
+  ],
+};
 
 export default function EngineeringStory() {
-  const isWide = useIsWide();
+  const [domain, setDomain] = useState('product');
+  const [diagram, setDiagram] = useState(true);
   const reduced = usePrefersReducedMotion();
-  const ids = useMemo(() => stages.map((s) => s.id), []);
-  const activeId = useActiveStage(ids);
+  const stage = projects.find((p) => p.domain === domain);
+  const [title, question, story] = examples[domain];
 
-  const activeStage = stages.find((s) => s.id === activeId) ?? stages[0];
+  useEffect(() => {
+    function loadHash() {
+      const selection = projects.find((item) => item.id === location.hash.slice(1));
+      if (selection) {
+        setDomain(selection.domain);
+        setDiagram(true);
+      }
+    }
+    loadHash();
+    window.addEventListener('hashchange', loadHash);
+    window.addEventListener('popstate', loadHash);
+    return () => {
+      window.removeEventListener('hashchange', loadHash);
+      window.removeEventListener('popstate', loadHash);
+    };
+  }, []);
+
+  function choose(value) {
+    const project = projects.find((p) => p.domain === value);
+    if (!project || value === domain) return;
+    setDomain(value);
+    history.replaceState(history.state, '', '#' + project.id);
+  }
 
   return (
-    <section
-      id="engineering-story"
-      aria-labelledby="engineering-story-heading"
-      className="section-container scroll-mt-24"
-    >
-      <motion.div {...fadeUp()} className="mb-8 lg:mb-12">
-        <p className="section-label">{'// what I actually build'}</p>
-        <h2 id="engineering-story-heading" className="section-heading max-w-3xl text-balance">
-          Five things I can show you, end to end
+    <section id="engineering-story" className="wrap stories" aria-labelledby="engineering-story-heading">
+      <div id="projects">
+        <p className="eyeline">Five questions I kept asking</p>
+        <h2 className="section-heading" id="engineering-story-heading">
+          How my projects work
         </h2>
-        <p className="mt-3 text-slate-400 leading-relaxed max-w-2xl">
-          Each stage is a real project or a real upstream contribution, with the status it has
-          actually reached and the limitations it actually has. The diagrams explain how the
-          systems work; they are drawings, not recordings.
-        </p>
-      </motion.div>
-
-      {/* Narrow: the rail runs horizontally above the stages. */}
-      {!isWide && (
-        <div className="mb-6">
-          <StageProgress stages={stages} activeId={activeId} orientation="horizontal" />
+      </div>
+      <div className="project-tabs" role="group" aria-label="Choose a field">
+        {projects.map((p) => (
+          <button
+            type="button"
+            key={p.id}
+            id={p.id}
+            aria-pressed={p.domain === domain}
+            onClick={() => {
+              choose(p.domain);
+              setDiagram(true);
+            }}
+            aria-controls="in-focus"
+          >
+            {names[p.domain]}
+          </button>
+        ))}
+      </div>
+      <div className="story-layout">
+        <div className="story-copy" id="in-focus" aria-live="polite" key={stage.id}>
+          <p className="eyeline">{title}</p>
+          <h3>{question}</h3>
+          <p>{story}</p>
+          <div className="bookmarks">
+            <Link href={stage.project ? '/work/' + stage.project.slug : '/open-source'}>
+              {stage.project ? 'Read case study' : 'View pull requests'}
+            </Link>
+            {stage.project && (
+              <Link href={stage.href}>{domain === 'ai' ? 'Research notes' : 'Project details'}</Link>
+            )}
+          </div>
+          <details>
+            <summary>Read all steps</summary>
+            <ol>
+              {stage.steps.map((step) => (
+                <li key={step.id}>
+                  <strong>{step.label}</strong> {step.detail}
+                </li>
+              ))}
+            </ol>
+          </details>
         </div>
-      )}
-
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-12 xl:gap-16">
-        {/* The narrative column. */}
-        <div className="min-w-0">
-          {stages.map((stage, index) => (
-            <StoryStage
-              key={stage.id}
-              stage={stage}
-              index={index}
-              // Narrow screens get the diagram inline with its own stage; wide
-              // screens share the one sticky panel instead.
-              showDiagram={!isWide}
-              reduced={reduced}
-            />
-          ))}
+        <div className="stellar-window">
+          <div className="view-modes" role="group" aria-label="Project visual">
+            <button type="button" aria-pressed={diagram} onClick={() => setDiagram(true)}>
+              Workflow
+            </button>
+            <button type="button" aria-pressed={!diagram} onClick={() => setDiagram(false)}>
+              Orbit map
+            </button>
+          </div>
+          {diagram ? (
+            <StageDiagram key={stage.id} stage={stage} reduced={reduced} />
+          ) : (
+            <EngineeringCore domains={domains} active={domain} onSelect={choose} />
+          )}
         </div>
-
-        {/* Wide: sticky rail + the diagram for whatever is being read. */}
-        {isWide && (
-          <aside className="hidden lg:block">
-            <div className="sticky top-24 space-y-6">
-              <StageProgress stages={stages} activeId={activeId} />
-              <div key={activeStage.id}>
-                <StageDiagram stage={activeStage} reduced={reduced} />
-              </div>
-            </div>
-          </aside>
-        )}
       </div>
     </section>
   );

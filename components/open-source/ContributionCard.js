@@ -1,3 +1,4 @@
+import Outgoing from '@/components/journey/Outgoing';
 /**
  * One upstream contribution, in full.
  *
@@ -164,7 +165,9 @@ export default function ContributionCard({ contribution, daysToMerge, reduced = 
           style={{ color: status.color }}
         >
           {`View ${contribution.repository.split('/')[1]}#${contribution.prNumber}`}
-          <span aria-hidden="true">↗</span>
+          <span aria-hidden="true">
+            <Outgoing />
+          </span>
         </a>
       </div>
 

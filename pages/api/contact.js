@@ -26,6 +26,7 @@
  * The key here is the *publishable* one, which is designed to be public and
  * authorises nothing on its own. A secret key must never appear in this file.
  */
+import { restUrl, anonHeaders } from '@/lib/supabase';
 import { contactCategories } from '@/content/contact';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

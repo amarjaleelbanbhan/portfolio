@@ -14,7 +14,7 @@ const STATUS = {
   production: { color: '#22c55e', label: 'Production' },
   released: { color: '#22c55e', label: 'Released' },
   'active-development': { color: '#f59e0b', label: 'Active Development' },
-  research: { color: '#986ef7', label: 'Research' },
+  research: { color: '#cba5ff', label: 'Research' },
   prototype: { color: '#38bdf8', label: 'Prototype' },
   'pre-alpha': { color: '#f97316', label: 'Pre-alpha' },
   completed: { color: '#14b8a6', label: 'Completed' },

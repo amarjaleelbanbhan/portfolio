@@ -11,13 +11,13 @@
  * a ranking or a simulated activity graph; the full list with links sits in the
  * DOM beside this drawing.
  */
-import { DiagramFrame, DiagramCaption, DiagramLink } from './DiagramPrimitives';
+import { DiagramFrame, DiagramCaption, DiagramLink, DiagramPulse } from './DiagramPrimitives';
 import { motion } from 'framer-motion';
 import { duration, ease } from '@/lib/motion';
 
 const CENTRE = { x: 62, y: 100 };
 
-export default function ContributedDiagram({ color, contributions = [], reduced = false }) {
+export default function ContributedDiagram({ color, action, contributions = [], reduced = false }) {
   // De-duplicate by repository: two PRs into one project is one relationship on
   // a graph, even though it is two contributions in the list.
   const repos = [];
@@ -46,9 +46,18 @@ export default function ContributedDiagram({ color, contributions = [], reduced 
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: duration.normal, ease: ease.outExpo }}
       >
-        <circle cx={CENTRE.x} cy={CENTRE.y} r={16} fill={`${color}26`} stroke={color} strokeOpacity={0.9} />
-        <circle cx={CENTRE.x} cy={CENTRE.y} r={5} fill={color} />
-        <DiagramCaption x={CENTRE.x} y={CENTRE.y + 32} dim={false}>OWN WORK</DiagramCaption>
+        <circle
+          cx={CENTRE.x}
+          cy={CENTRE.y}
+          r={action === 'read' ? 19 : 16}
+          fill={`${color}26`}
+          stroke={color}
+          strokeOpacity={0.9}
+        />
+        <circle cx={CENTRE.x} cy={CENTRE.y} r={action === 'scope' ? 10 : 5} fill={color} />
+        <DiagramCaption x={CENTRE.x} y={CENTRE.y + 32} dim={false}>
+          OWN WORK
+        </DiagramCaption>
       </motion.g>
 
       {repos.map((repo, i) => {
@@ -62,8 +71,15 @@ export default function ContributedDiagram({ color, contributions = [], reduced 
               color={color}
               reduced={reduced}
               delay={0.2 + i * 0.09}
-              active={repo.merged}
+              active={action === 'review' || action === 'propose' || (action === 'merge' && repo.merged)}
               dashed={!repo.merged}
+            />
+            <DiagramPulse
+              d={d}
+              color={color}
+              reduced={reduced || action !== 'propose'}
+              dur={2.25}
+              delay={i * 0.12}
             />
             <motion.g
               initial={reduced ? false : { opacity: 0, x: 8 }}
@@ -73,7 +89,7 @@ export default function ContributedDiagram({ color, contributions = [], reduced 
               <circle
                 cx={x}
                 cy={y}
-                r={5}
+                r={action === 'merge' && repo.merged ? 7 : 5}
                 fill={repo.merged ? color : 'transparent'}
                 stroke={color}
                 strokeOpacity={repo.merged ? 0.95 : 0.55}
@@ -97,7 +113,9 @@ export default function ContributedDiagram({ color, contributions = [], reduced 
         );
       })}
 
-      <DiagramCaption x={214} y={26} anchor="start" dim={false}>UPSTREAM REPOSITORIES</DiagramCaption>
+      <DiagramCaption x={214} y={26} anchor="start" dim={false}>
+        UPSTREAM REPOSITORIES
+      </DiagramCaption>
     </DiagramFrame>
   );
 }

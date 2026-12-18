@@ -22,7 +22,7 @@ export default function CoreFallback({ domains, active }) {
     <div className="w-full h-full flex items-center justify-center">
       <svg
         viewBox={`0 0 ${VIEW} ${VIEW}`}
-        className="w-full h-full max-w-[380px] max-h-[380px]"
+        className="w-full h-full"
         role="img"
         aria-label="Engineering core: five connected domains — product, AI, security, systems and open source."
       >
@@ -85,9 +85,44 @@ export default function CoreFallback({ domains, active }) {
           );
         })}
 
-        {/* Central core, drawn last so it sits above the links. */}
-        <circle cx={CENTRE} cy={CENTRE} r={15} fill="#07111f" stroke="#5eead4" strokeWidth="1.5" />
-        <circle cx={CENTRE} cy={CENTRE} r={6} fill="#14b8a6" />
+        <g transform="translate(120 120) rotate(-21)">
+          <circle r="34" fill="#092c30" stroke="#7ae6d8" strokeWidth=".5" />
+          {Array.from({ length: 9 }, (_, n) => (
+            <ellipse
+              key={n}
+              rx={n * 3.7}
+              ry="34"
+              fill="none"
+              stroke="#84f4df"
+              strokeWidth=".24"
+              opacity=".6"
+            />
+          ))}
+          {[-24, -16, -8, 0, 8, 16, 24].map((y) => (
+            <ellipse
+              key={y}
+              cy={y}
+              rx={Math.sqrt(34 * 34 - y * y)}
+              ry="4"
+              fill="none"
+              stroke="#84f4df"
+              strokeWidth=".28"
+              opacity=".6"
+            />
+          ))}
+          {domains.map(({ domain, color }, i) => (
+            <ellipse
+              key={domain}
+              rx={46 + i * 4}
+              ry={10 + i * 0.9}
+              fill="none"
+              stroke={color}
+              strokeOpacity={domain === active ? 1 : 0.45}
+              strokeWidth={domain === active ? 1.4 : 0.6}
+              strokeDasharray="1 1"
+            />
+          ))}
+        </g>
       </svg>
     </div>
   );

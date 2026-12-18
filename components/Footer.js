@@ -1,85 +1,71 @@
+import ChapterTrack from './journey/ChapterTrack';
 import Link from 'next/link';
-import { getProfile, getSocialLinks } from '@/lib/content';
+import { useRouter } from 'next/router';
+import { chapters, chapterFor, countLabel } from '@/lib/journey';
+import { getProfile } from '@/lib/content';
+import Mark from '@/components/journey/Mark';
 
 const profile = getProfile();
 
-const navLinks = [
-  { href: '/',               label: 'Home'        },
-  { href: '/work',           label: 'Work'        },
-  { href: '/research',       label: 'Research'    },
-  { href: '/open-source',    label: 'Open Source' },
-  { href: '/skills',         label: 'Skills'      },
-  { href: '/about',          label: 'About'       },
-  { href: '/certifications', label: 'Certifications' },
-  { href: '/contact',        label: 'Contact'     },
-];
-
-const socialLinks = [
-  ...getSocialLinks().map(({ label, url }) => ({ label, href: url })),
-  { label: 'Email', href: `mailto:${profile.email}` },
-];
-
 export default function Footer() {
+  const { pathname } = useRouter();
+  const index = chapterFor(pathname);
+  const next = (index + 1) % chapters.length;
+  const entry = chapters[next];
   return (
-    <footer className="border-t border-white/5 bg-midnight/60 mt-8">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-8">
-
-          {/* Brand */}
-          <div>
-            <p className="text-base font-bold text-neon-cyan font-code mb-2">
-              {profile.name.split(' ')[0]}
-              <span className="text-slate-600">.dev</span>
-            </p>
-            <p className="text-xs text-slate-500 leading-relaxed max-w-xs">
-              Software engineer building product, AI, security, and systems
-              software. Based in Pakistan.
-            </p>
-          </div>
-
-          {/* Nav */}
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-slate-500 mb-3 font-code">Navigate</p>
-            <ul className="space-y-0 sm:space-y-2">
-              {navLinks.map(({ href, label }) => (
-                <li key={href}>
-                  <Link href={href} className="inline-flex items-center min-h-[44px] sm:min-h-0 text-sm text-slate-400 hover:text-neon-cyan transition-colors duration-200">
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Social */}
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-slate-500 mb-3 font-code">Connect</p>
-            <ul className="space-y-0 sm:space-y-2">
-              {socialLinks.map(({ label, href }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target={href.startsWith('mailto') ? '_self' : '_blank'}
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center min-h-[44px] sm:min-h-0 text-sm text-slate-400 hover:text-neon-cyan transition-colors duration-200"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+    <footer className="night-end">
+      {index >= 0 && (
+        <Link href={entry.href} className="next-chapter" style={{ '--next': entry.accent }}>
+          <span className="eyeline">
+            {next === 0 ? 'Return to' : 'Next chapter'} &nbsp; {countLabel(next + 1)} /{' '}
+            {countLabel(chapters.length)}
+          </span>
+          <span className="next-title">{entry.label}</span>
+          <span className="next-note">{entry.intro}</span>
+          <svg viewBox="0 0 450 260" aria-hidden="true">
+            {[...Array(12)].map((_, i) => (
+              <ellipse
+                key={i}
+                cx="226"
+                cy="130"
+                rx={145 + i * 6}
+                ry={38 + i * 4}
+                transform={'rotate(' + (-12 - i * 3) + ' 226 130)'}
+              />
+            ))}
+            <circle cx="230" cy="130" r="48" />
+          </svg>
+        </Link>
+      )}
+      {index >= 0 && (
+        <div className="wrap chapter-return">
+          <ChapterTrack current={index} />
+          <span>{chapters[index].label}</span>
         </div>
-
-        {/* Bottom bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 border-t border-white/5">
-          <p className="text-xs text-slate-600 font-code">
-            © {new Date().getFullYear()} {profile.name}. Crafted with Next.js & Framer Motion.
+      )}
+      <div className="sky-base">
+        <div>
+          <Link className="wordmark" href="/">
+            <Mark />
+            Amar<span>.dev</span>
+          </Link>
+          <p>
+            © {new Date().getFullYear()} {profile.name} · {profile.location}
           </p>
-          <div className="flex items-center gap-1.5 text-xs text-slate-600 font-code">
-            <span className="w-1.5 h-1.5 bg-neon-green rounded-full animate-pulse" />
-            All systems operational
-          </div>
+        </div>
+        <nav aria-label="All chapters">
+          {chapters.map((c) => (
+            <Link prefetch={false} key={c.href} href={c.href}>
+              {c.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="base-links">
+          <Link href="/resume">Résumé</Link>
+          <Link href="/certifications">Credentials</Link>
+          <a href={profile.social.github}>GitHub</a>
+          <a href={profile.social.linkedin}>LinkedIn</a>
+          <a href={'mailto:' + profile.email}>Email</a>
         </div>
       </div>
     </footer>

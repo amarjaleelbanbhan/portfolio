@@ -1,3 +1,5 @@
+import { getAllProjects, getAllSkills, getContributionStats, getProfile } from '@/lib/content';
+import { usePrefersReducedMotion } from '@/lib/useMediaQuery';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 
@@ -6,15 +8,12 @@ const DIRECTIONS = [
   ['0% 50%', '50% 50%', '100% 50%'],
   ['0% 100%', '50% 100%', '100% 100%'],
 ];
+const stats = getContributionStats();
 const INITIAL_MESSAGE = {
   role: 'assistant',
   text: "Hi, I'm Amar's portfolio assistant. Ask me about his projects, research, skills, or experience.",
 };
-const SUGGESTIONS = [
-  'What is Amar building?',
-  'Tell me about his research',
-  'What has he contributed to?',
-];
+const SUGGESTIONS = ['What is Amar building?', 'Tell me about his research', 'What has he contributed to?'];
 
 const PRESET_FALLBACKS = {
   'What is Amar building?':
@@ -22,10 +21,49 @@ const PRESET_FALLBACKS = {
   'Tell me about his research':
     'Amar’s completed KnowledgeGuard study tested whether a RAG system can classify deficient evidence and use that diagnosis to choose a repair. Oracle routing improved F1 by 6.6 points, but routing from a real detector scored below a type-agnostic approach, so the result does not yet show a practical benefit. The study also reports limits around one corpus and an unfinished replication.',
   'What has he contributed to?':
-    'Amar has six merged upstream pull requests across Pydantic AI, Promptfoo, Academy Software Foundation’s DNA, MCP-Audit/MCTS, and loop-engineering. The work includes a message-ordering fix with regression coverage, per-test repeat support, safer command execution, and more accurate cost estimates.',
+    'The portfolio records ' +
+    stats.merged +
+    ' merged pull requests and ' +
+    stats.open +
+    ' open ones across ' +
+    stats.repositories +
+    ' repositories as of ' +
+    stats.verifiedAsOf +
+    '. They include a message-ordering fix in Pydantic AI and per-test repeat support in Promptfoo.',
 };
 
+function lookUp(question) {
+  const q = question.toLowerCase();
+  const item = getAllProjects().find((p) =>
+    [p.title, p.shortTitle, p.slug].some((n) => n && q.includes(n.toLowerCase())),
+  );
+  if (item) return item.title + ' — ' + item.summary;
+  if (/open source|contribut|pull request|github/.test(q)) return PRESET_FALLBACKS[SUGGESTIONS[2]];
+  if (/research|study|rag/.test(q)) return PRESET_FALLBACKS[SUGGESTIONS[1]];
+  if (/contact|email|hire/.test(q))
+    return 'Email Amar at ' + getProfile().email + ' or open Contact for other ways to reach him.';
+  const tool = getAllSkills().find((t) => q.split(/\s+|[?,!]/).includes(t.name.toLowerCase()));
+  if (tool) {
+    const related = getAllProjects().filter((p) => p.technologies?.includes(tool.slug));
+    if (related.length)
+      return (
+        tool.name +
+        ' appears in ' +
+        related
+          .slice(0, 6)
+          .map((p) => p.title)
+          .join(', ') +
+        '. See Skills for details.'
+      );
+  }
+  if (/skill|tools|stack/.test(q))
+    return 'Open Skills to trace each tool back to the project that uses it. Try Python, Flutter or TypeScript.';
+  if (/project|building|work|amar/.test(q)) return PRESET_FALLBACKS[SUGGESTIONS[0]];
+  return 'I couldn’t match that to this portfolio. Try a project name, research, open source or contact.';
+}
+
 export default function PortfolioMascot() {
+  const still = usePrefersReducedMotion();
   const { asPath } = useRouter();
   const [direction, setDirection] = useState([1, 1]);
   const [reacting, setReacting] = useState(false);
@@ -41,7 +79,7 @@ export default function PortfolioMascot() {
 
   useEffect(() => {
     const anchor = document.querySelector('[data-portfolio-mascot-anchor]');
-    if (!anchor) {
+    if (!anchor || !window.IntersectionObserver) {
       setAnchorVisible(false);
       return undefined;
     }
@@ -55,13 +93,14 @@ export default function PortfolioMascot() {
           setDirection([1, 1]);
         }
       },
-      { threshold: 0.05 }
+      { threshold: 0.05 },
     );
     observer.observe(anchor);
     return () => observer.disconnect();
   }, [asPath]);
 
   useEffect(() => {
+    if (still) return;
     const finePointer = window.matchMedia('(pointer: fine)');
     if (!finePointer.matches) return undefined;
 
@@ -71,7 +110,9 @@ export default function PortfolioMascot() {
       frame = 0;
       if (!latestPointer) return;
 
-      const mascots = [...document.querySelectorAll('[data-portfolio-mascot], [data-portfolio-mascot-anchor]')];
+      const mascots = [
+        ...document.querySelectorAll('[data-portfolio-mascot], [data-portfolio-mascot-anchor]'),
+      ];
       const isUsableMascot = (element) => {
         const bounds = element.getBoundingClientRect();
         const style = getComputedStyle(element);
@@ -88,8 +129,9 @@ export default function PortfolioMascot() {
           style.pointerEvents !== 'none'
         );
       };
-      const mascot = mascots.find((element) => element.matches('[data-portfolio-mascot]') && isUsableMascot(element))
-        || mascots.find(isUsableMascot);
+      const mascot =
+        mascots.find((element) => element.matches('[data-portfolio-mascot]') && isUsableMascot(element)) ||
+        mascots.find(isUsableMascot);
       if (!mascot) return;
       const bounds = mascot.getBoundingClientRect();
       const dx = (latestPointer.x - (bounds.left + bounds.width / 2)) / bounds.width;
@@ -98,9 +140,11 @@ export default function PortfolioMascot() {
       const row = dy < -0.28 ? 0 : dy > 0.28 ? 2 : 1;
       const key = `${row}:${col}`;
       const backgroundPosition = DIRECTIONS[row][col];
-      document.querySelectorAll('[data-portfolio-mascot-anchor] .portfolio-mascot__sprite').forEach((sprite) => {
-        sprite.style.backgroundPosition = backgroundPosition;
-      });
+      document
+        .querySelectorAll('[data-portfolio-mascot-anchor] .portfolio-mascot__sprite')
+        .forEach((sprite) => {
+          sprite.style.backgroundPosition = backgroundPosition;
+        });
 
       if (key !== directionRef.current) {
         directionRef.current = key;
@@ -131,12 +175,12 @@ export default function PortfolioMascot() {
       window.clearTimeout(scrollRefresh);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [still]);
 
   // Touch devices have no cursor to follow. Once the hero has scrolled away,
   // let the docked portrait make occasional, small gaze changes instead.
   useEffect(() => {
-    if (anchorVisible || open) return undefined;
+    if (anchorVisible || open || still) return undefined;
 
     const mobileTouch = window.matchMedia('(max-width: 767px) and (pointer: coarse)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -160,7 +204,7 @@ export default function PortfolioMascot() {
 
     timer = window.setTimeout(glance, 900 + Math.random() * 700);
     return () => window.clearTimeout(timer);
-  }, [anchorVisible, open]);
+  }, [anchorVisible, open, still]);
 
   useEffect(() => () => window.clearTimeout(reactionTimer.current), []);
   useEffect(() => {
@@ -169,7 +213,12 @@ export default function PortfolioMascot() {
     return () => window.removeEventListener('portfolio-assistant:open', openAssistant);
   }, []);
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    if (!open) return;
+    const button = document.activeElement;
+    inputRef.current?.focus();
+    return () => {
+      if (button?.isConnected) button.focus({ preventScroll: true });
+    };
   }, [open]);
   useEffect(() => {
     const list = messagesRef.current;
@@ -215,9 +264,8 @@ export default function PortfolioMascot() {
       if (!response.ok) throw new Error(data.error || 'I could not answer just now. Please try again.');
       setMessages((current) => [...current, { role: 'assistant', text: data.reply }]);
     } catch {
-      const fallback = PRESET_FALLBACKS[suggestedText];
-      const safeMessage = fallback
-        || 'I could not complete that answer just now. Try asking about a project, research, skills, or contributions.';
+      const fallback = PRESET_FALLBACKS[suggestedText] || lookUp(question);
+      const safeMessage = 'From the portfolio · ' + fallback;
       setMessages((current) => [...current, { role: 'assistant', text: safeMessage }]);
     } finally {
       setBusy(false);
@@ -235,8 +283,12 @@ export default function PortfolioMascot() {
         >
           <header className="portfolio-assistant-header">
             <div>
-              <p className="font-code text-[10px] uppercase tracking-[0.2em] text-neon-cyan mb-1">Portfolio assistant</p>
-              <h2 id="portfolio-assistant-title" className="text-sm font-semibold text-white">Ask about Amar</h2>
+              <p className="font-code text-[10px] uppercase tracking-[0.2em] text-neon-cyan mb-1">
+                Portfolio assistant
+              </p>
+              <h2 id="portfolio-assistant-title" className="text-sm font-semibold text-white">
+                Ask about Amar
+              </h2>
             </div>
             <button
               type="button"
@@ -257,7 +309,11 @@ export default function PortfolioMascot() {
                 {message.text}
               </div>
             ))}
-            {busy && <div className="portfolio-assistant-message" role="status">Thinking…</div>}
+            {busy && (
+              <div className="portfolio-assistant-message" role="status">
+                Thinking…
+              </div>
+            )}
           </div>
 
           {messages.length === 1 && (
@@ -299,7 +355,7 @@ export default function PortfolioMascot() {
             </button>
           </form>
           <p className="portfolio-assistant-note">
-            Questions are processed by an external AI service using public portfolio information. Please don&apos;t share private details; chats aren&apos;t saved on this website.
+            An external AI service processes your question. Keep private details out of the chat.
           </p>
         </section>
       )}
@@ -308,6 +364,8 @@ export default function PortfolioMascot() {
         type="button"
         className={`portfolio-mascot portfolio-assistant-trigger${reacting ? ' is-reacting' : ''}${anchorVisible ? ' is-hidden' : ''}`}
         data-portfolio-mascot
+        hidden={anchorVisible}
+        tabIndex={anchorVisible ? -1 : 0}
         aria-label="Ask Amar's portfolio assistant"
         aria-haspopup="dialog"
         aria-expanded={open}

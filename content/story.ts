@@ -68,7 +68,7 @@ export const storyStages: StoryStage[] = [
       { id: 'review', label: 'Review', detail: 'See open issues in the dashboard.' },
       { id: 'resolve', label: 'Follow up', detail: 'Check the status of a report.' },
     ],
-    caveat: 'Illustrates what users do, not how the private system is built.',
+    caveat: 'I’ve drawn the reporting process here. The client’s screens are private.',
     href: '/work#rodift',
   },
   {
@@ -92,7 +92,7 @@ export const storyStages: StoryStage[] = [
       { id: 'evidence', label: 'Evidence', detail: 'Emit a report of what was observed.' },
     ],
     caveat:
-      'Illustrative pipeline. Verifying a specific advisory is eliminated is not the same as eliminating all vulnerabilities or supply-chain risk, and this does not claim to.',
+      'This diagram follows one advisory. The report only covers the checks that actually ran.',
     href: '/work#veripatch',
   },
   {
@@ -108,13 +108,13 @@ export const storyStages: StoryStage[] = [
     steps: [
       { id: 'question', label: 'Question', detail: 'A query is posed against the corpus.' },
       { id: 'retrieve', label: 'Retrieved evidence', detail: 'The system returns what it can find.' },
-      { id: 'deficiency', label: 'Evidence deficiency', detail: 'The evidence is typed: missing, insufficient, conflicting, outdated, or absent from the corpus.' },
+      { id: 'deficiency', label: 'Evidence deficiency', detail: 'I label the gap as missing, insufficient, conflicting, outdated or absent from the corpus.' },
       { id: 'repair', label: 'Repair action', detail: 'A candidate response is selected for that deficiency.' },
       { id: 'evaluate', label: 'Evaluation', detail: 'Each pairing is run under the same controlled conditions.' },
-      { id: 'result', label: 'Result', detail: 'The factorial has been executed and the analysis completed.' },
+      { id: 'result', label: 'Result', detail: 'I compared the results and rechecked what the strongest pairing measured.' },
     ],
     caveat:
-      'Illustrative design, not a results chart. The study asks whether typed diagnosis carries actionable information; it does not establish a universal or final repair policy. The repository is private, so the benchmark and analysis are not currently publishable.',
+      'This is the experiment layout. Each cell is a test pairing. The study data and code remain private.',
     // Points at the research page rather than the project listing: the stage is
     // about the study, and /research is where the factorial, the findings and
     // the published correction live.
@@ -139,7 +139,7 @@ export const storyStages: StoryStage[] = [
       { id: 'ack', label: 'Acknowledge', detail: 'Delivery is confirmed where the path supports it.' },
     ],
     caveat:
-      'Illustrative protocol simulation, not a recording of deployed hardware. The protocol, routing, cryptography, persistence and native BLE transport are built and tested, but real multi-hop relay across physical devices is not yet fully validated, and this is not suitable for real emergencies.',
+      'Simulated message route. Multi-hop delivery still needs testing on physical devices. Do not rely on this app in emergencies.',
     href: '/work#emergency-mesh',
   },
   {
@@ -156,11 +156,11 @@ export const storyStages: StoryStage[] = [
       { id: 'read', label: 'Read the codebase', detail: 'Understand conventions written by someone else.' },
       { id: 'scope', label: 'Scope the change', detail: 'Keep the diff small enough to review.' },
       { id: 'propose', label: 'Open the PR', detail: 'Submit it to the maintainers.' },
-      { id: 'review', label: 'Review', detail: 'Respond to the project’s standards, not your own.' },
+      { id: 'review', label: 'Review', detail: 'Address the feedback and run the project’s checks again.' },
       { id: 'merge', label: 'Merge', detail: 'The change lands upstream.' },
     ],
     caveat:
-      'Statuses are read from the canonical contribution records. Open pull requests are shown as open; nothing here is a contribution score or a simulated activity graph.',
+      'Each branch represents a repository. Solid lines indicate at least one merged change in the records.',
     href: '/open-source',
   },
 ];

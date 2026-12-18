@@ -61,8 +61,8 @@ export default function Hire() {
 
       <div className={styles.page}>
         <header className={styles.header}>
-          <Link href="/hire" className={styles.brand} aria-label="Amar Digital Systems hire page">
-            <span className={styles.mark}>A</span>
+          <Link href="/hire" className={styles.brand}>
+            <span aria-hidden="true" className={styles.mark}>A</span>
             <span>
               <strong>Amar Digital Systems</strong>
               <small>Build · Fix · Automate</small>
@@ -208,7 +208,7 @@ export default function Hire() {
 
         <footer className={styles.footer}>
           <div className={styles.brand}>
-            <span className={styles.mark}>A</span>
+            <span aria-hidden="true" className={styles.mark}>A</span>
             <span><strong>Amar Digital Systems</strong><small>An independent engineering practice by Amar Jaleel</small></span>
           </div>
           <p>amarjaleel.me/hire</p>

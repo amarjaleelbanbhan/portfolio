@@ -2,6 +2,7 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 
 const eslintConfig = [
   ...nextVitals,
+  { files: ["pages/api/**/*.js"], rules: {"no-undef":"error"} },
   {
     ignores: [
       ".next/**",
@@ -19,4 +20,3 @@ const eslintConfig = [
 ];
 
 export default eslintConfig;
-

@@ -1,3 +1,4 @@
+import { useRouter } from 'next/router';
 import { useState } from 'react';
 import Link from 'next/link';
 import Seo from '@/components/Seo';
@@ -8,7 +9,7 @@ const initialState = {
   email: '',
   website: '',
   company: '',
-  service: 'not_sure',
+  service: '',
   timeline: '',
   problem: '',
   fax: '',
@@ -56,7 +57,10 @@ const timelineOptions = [
 ];
 
 export default function StudioRequest() {
-  const [form, setForm] = useState(initialState);
+  const { query } = useRouter();
+  const [draft, setForm] = useState(initialState);
+  const service = services.find((s) => s.value === query.service)?.value;
+  const form = { ...draft, service: draft.service || service || 'not_sure' };
   const [status, setStatus] = useState('idle');
   const [message, setMessage] = useState('');
 
@@ -81,7 +85,9 @@ export default function StudioRequest() {
       if (!response.ok) throw new Error(data?.error || 'Could not submit your request.');
 
       setStatus('success');
-      setMessage('Thanks — I have the details. I’ll review them and reply with the clearest next step before any work starts.');
+      setMessage(
+        'Thanks — I have the details. I’ll review them and reply with the clearest next step before any work starts.',
+      );
       setForm(initialState);
     } catch (error) {
       setStatus('error');
@@ -98,39 +104,63 @@ export default function StudioRequest() {
 
       <div className={styles.page}>
         <header className={styles.header}>
-          <Link href="/hire" className={styles.brand} aria-label="Amar Digital Systems">
-            <span className={styles.mark}>A</span>
+          <Link href="/studio" className={styles.brand}>
+            <span aria-hidden="true" className={styles.mark}>
+              A
+            </span>
             <span className={styles.brandCopy}>
               <strong>Amar Digital Systems</strong>
               <small>Websites · Apps · AI · Automation</small>
             </span>
           </Link>
-          <Link href="/hire" className={styles.backLink}>← Back to services</Link>
+          <Link href="/studio" className={styles.backLink}>
+            ← Back to services
+          </Link>
         </header>
 
         <main id="main-content" tabIndex={-1} className={styles.main}>
           <section className={styles.intro}>
-            <div className={styles.availability}><span /> Project inquiries open</div>
-            <p className={styles.eyebrow}>Start here</p>
+            <p className={styles.eyebrow}>Project brief</p>
             <h1>
               Tell me what you need
               <span>built, fixed, or automated.</span>
             </h1>
             <p className={styles.lede}>
-              You do not need a technical brief. Pick the closest project type, share the website or idea if you have one,
-              and explain what is not working or what you want to create.
+              You do not need a technical brief. Pick the closest project type, share the website or idea if
+              you have one, and explain what is not working or what you want to create.
             </p>
 
             <div className={styles.nextCard}>
               <p className={styles.nextTitle}>What happens after you submit</p>
-              <div className={styles.nextStep}><b>01</b><span><strong>I review the current situation</strong><small>Website, workflow, idea, or bug.</small></span></div>
-              <div className={styles.nextStep}><b>02</b><span><strong>I ask only what is needed</strong><small>No long discovery form or sales script.</small></span></div>
-              <div className={styles.nextStep}><b>03</b><span><strong>You get a clear next step</strong><small>Scope and price are agreed before implementation.</small></span></div>
+              <div className={styles.nextStep}>
+                <b>01</b>
+                <span>
+                  <strong>I trace the problem</strong>
+                  <small>Website, workflow, idea, or bug.</small>
+                </span>
+              </div>
+              <div className={styles.nextStep}>
+                <b>02</b>
+                <span>
+                  <strong>I ask only what is needed</strong>
+                  <small>If a step is unclear, I’ll ask you to walk me through it.</small>
+                </span>
+              </div>
+              <div className={styles.nextStep}>
+                <b>03</b>
+                <span>
+                  <strong>You get a clear next step</strong>
+                  <small>Scope and price are agreed before implementation.</small>
+                </span>
+              </div>
             </div>
 
             <div className={styles.exampleCard}>
               <span>Good first message</span>
-              <p>“Our website form is unreliable on mobile and we may also need the lead pushed into our CRM. Can you take a look?”</p>
+              <p>
+                “Our website form is unreliable on mobile and we may also need the lead pushed into our CRM.
+                Can you take a look?”
+              </p>
             </div>
           </section>
 
@@ -138,9 +168,8 @@ export default function StudioRequest() {
             <div className={styles.formHeader}>
               <div>
                 <p>Project request</p>
-                <h2>Share enough context to start.</h2>
+                <h2>What can I help with?</h2>
               </div>
-              <span className={styles.securePill}>Private inquiry</span>
             </div>
 
             <form onSubmit={submit} className={styles.form}>
@@ -157,7 +186,9 @@ export default function StudioRequest() {
 
               <fieldset className={styles.fieldset}>
                 <legend>What do you need help with?</legend>
-                <p className={styles.fieldHint}>Choose the closest option. “Not sure yet” is completely fine.</p>
+                <p className={styles.fieldHint}>
+                  Choose the closest option. “Not sure yet” is completely fine.
+                </p>
                 <div className={styles.serviceGrid}>
                   {services.map((service) => (
                     <label
@@ -184,12 +215,33 @@ export default function StudioRequest() {
               <div className={styles.divider} />
 
               <div className={styles.twoCol}>
-                <Field label="Your name" name="name" value={form.name} onChange={update} required placeholder="Jane Smith" />
-                <Field label="Work email" name="email" type="email" value={form.email} onChange={update} required placeholder="jane@company.com" />
+                <Field
+                  label="Your name"
+                  name="name"
+                  value={form.name}
+                  onChange={update}
+                  required
+                  placeholder="Jane Smith"
+                />
+                <Field
+                  label="Work email"
+                  name="email"
+                  type="email"
+                  value={form.email}
+                  onChange={update}
+                  required
+                  placeholder="jane@company.com"
+                />
               </div>
 
               <div className={styles.twoCol}>
-                <Field label="Company" name="company" value={form.company} onChange={update} placeholder="Optional" />
+                <Field
+                  label="Company"
+                  name="company"
+                  value={form.company}
+                  onChange={update}
+                  placeholder="Optional"
+                />
                 <Field
                   label="Website / reference link"
                   name="website"
@@ -216,9 +268,15 @@ export default function StudioRequest() {
               </label>
 
               <label className={styles.field}>
-                <span>When would you like to start? <em>Optional</em></span>
+                <span>
+                  When would you like to start? <em>Optional</em>
+                </span>
                 <select name="timeline" value={form.timeline} onChange={update}>
-                  {timelineOptions.map(([value, label]) => <option key={value || 'none'} value={value}>{label}</option>)}
+                  {timelineOptions.map(([value, label]) => (
+                    <option key={value || 'none'} value={value}>
+                      {label}
+                    </option>
+                  ))}
                 </select>
               </label>
 
@@ -226,11 +284,14 @@ export default function StudioRequest() {
                 <button type="submit" disabled={status === 'submitting'} className={styles.submitButton}>
                   {status === 'submitting' ? 'Sending project details…' : 'Send project details →'}
                 </button>
-                <p>No payment or commitment at this step. I review the request first.</p>
+                <p>I’ll review your request first. There’s no payment or commitment at this step.</p>
               </div>
 
               {message && (
-                <div className={`${styles.message} ${status === 'success' ? styles.success : styles.error}`} role="status">
+                <div
+                  className={`${styles.message} ${status !== 'error' ? styles.success : styles.error}`}
+                  role="status"
+                >
                   {message}
                 </div>
               )}
@@ -250,7 +311,10 @@ export default function StudioRequest() {
 function Field({ label, name, type = 'text', value, onChange, required = false, placeholder = '' }) {
   return (
     <label className={styles.field}>
-      <span>{label}{!required && <em> Optional</em>}</span>
+      <span>
+        {label}
+        {!required && <em> Optional</em>}
+      </span>
       <input
         name={name}
         type={type}
@@ -258,7 +322,9 @@ function Field({ label, name, type = 'text', value, onChange, required = false, 
         onChange={onChange}
         required={required}
         placeholder={placeholder}
-        autoComplete={name === 'name' ? 'name' : name === 'email' ? 'email' : name === 'company' ? 'organization' : 'off'}
+        autoComplete={
+          name === 'name' ? 'name' : name === 'email' ? 'email' : name === 'company' ? 'organization' : 'off'
+        }
       />
     </label>
   );

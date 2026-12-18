@@ -6,7 +6,7 @@ const nextConfig = {
   // generated from canonical data, and any copy of the old link — including one
   // already sent with an application — still has to resolve.
   async redirects() {
-    return [{ source: "/resume.html", destination: "/resume", permanent: true }];
+    return [{ source: '/resume.html', destination: '/resume', permanent: true }];
   },
 
   // Conservative security headers (no CSP — avoids breaking Next's inline
@@ -14,12 +14,13 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: "/:path*",
+        source: '/:path*',
         headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          ...(process.env.VERCEL_ENV === 'preview' ? [{ key: 'X-Robots-Tag', value: 'noindex' }] : []),
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         ],
       },
     ];
