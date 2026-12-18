@@ -72,7 +72,7 @@ const projectVisuals = {
   },
   'emergency-mesh': {
     gradient: 'from-red-500/20 via-orange-500/10 to-transparent',
-    accent: '#ef4444',
+    accent: '#ff9c93',
     icon: (
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-12 h-12 opacity-60">
         <circle cx="24" cy="24" r="4" fill="currentColor" fillOpacity="0.3" />

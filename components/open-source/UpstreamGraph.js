@@ -49,9 +49,6 @@ function RepositoryButton({ repository, selected, onSelect, style, className = '
       type="button"
       onClick={() => onSelect(selected ? null : repository.repository)}
       aria-pressed={selected}
-      aria-label={`${repository.repository}, ${count} pull ${count === 1 ? 'request' : 'requests'}, ${
-        repository.mergedCount
-      } merged${repository.openCount > 0 ? `, ${repository.openCount} open` : ''}`}
       style={style}
       className={[
         'group flex items-center gap-2 rounded-full border px-3 py-2 min-h-[44px] max-w-[11rem]',
@@ -74,6 +71,10 @@ function RepositoryButton({ repository, selected, onSelect, style, className = '
       </span>
       <span className="font-code text-[10px] tabular-nums shrink-0" style={{ color: accent }}>
         {count}
+      </span>
+      <span className="sr-only">
+        {count === 1 ? 'pull request' : 'pull requests'} in {repository.repository}.
+        {' '}{repository.mergedCount} merged, {repository.openCount} open.
       </span>
     </button>
   );
@@ -162,9 +163,7 @@ export default function UpstreamGraph({ repositories, selected, onSelect, totalC
           <p className="font-code text-lg font-bold m-0 tabular-nums" style={{ color: MERGED }}>
             {totalContributions}
           </p>
-          <p className="font-code text-[9px] uppercase tracking-[0.18em] text-slate-500 m-0">
-            pull requests
-          </p>
+          <p className="font-code text-[9px] uppercase tracking-[0.18em] text-slate-500 m-0">pull requests</p>
         </div>
 
         {repositories.map((repository, index) => {
@@ -184,9 +183,9 @@ export default function UpstreamGraph({ repositories, selected, onSelect, totalC
       </div>
 
       <p className="text-xs text-slate-500 leading-relaxed mt-1 m-0 max-w-2xl">
-        One node per repository with a recorded pull request; node size is the number of pull
-        requests, which is also printed. Select a repository to show only its contributions. No
-        other relationship is shown — this is not an activity graph.
+        One node per repository with a recorded pull request; node size is the number of pull requests, which
+        is also printed. Select a repository to show only its contributions. No other relationship is shown —
+        this is not an activity graph.
       </p>
     </div>
   );

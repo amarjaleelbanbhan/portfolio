@@ -856,7 +856,7 @@ const DOMAIN_COLORS: Record<Domain, string> = {
   ai: '#986ef7',
   security: '#f59e0b',
   systems: '#38bdf8',
-  research: '#af63f8',
+  research: '#ffc480',
   'open-source': '#22c55e',
 };
 

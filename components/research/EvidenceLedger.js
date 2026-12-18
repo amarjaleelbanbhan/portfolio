@@ -36,35 +36,27 @@ export default function EvidenceLedger({ overviews, reduced = false }) {
 
   if (overviews.length === 0) return null;
 
-  const stateDetail =
-    selected?.kind === 'state' ? EVIDENCE_STATE[selected.id] : null;
+  const stateDetail = selected?.kind === 'state' ? EVIDENCE_STATE[selected.id] : null;
   const cellOverview =
-    selected?.kind === 'cell'
-      ? overviews.find((o) => o.research.slug === selected.slug)
-      : null;
-  const cellItems = cellOverview
-    ? cellOverview.evidence.filter((item) => item.state === selected.state)
-    : [];
+    selected?.kind === 'cell' ? overviews.find((o) => o.research.slug === selected.slug) : null;
+  const cellItems = cellOverview ? cellOverview.evidence.filter((item) => item.state === selected.state) : [];
 
   return (
     <section aria-labelledby="ledger-heading" id="ledger" className="mb-14 scroll-mt-24">
-      <h2
-        id="ledger-heading"
-        className="text-xl sm:text-2xl font-bold text-slate-50 tracking-tight mb-2"
-      >
-        What exists, project by project
+      <h2 id="ledger-heading" className="text-xl sm:text-2xl font-bold text-slate-50 tracking-tight mb-2">
+        Evidence by project
       </h2>
       <p className="text-sm text-slate-400 leading-relaxed max-w-2xl mb-5">
-        Each cell counts documented items — a measured finding, a protocol step, a verification
-        rung, a pre-registered experiment — grouped by the strongest evidence that exists for them.
-        Select a column to see what a state means, or a cell to see the items in it.
+        Each cell counts documented items — a measured finding, a protocol step, a verification rung, a
+        pre-registered experiment — grouped by the strongest evidence that exists for them. Select a column to
+        see what a state means, or a cell to see the items in it.
       </p>
 
       <div className="surface-card p-4 sm:p-5 overflow-x-auto">
         <table className="w-full border-collapse text-left">
           <caption className="sr-only">
-            Research entries by evidence state. Counts are documented items, not a score, and are
-            not comparable between rows.
+            Research entries by evidence state. Counts are documented items, not a score, and are not
+            comparable between rows.
           </caption>
           <thead>
             <tr>
@@ -72,7 +64,7 @@ export default function EvidenceLedger({ overviews, reduced = false }) {
                 scope="col"
                 className="p-1.5 font-code text-[9px] uppercase tracking-wider text-slate-500 align-bottom"
               >
-                Research ↓ / Evidence →
+                Project
               </th>
               {EVIDENCE_ORDER.map((state) => {
                 const meta = EVIDENCE_STATE[state];
@@ -85,8 +77,8 @@ export default function EvidenceLedger({ overviews, reduced = false }) {
                       aria-pressed={isActive}
                       className="w-full font-code text-[9px] uppercase tracking-wide px-1 py-2 rounded transition-colors min-h-[44px]"
                       style={{
-                        color: isActive ? meta.color : '#94a3b8',
-                        background: isActive ? `${meta.color}1f` : 'transparent',
+                        color: isActive ? '#041315' : '#c9d5dc',
+                        background: isActive ? '#f9cc98' : 'transparent',
                       }}
                     >
                       {meta.short}
@@ -129,16 +121,14 @@ export default function EvidenceLedger({ overviews, reduced = false }) {
                           type="button"
                           disabled={value === 0}
                           onClick={() =>
-                            setSelected(
-                              isActive ? null : { kind: 'cell', slug: research.slug, state }
-                            )
+                            setSelected(isActive ? null : { kind: 'cell', slug: research.slug, state })
                           }
                           aria-pressed={isActive}
                           aria-label={`${research.title}, ${meta.label}, ${value} ${
                             value === 1 ? 'item' : 'items'
                           }`}
                           initial={reduced ? false : { opacity: 0, scale: 0.92 }}
-                          animate={{ opacity: dimmed ? 0.3 : 1, scale: 1 }}
+                          animate={{ opacity: dimmed ? 0.8 : 1, scale: 1 }}
                           transition={{
                             duration: duration.normal,
                             delay: reduced ? 0 : index * 0.02,
@@ -146,8 +136,9 @@ export default function EvidenceLedger({ overviews, reduced = false }) {
                           }}
                           className="w-full min-w-[52px] min-h-[44px] rounded px-1 py-2 font-code text-sm tabular-nums border transition-[box-shadow] disabled:cursor-default"
                           style={{
-                            background:
-                              value === 0
+                            background: isActive
+                              ? '#f9cc98'
+                              : value === 0
                                 ? 'transparent'
                                 : `${meta.color}${Math.round(share * 38 + 10)
                                     .toString(16)
@@ -157,7 +148,7 @@ export default function EvidenceLedger({ overviews, reduced = false }) {
                               : value > 0
                                 ? `${meta.color}3d`
                                 : 'rgba(255,255,255,0.06)',
-                            color: value === 0 ? '#475569' : '#e2e8f0',
+                            color: isActive ? '#061414' : value === 0 ? '#899ca5' : '#f2f8f8',
                             boxShadow: isActive ? `0 0 0 1px ${meta.color}` : 'none',
                           }}
                         >
@@ -192,8 +183,7 @@ export default function EvidenceLedger({ overviews, reduced = false }) {
               className="font-code text-[10px] uppercase tracking-[0.2em] mb-2"
               style={{ color: EVIDENCE_STATE[selected.state].color }}
             >
-              {cellOverview.research.title.split(' — ')[0]} ·{' '}
-              {EVIDENCE_STATE[selected.state].label}
+              {cellOverview.research.title.split(' — ')[0]} · {EVIDENCE_STATE[selected.state].label}
             </p>
             <ul className="list-none m-0 p-0 space-y-2">
               {cellItems.map((item) => (
@@ -206,15 +196,15 @@ export default function EvidenceLedger({ overviews, reduced = false }) {
           </div>
         )}
         {!selected && (
-          <p className="font-code text-xs text-slate-500">{'// select a column or a cell'}</p>
+          <p className="font-code text-xs text-slate-500">
+            {'Choose a column heading or a numbered cell to see details.'}
+          </p>
         )}
       </div>
 
       <p className="text-[11px] text-slate-500 leading-relaxed mt-3 max-w-2xl">
-        These are counts, not a score, and they are not comparable between rows: one project
-        documents measured findings, another documents protocol steps, another verification rungs.
-        A high number in one column says how much of that kind of item was recorded, not how good
-        the work is.
+        Read each row on its own. A study counts findings, while a protocol counts steps. Pick a number to see
+        what I included.
       </p>
     </section>
   );

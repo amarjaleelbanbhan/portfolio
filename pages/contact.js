@@ -1,24 +1,7 @@
-/**
- * /contact — a form that actually records the message.
- *
- * The previous version built a `mailto:` URL and navigated to it. That works
- * only if the visitor has a mail client configured, gives no confirmation that
- * anything happened, and leaves no record anywhere. Every enquiry that failed
- * that way failed silently, which is the worst property a contact form can have.
- *
- * Now it posts to `/api/contact`, which validates server-side and writes the
- * enquiry down. The direct email address is still on the page, because some
- * people prefer it and because a form that is the only way to reach someone is
- * its own kind of wall.
- *
- * Preserved from the old page: the social links and the terminal easter egg.
- *
- * ── Accessibility ────────────────────────────────────────────────────────────
- * Errors are reported per field with `aria-invalid` and `aria-describedby`, not
- * only as a toast — a toast is transient and a screen reader user who missed it
- * has no way back to it. The status region is `role="status"` and polite, and
- * the submit button reports its busy state rather than only looking different.
- */
+import Outgoing from '@/components/journey/Outgoing';
+import { usePrefersReducedMotion } from '@/lib/useMediaQuery';
+import { contactErrors } from '@/lib/contactErrors';
+import { Chapter, Landscape } from '@/components/journey/Chapter';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
@@ -36,7 +19,7 @@ const TerminalGame = dynamic(() => import('@/components/TerminalGame'), {
   ssr: false,
   loading: () => (
     <div className="glass-panel p-6 h-64 flex items-center justify-center">
-      <p className="text-slate-400 font-code text-sm">Initializing Secure Terminal...</p>
+      <p className="text-slate-400 font-code text-sm">Tuning the receiver…</p>
     </div>
   ),
 });
@@ -90,6 +73,7 @@ function FieldError({ id, message }) {
 }
 
 export default function Contact() {
+  const quiet = usePrefersReducedMotion();
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -103,7 +87,6 @@ export default function Contact() {
   const [state, setState] = useState('idle'); // idle | sending | sent | error
   const [statusMessage, setStatusMessage] = useState('');
   const mountedAt = useRef(0);
-  const firstErrorRef = useRef(null);
 
   useEffect(() => {
     mountedAt.current = Date.now();
@@ -119,13 +102,24 @@ export default function Contact() {
 
   const selectedCategory = useMemo(
     () => categories.find((category) => category.id === form.category),
-    [form.category]
+    [form.category],
   );
 
   const submit = async (event) => {
     event.preventDefault();
     if (state === 'sending') return;
 
+    const target = event.currentTarget;
+    function invalid(fields, message) {
+      setState('error');
+      setFieldErrors(fields);
+      setStatusMessage(message);
+      requestAnimationFrame(() =>
+        target.querySelector('[aria-invalid="true"],[data-invalid="true"]')?.focus(),
+      );
+    }
+    const errors = contactErrors(form);
+    if (Object.keys(errors).length) return invalid(errors, 'Please check the highlighted fields.');
     setState('sending');
     setStatusMessage('Sending…');
     setFieldErrors({});
@@ -138,14 +132,7 @@ export default function Contact() {
       });
       const data = await response.json().catch(() => ({}));
 
-      if (!response.ok) {
-        setState('error');
-        setFieldErrors(data.fields ?? {});
-        setStatusMessage(data.error ?? 'Something went wrong. Please try again.');
-        // Move focus to the problem rather than leaving it on the button.
-        requestAnimationFrame(() => firstErrorRef.current?.focus());
-        return;
-      }
+      if (!response.ok) return invalid(data.fields ?? {}, data.error ?? 'Please try again.');
 
       setState('sent');
       setStatusMessage('Message sent. I read everything and will reply to anything specific.');
@@ -160,9 +147,7 @@ export default function Contact() {
       });
     } catch {
       setState('error');
-      setStatusMessage(
-        'The message could not be sent — the connection failed. Please email me directly.'
-      );
+      setStatusMessage('The message could not be sent — the connection failed. Please email me directly.');
     }
   };
 
@@ -170,327 +155,340 @@ export default function Contact() {
     <>
       <Seo
         title="Contact — Amar Jaleel"
-        description="Get in touch about an engineering role, an internship, research collaboration, open source or a client project. Messages are recorded, not routed through a mail client."
+        description="Get in touch about an engineering role, an internship, research collaboration, open source or a client project."
         path="/contact"
       />
       <div className="min-h-screen flex flex-col bg-transparent">
         <Navbar />
-        <main id="main-content" tabIndex={-1} className="flex-1 section-container max-w-5xl">
-          {/* ── Header ── */}
-          <motion.div {...fadeUp()} className="mb-10">
-            <p className="section-label">{'// reach out'}</p>
-            <h1 className="section-heading max-w-3xl text-balance">Get in touch</h1>
-            <p className="mt-3 text-slate-400 max-w-2xl leading-relaxed">
-              Open to engineering roles, internships, research collaboration and open-source work.
-              Tell me which of those this is and the message goes somewhere I will actually see it.
-            </p>
-          </motion.div>
-
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-start">
-            {/* ── Form ── */}
-            <motion.div {...fadeUp({ delay: 0.05 })} className="min-w-0">
-              <form onSubmit={submit} noValidate className="space-y-5">
-                {/* Category — first, because it changes what the rest is for. */}
-                <fieldset className="m-0 p-0 border-0">
-                  <legend className="block text-sm font-medium text-slate-300 mb-2 p-0">
-                    What is this about?
-                  </legend>
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {categories.map((category) => {
-                      const active = form.category === category.id;
-                      return (
-                        <label
-                          key={category.id}
-                          className="flex items-start gap-2.5 rounded-lg border px-3 py-2.5 cursor-pointer transition-colors min-h-[44px]"
-                          style={{
-                            borderColor: active ? 'rgba(20,184,166,0.6)' : 'rgba(255,255,255,0.10)',
-                            background: active ? 'rgba(20,184,166,0.08)' : 'rgba(255,255,255,0.03)',
-                          }}
-                        >
-                          <input
-                            type="radio"
-                            name="category"
-                            value={category.id}
-                            checked={active}
-                            onChange={set('category')}
-                            aria-describedby={
-                              fieldErrors.category ? 'contact-category-error' : undefined
-                            }
-                            className="mt-1 accent-[color:var(--accent)] shrink-0"
-                          />
-                          <span className="min-w-0">
-                            <span className="block text-sm text-slate-200">{category.label}</span>
-                            <span className="block text-[11px] text-slate-500 leading-snug mt-0.5">
-                              {category.detail}
+        <main id="main-content" tabIndex={-1} className="flex-1">
+          <section className="vista">
+            <Landscape name="return" priority />
+            <div className="wrap">
+              <Chapter number={8} />
+              <h1 className="big-title">Get in touch.</h1>
+              <p className="intro">
+                A role on your team, a result worth checking twice, or a project you’re stuck on. What would
+                you like to work on together?
+              </p>
+              <div className="bookmarks">
+                <a href={'mailto:' + profile.email}>
+                  {profile.email} <Outgoing />
+                </a>
+                <a href="#message">Write a message ↓</a>
+              </div>
+            </div>
+          </section>
+          <div className="wrap contact-main" id="message">
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-start">
+              {/* ── Form ── */}
+              <motion.div {...fadeUp({ delay: 0.05 })} className="min-w-0">
+                <form onSubmit={submit} noValidate className="space-y-5">
+                  {/* Category — first, because it changes what the rest is for. */}
+                  <fieldset className="m-0 p-0 border-0">
+                    <legend className="block text-sm font-medium text-slate-300 mb-2 p-0">
+                      What is this about?
+                    </legend>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {categories.map((category) => {
+                        const active = form.category === category.id;
+                        return (
+                          <label
+                            key={category.id}
+                            className="flex items-start gap-2.5 rounded-lg border px-3 py-2.5 cursor-pointer transition-colors min-h-[44px]"
+                            style={{
+                              borderColor: active ? 'rgba(20,184,166,0.6)' : 'rgba(255,255,255,0.10)',
+                              background: active ? 'rgba(20,184,166,0.08)' : 'rgba(255,255,255,0.03)',
+                            }}
+                          >
+                            <input
+                              type="radio"
+                              name="category"
+                              data-invalid={fieldErrors.category ? 'true' : undefined}
+                              value={category.id}
+                              checked={active}
+                              onChange={set('category')}
+                              aria-describedby={fieldErrors.category ? 'contact-category-error' : undefined}
+                              className="mt-1 accent-[color:var(--accent)] shrink-0"
+                            />
+                            <span className="min-w-0">
+                              <span className="block text-sm text-slate-200">{category.label}</span>
+                              <span className="block text-[11px] text-slate-500 leading-snug mt-0.5">
+                                {category.detail}
+                              </span>
                             </span>
-                          </span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                  <FieldError id="contact-category-error" message={fieldErrors.category} />
-                </fieldset>
+                          </label>
+                        );
+                      })}
+                    </div>
+                    <FieldError id="contact-category-error" message={fieldErrors.category} />
+                  </fieldset>
 
-                {/* The one category with a better destination. */}
-                {selectedCategory?.routesToStudio && (
-                  <div className="surface-card p-4">
-                    <p className="text-sm text-slate-300 leading-relaxed m-0">
-                      Client work goes through the Studio request form, which asks what a project
-                      brief actually needs. You can still send this message here if you would
-                      rather start with a question.
-                    </p>
-                    <Link
-                      href="/studio/request"
-                      className="mt-2.5 font-code text-xs font-semibold text-neon-cyan hover:text-white transition-colors min-h-[44px] inline-flex items-center"
-                    >
-                      Open the Studio request form →
-                    </Link>
-                  </div>
-                )}
+                  {/* The one category with a better destination. */}
+                  {selectedCategory?.routesToStudio && (
+                    <div className="surface-card p-4">
+                      <p className="text-sm text-slate-300 leading-relaxed m-0">
+                        Client work goes through the Studio request form, which asks what a project brief
+                        actually needs. You can still send this message here if you would rather start with a
+                        question.
+                      </p>
+                      <Link
+                        href="/studio/request"
+                        className="mt-2.5 font-code text-xs font-semibold text-neon-cyan hover:text-white transition-colors min-h-[44px] inline-flex items-center"
+                      >
+                        Open the Studio request form →
+                      </Link>
+                    </div>
+                  )}
 
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="contact-name" className="block text-sm font-medium text-slate-300 mb-1.5">
-                      Your name
-                    </label>
-                    <input
-                      id="contact-name"
-                      ref={fieldErrors.name ? firstErrorRef : undefined}
-                      type="text"
-                      autoComplete="name"
-                      value={form.name}
-                      onChange={set('name')}
-                      aria-invalid={Boolean(fieldErrors.name)}
-                      aria-describedby={fieldErrors.name ? 'contact-name-error' : undefined}
-                      className={FIELD_CLASS}
-                      style={{
-                        borderColor: fieldErrors.name
-                          ? 'rgba(248,113,113,0.6)'
-                          : 'rgba(255,255,255,0.10)',
-                      }}
-                    />
-                    <FieldError id="contact-name-error" message={fieldErrors.name} />
-                  </div>
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-sm font-medium text-slate-300 mb-1.5"
+                      >
+                        Your name
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        autoComplete="name"
+                        value={form.name}
+                        onChange={set('name')}
+                        aria-invalid={Boolean(fieldErrors.name)}
+                        aria-describedby={fieldErrors.name ? 'contact-name-error' : undefined}
+                        className={FIELD_CLASS}
+                        style={{
+                          borderColor: fieldErrors.name ? 'rgba(248,113,113,0.6)' : 'rgba(255,255,255,0.10)',
+                        }}
+                      />
+                      <FieldError id="contact-name-error" message={fieldErrors.name} />
+                    </div>
 
-                  <div>
-                    <label htmlFor="contact-email" className="block text-sm font-medium text-slate-300 mb-1.5">
-                      Email
-                    </label>
-                    <input
-                      id="contact-email"
-                      ref={!fieldErrors.name && fieldErrors.email ? firstErrorRef : undefined}
-                      type="email"
-                      autoComplete="email"
-                      value={form.email}
-                      onChange={set('email')}
-                      aria-invalid={Boolean(fieldErrors.email)}
-                      aria-describedby={fieldErrors.email ? 'contact-email-error' : undefined}
-                      className={FIELD_CLASS}
-                      style={{
-                        borderColor: fieldErrors.email
-                          ? 'rgba(248,113,113,0.6)'
-                          : 'rgba(255,255,255,0.10)',
-                      }}
-                    />
-                    <FieldError id="contact-email-error" message={fieldErrors.email} />
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-sm font-medium text-slate-300 mb-1.5"
+                      >
+                        Email
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        autoComplete="email"
+                        value={form.email}
+                        onChange={set('email')}
+                        aria-invalid={Boolean(fieldErrors.email)}
+                        aria-describedby={fieldErrors.email ? 'contact-email-error' : undefined}
+                        className={FIELD_CLASS}
+                        style={{
+                          borderColor: fieldErrors.email
+                            ? 'rgba(248,113,113,0.6)'
+                            : 'rgba(255,255,255,0.10)',
+                        }}
+                      />
+                      <FieldError id="contact-email-error" message={fieldErrors.email} />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-organisation"
+                        className="block text-sm font-medium text-slate-300 mb-1.5"
+                      >
+                        Company or university <span className="text-slate-600 font-normal">(optional)</span>
+                      </label>
+                      <input
+                        id="contact-organisation"
+                        type="text"
+                        autoComplete="organization"
+                        value={form.organisation}
+                        onChange={set('organisation')}
+                        className={FIELD_CLASS}
+                        style={{ borderColor: 'rgba(255,255,255,0.10)' }}
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-link"
+                        className="block text-sm font-medium text-slate-300 mb-1.5"
+                      >
+                        A link <span className="text-slate-600 font-normal">(optional)</span>
+                      </label>
+                      <input
+                        id="contact-link"
+                        type="url"
+                        inputMode="url"
+                        placeholder="https://"
+                        value={form.link}
+                        onChange={set('link')}
+                        aria-invalid={Boolean(fieldErrors.link)}
+                        aria-describedby={fieldErrors.link ? 'contact-link-error' : undefined}
+                        className={FIELD_CLASS}
+                        style={{
+                          borderColor: fieldErrors.link ? 'rgba(248,113,113,0.6)' : 'rgba(255,255,255,0.10)',
+                        }}
+                      />
+                      <FieldError id="contact-link-error" message={fieldErrors.link} />
+                    </div>
                   </div>
 
                   <div>
                     <label
-                      htmlFor="contact-organisation"
+                      htmlFor="contact-message"
                       className="block text-sm font-medium text-slate-300 mb-1.5"
                     >
-                      Company or university{' '}
-                      <span className="text-slate-600 font-normal">(optional)</span>
+                      Message
                     </label>
-                    <input
-                      id="contact-organisation"
-                      type="text"
-                      autoComplete="organization"
-                      value={form.organisation}
-                      onChange={set('organisation')}
-                      className={FIELD_CLASS}
-                      style={{ borderColor: 'rgba(255,255,255,0.10)' }}
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-link" className="block text-sm font-medium text-slate-300 mb-1.5">
-                      A link <span className="text-slate-600 font-normal">(optional)</span>
-                    </label>
-                    <input
-                      id="contact-link"
-                      type="url"
-                      inputMode="url"
-                      placeholder="https://"
-                      value={form.link}
-                      onChange={set('link')}
-                      aria-invalid={Boolean(fieldErrors.link)}
-                      aria-describedby={fieldErrors.link ? 'contact-link-error' : undefined}
-                      className={FIELD_CLASS}
+                    <textarea
+                      id="contact-message"
+                      rows={6}
+                      value={form.message}
+                      onChange={set('message')}
+                      placeholder="What are you working on, and where do I come in?"
+                      aria-invalid={Boolean(fieldErrors.message)}
+                      aria-describedby={
+                        fieldErrors.message ? 'contact-message-error' : 'contact-message-hint'
+                      }
+                      className={`${FIELD_CLASS} resize-y`}
                       style={{
-                        borderColor: fieldErrors.link
+                        borderColor: fieldErrors.message
                           ? 'rgba(248,113,113,0.6)'
                           : 'rgba(255,255,255,0.10)',
                       }}
                     />
-                    <FieldError id="contact-link-error" message={fieldErrors.link} />
+                    <FieldError id="contact-message-error" message={fieldErrors.message} />
+                    {!fieldErrors.message && (
+                      <p id="contact-message-hint" className="text-xs text-slate-600 mt-1.5 m-0">
+                        Specifics get a better reply than {'“let’s connect”'}.
+                      </p>
+                    )}
                   </div>
-                </div>
 
-                <div>
-                  <label htmlFor="contact-message" className="block text-sm font-medium text-slate-300 mb-1.5">
-                    Message
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    ref={!fieldErrors.name && !fieldErrors.email && fieldErrors.message ? firstErrorRef : undefined}
-                    rows={6}
-                    value={form.message}
-                    onChange={set('message')}
-                    placeholder="What are you working on, and where do I come in?"
-                    aria-invalid={Boolean(fieldErrors.message)}
-                    aria-describedby={
-                      fieldErrors.message ? 'contact-message-error' : 'contact-message-hint'
-                    }
-                    className={`${FIELD_CLASS} resize-y`}
-                    style={{
-                      borderColor: fieldErrors.message
-                        ? 'rgba(248,113,113,0.6)'
-                        : 'rgba(255,255,255,0.10)',
-                    }}
-                  />
-                  <FieldError id="contact-message-error" message={fieldErrors.message} />
-                  {!fieldErrors.message && (
-                    <p id="contact-message-hint" className="text-xs text-slate-600 mt-1.5 m-0">
-                      Specifics get a better reply than {'“let’s connect”'}.
-                    </p>
-                  )}
-                </div>
-
-                {/* Honeypot. Hidden from sight and from the accessibility tree,
+                  {/* Honeypot. Hidden from sight and from the accessibility tree,
                     and never focusable, so no real visitor can reach it. */}
-                <div aria-hidden="true" className="absolute w-px h-px -left-[9999px] overflow-hidden">
-                  <label htmlFor="contact-fax">Fax</label>
-                  <input
-                    id="contact-fax"
-                    type="text"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={form.fax}
-                    onChange={set('fax')}
-                  />
-                </div>
+                  <div aria-hidden="true" className="absolute w-px h-px -left-[9999px] overflow-hidden">
+                    <label htmlFor="contact-fax">Fax</label>
+                    <input
+                      id="contact-fax"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={form.fax}
+                      onChange={set('fax')}
+                    />
+                  </div>
 
-                <div className="flex flex-wrap items-center gap-4">
-                  <button
-                    type="submit"
-                    disabled={state === 'sending'}
-                    aria-busy={state === 'sending'}
-                    className="px-6 py-3 min-h-[44px] inline-flex items-center gap-2 bg-neon-cyan text-midnight font-semibold rounded-lg text-sm hover:bg-neon-green transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                  <div className="flex flex-wrap items-center gap-4">
+                    <button
+                      type="submit"
+                      disabled={state === 'sending'}
+                      aria-busy={state === 'sending'}
+                      className="px-6 py-3 min-h-[44px] inline-flex items-center gap-2 bg-neon-cyan text-midnight font-semibold rounded-lg text-sm hover:bg-neon-green transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        className="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+                        />
+                      </svg>
+                      {state === 'sending' ? 'Sending…' : 'Send message'}
+                    </button>
+
+                    <p className="font-code text-xs text-slate-500 m-0">
+                      or{' '}
+                      <a
+                        href={`mailto:${profile.email}`}
+                        className="inline-flex items-center min-h-[44px] sm:min-h-0 text-neon-cyan hover:text-white transition-colors"
+                      >
+                        {profile.email}
+                      </a>
+                    </p>
+                  </div>
+
+                  {/* Persistent status, not a toast. A toast that has faded is a
+                    result the visitor cannot get back to. */}
+                  <div role="status" aria-live="polite" className="min-h-[1.5rem]">
+                    {statusMessage && (
+                      <p
+                        className="text-sm m-0"
+                        style={{
+                          color: state === 'sent' ? '#22c55e' : state === 'error' ? '#f87171' : '#94a3b8',
+                        }}
+                      >
+                        {statusMessage}
+                      </p>
+                    )}
+                  </div>
+                </form>
+              </motion.div>
+
+              {/* ── Elsewhere ── */}
+              <motion.div {...fadeUp({ delay: 0.1 })} className="space-y-3 min-w-0">
+                <p className="text-sm font-medium text-slate-400 mb-4">Find me elsewhere</p>
+                {socials.map(({ label, handle, href, color, icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="surface-card flex items-center gap-4 p-4 group"
                   >
-                    <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <span className="p-2.5 rounded-lg shrink-0" style={{ background: `${color}15`, color }}>
+                      {icon}
+                    </span>
+                    <span className="flex-1 min-w-0">
+                      <span className="block text-sm font-medium text-slate-200 group-hover:text-white transition-colors">
+                        {label}
+                      </span>
+                      <span className="block text-xs text-slate-500 font-code truncate">{handle}</span>
+                    </span>
+                    <svg
+                      aria-hidden="true"
+                      className="w-4 h-4 text-slate-600 group-hover:text-slate-400 transition-colors shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         strokeWidth={2}
-                        d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
                       />
                     </svg>
-                    {state === 'sending' ? 'Sending…' : 'Send message'}
-                  </button>
+                  </a>
+                ))}
 
-                  <p className="font-code text-xs text-slate-500 m-0">
-                    or{' '}
-                    <a
-                      href={`mailto:${profile.email}`}
-                      className="inline-flex items-center min-h-[44px] sm:min-h-0 text-neon-cyan hover:text-white transition-colors"
-                    >
-                      {profile.email}
-                    </a>
+                <div className="surface-card p-4">
+                  <p className="text-sm font-medium text-slate-200 m-0 mb-1">Independent work</p>
+                  <p className="text-xs text-slate-400 leading-relaxed m-0">
+                    I take on client work through{' '}
+                    <span className="text-slate-300">Amar Digital Systems</span>, my independent engineering
+                    practice.
                   </p>
-                </div>
-
-                {/* Persistent status, not a toast. A toast that has faded is a
-                    result the visitor cannot get back to. */}
-                <div role="status" aria-live="polite" className="min-h-[1.5rem]">
-                  {statusMessage && (
-                    <p
-                      className="text-sm m-0"
-                      style={{
-                        color:
-                          state === 'sent'
-                            ? '#22c55e'
-                            : state === 'error'
-                              ? '#f87171'
-                              : '#94a3b8',
-                      }}
-                    >
-                      {statusMessage}
-                    </p>
-                  )}
-                </div>
-              </form>
-            </motion.div>
-
-            {/* ── Elsewhere ── */}
-            <motion.div {...fadeUp({ delay: 0.1 })} className="space-y-3 min-w-0">
-              <p className="text-sm font-medium text-slate-400 mb-4">Find me elsewhere</p>
-              {socials.map(({ label, handle, href, color, icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="surface-card flex items-center gap-4 p-4 group"
-                >
-                  <span className="p-2.5 rounded-lg shrink-0" style={{ background: `${color}15`, color }}>
-                    {icon}
-                  </span>
-                  <span className="flex-1 min-w-0">
-                    <span className="block text-sm font-medium text-slate-200 group-hover:text-white transition-colors">
-                      {label}
-                    </span>
-                    <span className="block text-xs text-slate-500 font-code truncate">{handle}</span>
-                  </span>
-                  <svg
-                    aria-hidden="true"
-                    className="w-4 h-4 text-slate-600 group-hover:text-slate-400 transition-colors shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
+                  <Link
+                    href="/studio"
+                    className="mt-2 font-code text-xs text-neon-cyan hover:text-white transition-colors min-h-[44px] inline-flex items-center"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                    />
-                  </svg>
-                </a>
-              ))}
+                    About the Studio →
+                  </Link>
+                </div>
+              </motion.div>
+            </div>
 
-              <div className="surface-card p-4">
-                <p className="text-sm font-medium text-slate-200 m-0 mb-1">Independent work</p>
-                <p className="text-xs text-slate-400 leading-relaxed m-0">
-                  Client projects run through{' '}
-                  <span className="text-slate-300">Amar Digital Systems</span> — an independent
-                  engineering practice, not an agency or a registered company.
-                </p>
-                <Link
-                  href="/studio"
-                  className="mt-2 font-code text-xs text-neon-cyan hover:text-white transition-colors min-h-[44px] inline-flex items-center"
-                >
-                  About the Studio →
-                </Link>
-              </div>
+            {/* ── Terminal easter egg. Preserved. ── */}
+            <motion.div {...fadeUp({ delay: 0.15 })} className="mt-16">
+              <TerminalGame key={quiet ? 'still' : 'live'} />
             </motion.div>
           </div>
-
-          {/* ── Terminal easter egg. Preserved. ── */}
-          <motion.div {...fadeUp({ delay: 0.15 })} className="mt-16">
-            <TerminalGame />
-          </motion.div>
         </main>
         <Footer />
       </div>

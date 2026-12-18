@@ -21,6 +21,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Seo from '@/components/Seo';
+import { Chapter } from '@/components/journey/Chapter';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SkillGalaxy from '@/components/skills/SkillGalaxy';
@@ -53,7 +54,7 @@ const GravitySkills = dynamic(() => import('@/components/GravitySkills'), {
 
 const graph = getSkillGraph();
 const evidenceBySlug = Object.fromEntries(
-  graph.nodes.map((node) => [node.slug, getSkillEvidenceDetail(node.slug)])
+  graph.nodes.map((node) => [node.slug, getSkillEvidenceDetail(node.slug)]),
 );
 
 const totals = {
@@ -76,7 +77,8 @@ const currentlyLearning = [
 
 export default function Skills() {
   const reduced = usePrefersReducedMotion();
-  const [selected, setSelected] = useState(null);
+  const [selected, setSelected] = useState('python');
+  const [play, setPlay] = useState(false);
   const [category, setCategory] = useState('all');
 
   // Deep link support. Read once on mount and on hash change, so a link from
@@ -85,8 +87,13 @@ export default function Skills() {
     const applyHash = () => {
       const match = /^#skill-(.+)$/.exec(window.location.hash);
       if (!match) return;
-      const slug = decodeURIComponent(match[1]);
-      if (evidenceBySlug[slug]) setSelected(slug);
+      const slug = match[1];
+      if (Object.hasOwn(evidenceBySlug, slug)) {
+        setSelected(slug);
+        requestAnimationFrame(() =>
+          document.getElementById('skill-evidence')?.scrollIntoView({ behavior: 'instant', block: 'start' }),
+        );
+      }
     };
     applyHash();
     window.addEventListener('hashchange', applyHash);
@@ -95,6 +102,10 @@ export default function Skills() {
 
   const selectSkill = useCallback((slug) => {
     setSelected(slug);
+    history.replaceState(history.state, '', slug ? '#skill-' + slug : location.pathname);
+    if (slug && matchMedia('(max-width:1023px)').matches) {
+      requestAnimationFrame(() => document.getElementById('skill-evidence')?.focus());
+    }
     // Selecting a skill from another cluster should not leave the board
     // filtered to a category that hides it.
     if (slug) setCategory('all');
@@ -106,28 +117,26 @@ export default function Skills() {
     <>
       <Seo
         title="Skills — Amar Jaleel"
-        description="The technical ecosystem behind the work: every technology linked to the projects, research and upstream pull requests it was actually used in. No proficiency percentages."
+        description="Explore Amar Jaleel’s tools and the projects, research and pull requests that connect them."
         path="/skills"
       />
       <div className="min-h-screen flex flex-col bg-transparent">
         <Navbar />
         <main id="main-content" tabIndex={-1} className="flex-1 section-container">
-          {/* ── Header ── */}
-          <motion.div {...fadeUp()} className="mb-8">
-            <p className="section-label">{'// capabilities'}</p>
-            <h1 className="section-heading max-w-3xl text-balance">
-              Every technology here is attached to something you can open
-            </h1>
-            <p className="mt-3 text-slate-400 leading-relaxed max-w-2xl">
-              No proficiency bars. A percentage next to a language is self-assigned and measures
-              nothing, so this shows the work instead: select a technology and the panel lists the
-              projects, research and pull requests it was genuinely used in, each one a link.
+          <div className="skill-heading">
+            <div>
+              <Chapter number={5} />
+              <h1 className="big-title">Skill galaxy</h1>
+              <p className="intro">
+                Pick a tool in the constellation or the index. Follow the lines to see what I built with it.
+              </p>
+            </div>
+            <p className="star-count">
+              <span>{totals.skills} technologies</span>
+              <span>{totals.categories} groups</span>
+              <span>{totals.links} connections</span>
             </p>
-            <p className="mt-3 font-code text-[11px] text-slate-600">
-              {`// ${totals.skills} technologies · ${totals.categories} clusters · ${totals.evidence} evidence links · ${totals.links} shared-work connections`}
-            </p>
-          </motion.div>
-
+          </div>
           {/* ── The Galaxy ── */}
           <motion.section
             {...fadeUp({ delay: 0.05 })}
@@ -138,7 +147,7 @@ export default function Skills() {
             <h2 id="galaxy-heading" className="sr-only">
               Skill galaxy
             </h2>
-            <div className="grid gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] items-start">
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] items-start">
               <div className="min-w-0">
                 <SkillGalaxy
                   graph={graph}
@@ -147,19 +156,15 @@ export default function Skills() {
                   activeCategory={category}
                   onSelectCategory={(next) => {
                     setCategory(next);
-                    setSelected(null);
                   }}
                   reduced={reduced}
                 />
                 <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <p className="font-code text-[11px] text-slate-600 m-0">
-                    {'// lines join two technologies used on the same project, study or pull request'}
-                  </p>
                   {(selected || category !== 'all') && (
                     <button
                       type="button"
                       onClick={() => {
-                        setSelected(null);
+                        selectSkill(null);
                         setCategory('all');
                       }}
                       className="font-code text-xs text-slate-400 hover:text-neon-cyan transition-colors min-h-[44px]"
@@ -170,73 +175,103 @@ export default function Skills() {
                 </div>
               </div>
 
-              <div className="lg:sticky lg:top-20 min-w-0">
-                <SkillEvidencePanel
-                  detail={detail}
-                  onSelectSkill={selectSkill}
-                  reduced={reduced}
-                />
+              <div className="lg:sticky lg:top-28 min-w-0" id="skill-evidence" tabIndex={-1}>
+                <a href="#galaxy" className="lg:hidden inline-flex py-3 text-neon-cyan">
+                  Back to technologies
+                </a>
+                <SkillEvidencePanel detail={detail} onSelectSkill={selectSkill} reduced={reduced} />
               </div>
             </div>
           </motion.section>
 
-          {/* ── Cube and current focus ──
+          <button
+            type="button"
+            className="night-button mb-8"
+            aria-expanded={play}
+            aria-controls="playground"
+            onClick={() => setPlay(!play)}
+          >
+            {play ? 'Close playground' : 'Explore the 3D cube and physics playground'}
+          </button>
+          <div id="playground" hidden={!play}>
+            {play && (
+              <>
+                {/* ── Cube and current focus ──
               Kept from the original page. The cube is a visual signature, not a
               second skill list, and "currently learning" is deliberately not
               modelled as skills because there is nothing to attach yet. */}
-          <div className="grid gap-6 lg:grid-cols-2 mb-10 [&>*]:min-w-0">
-            <motion.div {...fadeUp()}>
-              {/* A decorative widget must not be able to take the page with
+                <div className="grid gap-6 lg:grid-cols-2 mb-10 [&>*]:min-w-0">
+                  <motion.div {...fadeUp()}>
+                    {/* A decorative widget must not be able to take the page with
                   it: the galaxy above and the evidence below are plain DOM. */}
-              <ErrorBoundary label="SkillCube">
-                <SkillCube />
-              </ErrorBoundary>
-            </motion.div>
+                    <ErrorBoundary label="SkillCube">
+                      {reduced ? <p className="intro">The rotating cube is paused.</p> : <SkillCube />}
+                    </ErrorBoundary>
+                  </motion.div>
 
-            <motion.div {...fadeUp({ delay: 0.05 })} className="glass-panel p-6">
-              <h2 className="text-lg font-semibold text-white mb-2 flex items-center gap-2.5">
-                <svg aria-hidden="true" className="w-5 h-5 text-neon-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-                Currently Learning
-              </h2>
-              <p className="text-xs text-slate-500 leading-relaxed mb-4">
-                Not in the galaxy above, and deliberately so — there is no work to attach to these
-                yet, and a technology in this model earns its place by pointing at something.
-              </p>
-              <ul className="list-none m-0 p-0 space-y-3">
-                {currentlyLearning.map(({ label, color }) => (
-                  <li key={label} className="flex items-center gap-3 text-sm text-slate-300">
-                    <span
-                      aria-hidden="true"
-                      className="w-2 h-2 rounded-full shrink-0"
-                      style={{ background: color, boxShadow: `0 0 8px ${color}` }}
-                    />
-                    {label}
-                  </li>
-                ))}
-              </ul>
-              <p className="text-sm text-slate-500 mt-5">
-                The work these technologies came from is on the{' '}
-                <Link
-                  href="/work"
-                  className="text-neon-cyan hover:text-white underline decoration-dotted underline-offset-4"
-                >
-                  work page
-                </Link>
-                .
-              </p>
-            </motion.div>
-          </div>
+                  <motion.div {...fadeUp({ delay: 0.05 })} className="glass-panel p-6">
+                    <h2 className="text-lg font-semibold text-white mb-2 flex items-center gap-2.5">
+                      <svg
+                        aria-hidden="true"
+                        className="w-5 h-5 text-neon-cyan"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={1.5}
+                          d="M13 10V3L4 14h7v7l9-11h-7z"
+                        />
+                      </svg>
+                      What I’m learning
+                    </h2>
+                    <p className="text-xs text-slate-500 leading-relaxed mb-4">
+                      These are the questions I’m studying next.
+                    </p>
+                    <ul className="list-none m-0 p-0 space-y-3">
+                      {currentlyLearning.map(({ label, color }) => (
+                        <li key={label} className="flex items-center gap-3 text-sm text-slate-300">
+                          <span
+                            aria-hidden="true"
+                            className="w-2 h-2 rounded-full shrink-0"
+                            style={{ background: color, boxShadow: `0 0 8px ${color}` }}
+                          />
+                          {label}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="text-sm text-slate-500 mt-5">
+                      The work these technologies came from is on the{' '}
+                      <Link
+                        href="/work"
+                        className="text-neon-cyan hover:text-white underline decoration-dotted underline-offset-4"
+                      >
+                        work page
+                      </Link>
+                      .
+                    </p>
+                  </motion.div>
+                </div>
 
-          {/* ── Physics playground ──
+                {/* ── Physics playground ──
               Preserved exactly. It is not a skill reference and never was; it is
               the part of the page that is simply enjoyable to poke at. */}
-          <motion.div {...fadeUp()}>
-            <ErrorBoundary label="GravitySkills">
-              <GravitySkills />
-            </ErrorBoundary>
-          </motion.div>
+                <motion.div {...fadeUp()}>
+                  <ErrorBoundary label="GravitySkills">
+                    {reduced ? (
+                      <p className="intro">
+                        The physics playground is paused. Enable motion in the navigation to play.
+                      </p>
+                    ) : (
+                      <GravitySkills />
+                    )}
+                  </ErrorBoundary>
+                </motion.div>
+              </>
+            )}
+          </div>
         </main>
         <Footer />
       </div>

@@ -21,7 +21,7 @@ export const projects: Project[] = [
     },
     title: 'RODIFT',
     shortTitle: 'RODIFT',
-    summary: 'A mobile app for reporting field issues and a web dashboard for tracking open and resolved reports.',
+    summary: 'A field report starts on a phone. I built the app and dashboard that let staff file an issue and managers track it through to resolution.',
     tier: 'flagship',
     status: 'production',
     domains: ['product', 'systems'],
@@ -55,11 +55,11 @@ export const projects: Project[] = [
     slug: 'veripatch',
     seo: {
       description:
-        'Verified remediation for npm vulnerabilities: applies candidate fixes in a sandbox, proves the vulnerability is gone, and emits an audit-grade evidence report.',
+        'VeriPatch tries an npm fix in a sandbox, repeats the scan and records what it could verify.',
     },
     title: 'VeriPatch',
     summary:
-      'Verified remediation for npm vulnerabilities. Scans a project, applies candidate fixes inside a sandbox, proves the vulnerability is eliminated and the fix is safe, then emits an audit-grade evidence report.',
+      'I built an npm tool to check what happens after a dependency update. It tries the fix in isolation, reruns the scanner and records which checks passed, failed or couldn’t run.',
     tier: 'flagship',
     status: 'released',
     domains: ['security', 'open-source'],
@@ -293,7 +293,7 @@ export const projects: Project[] = [
     title: 'KnowledgeGuard / EGB',
     shortTitle: 'KnowledgeGuard',
     summary:
-      'A controlled study asking whether a RAG system can tell how its retrieved evidence is deficient — missing, insufficient, conflicting, outdated, or absent from the corpus — and whether that diagnosis carries actionable information for selecting a repair action.',
+      'When a retrieval system gets the wrong evidence, can it tell what went wrong? I tested five kinds of evidence problems and six ways to respond.',
     tier: 'flagship',
     status: 'research',
     domains: ['ai', 'research'],
@@ -575,7 +575,7 @@ export const projects: Project[] = [
     },
     title: 'CortexWard',
     summary:
-      'An AI software-security engineer that understands, verifies, fixes, and secures code. Runs a multi-scanner and agent pipeline with a closed verification loop rather than reporting unverified findings.',
+      'A pre-alpha security tool that keeps scanner evidence and model explanations separate. I’m building a way to follow a finding through review and verification.',
     tier: 'flagship',
     status: 'pre-alpha',
     domains: ['security', 'ai'],
@@ -835,7 +835,7 @@ limitations: [
     },
     title: 'SceneForge',
     summary:
-      'Local scene-to-video editor with a canonical project model, templates, timeline and history controls, autosave and recovery, and asynchronous Chromium/FFmpeg rendering with progress and cancellation.',
+      'I wanted to be able to edit a scene, close the editor, then come back to the same frame. SceneForge keeps the timeline, autosave and local video renderer working from one project file.',
     tier: 'flagship',
     status: 'active-development',
     domains: ['systems', 'product'],
@@ -1024,11 +1024,11 @@ limitations: [
     slug: 'emergency-mesh',
     seo: {
       description:
-        'A prototype BLE mesh: phones relay messages for each other with no internet, no cell service and no server in the path. Not validated for emergency use.',
+        'A Bluetooth messaging prototype with direct chat on phones. Multi-hop delivery awaits hardware testing. Unsuitable for emergencies.',
     },
     title: 'Emergency Mesh',
     summary:
-      'Offline emergency communication. Phones exchange messages directly over Bluetooth Low Energy, relaying for each other, with no internet, no cell service and no server anywhere in the path.',
+      'An offline Bluetooth messaging prototype. I’ve tested direct chat on phones. Multi-hop delivery still needs hardware testing. This prototype is unsuitable for emergencies.',
     tier: 'secondary',
     status: 'active-development',
     domains: ['systems', 'security'],

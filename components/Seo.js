@@ -40,10 +40,7 @@ export default function Seo({
       <meta name="description" content={meta} />
       {/* No canonical on excluded pages — /404 would point at a URL that 404s. */}
       {!noindex && <link rel="canonical" href={url} />}
-      <meta
-        name="robots"
-        content={noindex ? 'noindex,nofollow,noarchive' : 'index,follow'}
-      />
+      <meta name="robots" content={noindex ? 'noindex,nofollow,noarchive' : 'index,follow'} />
 
       <meta property="og:type" content={type} />
       <meta property="og:url" content={url} />

@@ -59,18 +59,15 @@ export interface Opportunity {
 export const aboutIntro: AboutIntro[] = [
   {
     id: 'intro-who',
-    body:
-      'I am a software engineer and a computer science student at Sukkur IBA University. I got tired of projects that look finished in a screenshot and started building ones that have to keep working after the demo — which turns out to be a completely different job, and the one I find interesting.',
+    body: 'I’m a software engineer and a computer science student at Sukkur IBA University. I keep coming back to the moment just after a demo ends.',
   },
   {
     id: 'intro-what',
-    body:
-      'Most of my work sits where implementation quality decides whether something is real: a field-reporting platform an organisation depends on daily, a security tool that refuses to call a fix verified until it has re-run the scanner inside a container, a controlled study that ended up publishing a correction against its own headline result, and a mesh protocol whose page says plainly which parts have run on a phone and which have only run in a simulator.',
+    body: 'A field worker loses signal halfway through a report. A package update makes a warning disappear. A model gets the right answer for the wrong reason.',
   },
   {
     id: 'intro-how',
-    body:
-      'I would rather show the gap than hide it. Every project on this site carries the status it has actually reached, the evidence behind it, and what it does not do — and the build fails if any of those references stop resolving.',
+    body: 'That’s where I like to start designing. What does the person on the other side of the screen need to know now?',
   },
 ];
 
@@ -83,37 +80,32 @@ export const aboutIntro: AboutIntro[] = [
 export const engineeringPrinciples: EngineeringPrinciple[] = [
   {
     id: 'principle-boundaries',
-    title: 'Decide where trust stops, then enforce it structurally',
-    body:
-      'The most useful thing in a system is usually a line: what is trusted, what is not, and what is allowed to cross. Drawn well, that line is enforced by the architecture rather than by everyone remembering — a language model that cannot raise a verification level no matter what it says, a preview path that never executes the scene it is rendering, a client workflow that keeps its operational details private.',
+    title: 'Who gets to decide?',
+    body: 'In CortexWard I can ask a model for an explanation. I can’t let it decide how much we’ve verified. That distinction lives in the code. In SceneForge, I took the same idea into a preview that can display a scene without running it.',
     projectSlugs: ['cortexward', 'sceneforge', 'rodift'],
   },
   {
     id: 'principle-evidence',
-    title: 'Treat a fix as a hypothesis until something checks it',
-    body:
-      'A dependency bump is not a proven fix, a passing simulation is not hardware behaviour, and a scanner finding is not an exploit. The interesting engineering is in producing the evidence: re-running the scanner inside a container after applying the change, tracing data flow rather than matching a pattern, or freezing an analysis script before the first result row exists so the number means something.',
+    title: 'Did the fix work?',
+    body: 'When VeriPatch changes a dependency, I want to see what the scanner says the second time. I run it in a container against the proposed change so I can compare the two reports.',
     projectSlugs: ['veripatch', 'cortexward', 'knowledgeguard'],
   },
   {
     id: 'principle-failure',
-    title: 'Design for the failure mode, not the happy path',
-    body:
-      'Offline messaging is a scheduling problem, not a request. Automated remediation has to survive a package that breaks the build. Field staff lose signal mid-report. Getting these right means deciding in advance what the system does when the assumption behind it stops holding, and then saying so in the interface rather than quietly showing success.',
+    title: 'What does “sent” mean?',
+    body: 'A message can be waiting for a nearby phone, on its way, or acknowledged. If I call all three “sent”, I’ve taken away the one distinction the person holding the phone cares about.',
     projectSlugs: ['emergency-mesh', 'veripatch', 'rodift'],
   },
   {
     id: 'principle-reproducible',
-    title: 'Make results reproducible, including the inconvenient ones',
-    body:
-      'Methods frozen before the run, an analysis script committed before the first result, a reproduction that re-derives every number from frozen artifacts at a named commit. That discipline is what let a forensic re-analysis overturn my own headline finding and publish the correction against the original rather than quietly editing it.',
+    title: 'Could I get back to this number?',
+    body: 'For KnowledgeGuard I committed the analysis script before I had the results. Keeping that trail let me retrace my steps and correct the conclusion I’d put first.',
     projectSlugs: ['knowledgeguard'],
   },
   {
     id: 'principle-shipping',
-    title: 'Shipping is part of the engineering, not a step after it',
-    body:
-      'A tool that only runs on the author\'s machine has not been finished. Packaging a CLI for npm, keeping a scanner adapter honest about the tools it needs, running content validation and a production build on every push — the deployment path and the maintenance story shape the design, so they are decided with it rather than bolted on.',
+    title: 'Can someone else run it?',
+    body: 'I think about the first command a stranger will run. For a tool like VeriPatch, that means packaging it for npm and explaining which parts need a scanner or a container runtime.',
     projectSlugs: ['veripatch', 'portfolio', 'rodift'],
   },
 ];
@@ -159,7 +151,7 @@ export const opportunities: Opportunity[] = [
     id: 'opp-open-source',
     label: 'Open-source collaboration',
     detail:
-      'Reading an unfamiliar codebase well enough to change it safely, under someone else\'s review and standards.',
+      "Reading an unfamiliar codebase well enough to change it safely, under someone else's review and standards.",
   },
 ];
 

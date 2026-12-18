@@ -58,11 +58,11 @@ export default function GravitySkills() {
     Composite.add(world, walls);
 
     // Create skill pills
-    const colors = ['#00ffff', '#00ff88', '#ff00ff', '#00d4ff', '#88ff00'];
+    const colors = ['#96dafe', '#72efda', '#f6cb96', '#97cdff', '#a7e9ab'];
     const skillBodies = SKILLS.map((skill, index) => {
       const pillWidth = skill.length * 12 + 40;
       const pillHeight = 40;
-      const x = Math.random() * (width - 150) + 75;
+      const x = Math.random() * (width - pillWidth) + pillWidth / 2;
       const y = Math.random() * 200 - 300; // Start above canvas
       const color = colors[index % colors.length];
 
@@ -87,6 +87,8 @@ export default function GravitySkills() {
 
     // Add mouse control
     const mouse = Mouse.create(canvasRef.current);
+    // Scrolling the page should still work over the canvas.
+    mouse.element.removeEventListener('wheel', mouse.mousewheel);
     const mouseConstraint = MouseConstraint.create(engine, {
       mouse: mouse,
       constraint: {
@@ -103,40 +105,74 @@ export default function GravitySkills() {
     // Custom renderer for text on bodies
     Events.on(render, 'afterRender', () => {
       const context = render.context;
-      
+
       skillBodies.forEach((body) => {
         const { x, y } = body.position;
         const angle = body.angle;
-        
+
         context.save();
         context.translate(x, y);
         context.rotate(angle);
-        
+
         // Draw text
         context.font = 'bold 14px "Fira Code", monospace';
         context.fillStyle = '#ffffff';
         context.textAlign = 'center';
         context.textBaseline = 'middle';
-        
+
         // Add glow effect
         context.shadowColor = body.skillColor || '#00ffff';
         context.shadowBlur = 10;
-        
+
         context.fillText(body.label, 0, 0);
-        
+
         context.restore();
       });
     });
 
     // Run the engine and renderer
     const runner = Runner.create();
-    Runner.run(runner, engine);
-    Render.run(render);
-
-    // Cleanup
+    let running = false;
+    let visible = true;
+    function update() {
+      const shouldRun = visible && !document.hidden;
+      if (shouldRun === running) return;
+      running = shouldRun;
+      if (running) {
+        Runner.run(runner, engine);
+        Render.run(render);
+      } else {
+        Render.stop(render);
+        Runner.stop(runner);
+      }
+    }
+    const observer =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            update();
+          })
+        : null;
+    observer?.observe(containerRef.current);
+    document.addEventListener('visibilitychange', update);
+    update();
     return () => {
-      Render.stop(render);
-      Runner.stop(runner);
+      document.removeEventListener('visibilitychange', update);
+      observer?.disconnect();
+      visible = false;
+      update();
+      for (const [name, listener] of [
+        ['mousedown', mouse.mousedown],
+        ['mousemove', mouse.mousemove],
+        ['mouseup', mouse.mouseup],
+        ['touchstart', mouse.mousedown],
+        ['touchmove', mouse.mousemove],
+        ['touchend', mouse.mouseup],
+      ]) {
+        mouse.element.removeEventListener(name, listener);
+      }
+      Events.off(render);
+      Events.off(engine);
       Engine.clear(engine);
       // Deliberately NOT render.canvas.remove(): the canvas belongs to React,
       // not to Matter. Detaching it here left the physics rendering into an
@@ -149,12 +185,12 @@ export default function GravitySkills() {
   // Shake function to re-drop skills
   const handleShake = () => {
     if (!engineRef.current) return;
-    
+
     const bodies = Matter.Composite.allBodies(engineRef.current.world);
     bodies.forEach((body) => {
       if (!body.isStatic && body.label) {
         Matter.Body.setPosition(body, {
-          x: Math.random() * (containerRef.current?.clientWidth || 400 - 100) + 50,
+          x: Math.random() * Math.max(0, (canvasRef.current?.width || 400) - 176) + 88,
           y: -100,
         });
         Matter.Body.setVelocity(body, {
@@ -171,8 +207,18 @@ export default function GravitySkills() {
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-xl font-bold text-[var(--neon-cyan)] flex items-center gap-3">
           <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"
+            />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
           </svg>
           Interactive Skills
         </h2>
@@ -183,7 +229,7 @@ export default function GravitySkills() {
           Reset
         </button>
       </div>
-      <p className="text-gray-400 text-sm mb-3">Drag and throw the skill pills!</p>
+      <p className="text-gray-400 text-sm mb-3">Drag a tool or press Reset to drop the set again.</p>
       <div ref={containerRef} className="relative w-full rounded-lg overflow-hidden border border-white/10">
         <canvas
           ref={canvasRef}

@@ -11,28 +11,18 @@
  * together; splitting them into a dozen files would add navigation cost without
  * adding clarity.
  */
-import { motion } from 'framer-motion';
 import ProofBadge from '@/components/ui/ProofBadge';
-import { fadeUp } from '@/lib/motion';
 
 /** Shared section frame: heading plus body, rendered only when given children. */
 export function Section({ id, title, lede, children, className = '' }) {
   return (
-    <motion.section
-      id={id}
-      aria-labelledby={`${id}-heading`}
-      {...fadeUp()}
-      className={`mb-12 scroll-mt-24 ${className}`}
-    >
-      <h2
-        id={`${id}-heading`}
-        className="text-xl sm:text-2xl font-bold text-slate-50 tracking-tight mb-2"
-      >
+    <section id={id} aria-labelledby={`${id}-heading`} className={`mb-12 scroll-mt-24 ${className}`}>
+      <h2 id={`${id}-heading`} className="text-xl sm:text-2xl font-bold text-slate-50 tracking-tight mb-2">
         {title}
       </h2>
       {lede && <p className="text-sm text-slate-400 leading-relaxed max-w-2xl mb-4">{lede}</p>}
       {children}
-    </motion.section>
+    </section>
   );
 }
 
@@ -51,9 +41,7 @@ export function ConstraintBlock({ context, constraints = [], accent }) {
   if (!context?.trim() && constraints.length === 0) return null;
   return (
     <Section id="context" title="Context and constraints">
-      {context && (
-        <p className="text-base text-slate-300 leading-relaxed max-w-2xl mb-4">{context}</p>
-      )}
+      {context && <p className="text-base text-slate-300 leading-relaxed max-w-2xl mb-4">{context}</p>}
       {constraints.length > 0 && (
         <ul className="list-none m-0 p-0 grid gap-2.5 sm:grid-cols-2">
           {constraints.map((constraint) => (
@@ -81,34 +69,23 @@ export function ConstraintBlock({ context, constraints = [], accent }) {
 export function TechnicalDecisions({ decisions = [], accent }) {
   if (decisions.length === 0) return null;
   return (
-    <Section
-      id="decisions"
-      title="Technical decisions"
-      lede="What was chosen, why, and what it cost."
-    >
+    <Section id="decisions" title="Technical decisions" lede="What was chosen, why, and what it cost.">
       <div className="space-y-4">
         {decisions.map((d) => (
           <article key={d.id} className="surface-card p-5">
             <h3 className="text-base font-semibold text-slate-100 mb-2.5">{d.title}</h3>
             <dl className="space-y-2 m-0">
               <div>
-                <dt className="font-code text-[10px] uppercase tracking-[0.2em] text-slate-500">
-                  Decision
-                </dt>
+                <dt className="font-code text-[10px] uppercase tracking-[0.2em] text-slate-500">Decision</dt>
                 <dd className="text-sm text-slate-300 leading-relaxed m-0">{d.decision}</dd>
               </div>
               <div>
-                <dt className="font-code text-[10px] uppercase tracking-[0.2em] text-slate-500">
-                  Why
-                </dt>
+                <dt className="font-code text-[10px] uppercase tracking-[0.2em] text-slate-500">Why</dt>
                 <dd className="text-sm text-slate-400 leading-relaxed m-0">{d.rationale}</dd>
               </div>
               {d.tradeoff && (
                 <div>
-                  <dt
-                    className="font-code text-[10px] uppercase tracking-[0.2em]"
-                    style={{ color: accent }}
-                  >
+                  <dt className="font-code text-[10px] uppercase tracking-[0.2em]" style={{ color: accent }}>
                     Trade-off
                   </dt>
                   <dd className="text-sm text-slate-400 leading-relaxed m-0">{d.tradeoff}</dd>
@@ -284,10 +261,7 @@ export function ProjectLimitations({ limitations = [], disclosure }) {
       {limitations.length > 0 && (
         <ul className="list-none m-0 p-0 space-y-2 mb-4">
           {limitations.map((limitation) => (
-            <li
-              key={limitation}
-              className="flex items-start gap-2.5 text-sm text-slate-400 leading-relaxed"
-            >
+            <li key={limitation} className="flex items-start gap-2.5 text-sm text-slate-400 leading-relaxed">
               <span aria-hidden="true" className="mt-1.5 w-1 h-1 rounded-full bg-slate-600 shrink-0" />
               {limitation}
             </li>
@@ -295,9 +269,7 @@ export function ProjectLimitations({ limitations = [], disclosure }) {
         </ul>
       )}
       {disclosure && (
-        <p className="text-sm text-slate-400 leading-relaxed max-w-2xl surface-card p-4">
-          {disclosure}
-        </p>
+        <p className="text-sm text-slate-400 leading-relaxed max-w-2xl surface-card p-4">{disclosure}</p>
       )}
     </Section>
   );
